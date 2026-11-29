@@ -5,3 +5,4 @@ export * from "./alfa.ts";
 export * from "./schema.ts";
 export * from "./zapojeni.ts";
 export * from "./vyrobci.ts";
+export * from "./kontrola.ts";

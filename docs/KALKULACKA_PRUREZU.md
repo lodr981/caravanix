@@ -61,6 +61,16 @@ Jako v1 (14 řádků, max. pojistka samostatně / ve svazku, délka 3 % a 10 % p
 
 Jen rozhraní, výpočet se nemění: průřez, metráž kabelu = délka × počet vodičů (2 při vlastním mínusu, 1 přes kostru) s poznámkou „přičtěte 10–20 % na ohyby a rezervu“, pojistka a informativně rodina pojistky podle hodnoty (do 35 A nožová, 40–125 A MIDI, nad 125 A MEGA), oka na průřez. Jde vytisknout.
 
+### Dvě kritéria vedle sebe (vlna 1, Radek 29. 11. 2026)
+
+Jen rozpis výpočtu v1.1, výsledek se nemění. Engine `kriteriaPrurezu(vstup)` vrátí ze stejných vzorců jako `navrhVodice`:
+
+- `prurezOteplen` = nejmenší průřez z řady MM, jehož `maxFuse` snese pojistku (≥ 1,25 × proud) – a k němu `maxPojistkaOteplen`,
+- `plochaUbytek` = ρ × L × n × I ÷ ΔU (spojitá) a `prurezUbytek` = nejmenší průřez z MM ≥ této ploše, s úbytkem `ubytekNaUbytekProc`,
+- `prurez` = větší z obou (= `navrhVodice().prurez`), `rozhodlo` (při shodě „ubytek“ jako v1.1) a `shoda`.
+
+Chyby (neplatný vstup, hlavní vedení, ani 120 mm² nestačí) vrací stejně jako `navrhVodice`. Kalkulačka ukáže pod výsledkem „Proč právě X mm²“: dvě karty (oteplení, úbytek), rozhodující zvýrazněná; když je vybrané zařízení s tabulkou výrobce, třetí karta „Podle návodu výrobce“ a rozhoduje výrobce, pokud jeho průřez je větší. V režimu „Mám kabel“ totéž pro proud: `proudPodlePojistky` a `proudPodleUbytku` z `mamKabel`, platí menší. Kontrola: `packages/engine/tests/kriteria-prurezu.test.ts` (shoda s `navrhVodice` na mřížce vstupů).
+
 ## Port do enginu
 
 - `packages/engine/src/vodic.ts`: verze 1.1, `navrhVodice({ napeti, rezim, hodnota, delka, ubytekProc, zpetny, prostredi })` a `referencniTabulka()`. Vrací čísla a kódy hlášek, texty jsou v `content/cs/`.

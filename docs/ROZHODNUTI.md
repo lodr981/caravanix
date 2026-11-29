@@ -74,3 +74,8 @@ Tento soubor mění jen Radek. Agenti ho čtou a řídí se jím.
 | 2026-11-18 | Schválena spotřeba podle sezóny (kap. J a L); sezónní hodiny lednice doplnit do katalogu s kartou K-SPOTR (zásobník). |
 | 2026-11-29 | Radek: připravit nahrání na hosting „jako máme rozvadix“ – připraveno (Docker + Caddy, deploy/install.sh, deploy/nasadit.sh, docs/NASAZENI.md), nasazení až po volbě hostingu, domény a souhlasu. |
 | 2026-11-29 | Nasazení: server rozvadixu, zatím jen IP a port (varianta C, bez domény a HTTPS), vedle rozvadixu bez zásahu do něj; IP serveru se do repozitáře nepíše (skripty ji berou z proměnných prostředí). |
+| 2026-11-29 | Radek: rozšířit Caravanix z elektra na celou stavbu (izolace, voda, topení, plyn, hmotnost, česká legislativa) po vlnách podle `docs/obsah/NAVRHY_ROZSIRENI.md`. |
+| 2026-11-29 | Radek: začít vlnou 1 softwarových doplňků (schéma ke kontrole, dvě kritéria průřezu, katalog topení a čerpadel, nastavení nabíječe a BMS pro LiFePO4). |
+| 2026-11-29 | Dílny a stavitelé: zatím nic (ani článek, ani seznam firem). |
+| 2026-11-29 | LiFePO4: žádný návod na sestavení baterie z článků; místo něj postup nastavení nabíječů a BMS, komprese článků, podvody a falešné parametry, na co nezapomenout. Výchozí absorpce 4S 14,2 V (Victron) s odkazem na datasheet (Radek bez námitky k doporučení). |
+| 2026-11-29 | Plyn: zatím nic; web píše jen „instalaci a revizi dělá oprávněná osoba“. |

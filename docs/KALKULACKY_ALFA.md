@@ -158,3 +158,34 @@ Rozšíření `bilanceSpotrebicu` (oddíl A) jen o **nové volitelné vstupy a v
 
 Web: soběstačnost má režim „Podle spotřebičů“. Seznam převezme z kalkulačky spotřebičů (Wh/den každé položky ve třech sezónách včetně vaření a trvalých odběrů) nebo si ho uživatel složí z katalogu (příkon × hodiny přes `bilanceSpotrebicu`). Do `sobestacnost` jde `WhDennePoSezonach = sezony` a `WhDenne = sezony[sezonaMesice(mesic)]`. „Bez největšího žrouta“ = druhé volání `sobestacnost` s vypnutou první položkou `poradi` zvolené sezóny; rozdíl dní ukáže web.
 Okrajové případy (nález testera 29. 11.): když je součet v některé sezóně menší než 1 Wh (nic zapnuto) nebo větší než 50 000 Wh, web `sobestacnost` nevolá s těmito hodnotami: při součtu pod 1 Wh ukáže „Zapněte aspoň jeden spotřebič“, nad 50 000 Wh výsledek odmítne jako neplatné zadání (hláška kontroly vstupu).
+
+## N. Schéma ke kontrole (vlna 1, Radek 29. 11. 2026; nejčastější prosba na fórech „zkontrolujte mi schéma“)
+
+`kontrolaZapojeni(vstup)` – vstup jako `navrhZapojeni` plus volitelné `pocetBaterii` (1 | 2). Nic nového nepočítá: zavolá `navrhZapojeni` a `navrhSchematu` a jejich výsledek roztřídí na položky `{ kod, druh, kabely?, hodnoty? }`, `druh` = blok / varovani / ok / info; seřazené v tomto pořadí (uvnitř druhu podle pořadí pravidel), `souhrn` = počty podle druhu. Chybný vstup vrací stejně jako `navrhZapojeni`. Výstup obsahuje i `zapojeni` a `kabely`.
+
+| Kód | Druh | Kdy |
+| --- | --- | --- |
+| KABEL_BEZ_PRUREZU | blok | stejnosměrný kabel, pro který `navrhVodice` vrátil chybu (hlavní vedení, ani 120 mm²) |
+| HLAVNI_POJISTKA_MIMO_RADU | blok | kabel s prvkem hlavní pojistka a `hlavniPojistkaA` = null; hodnoty `proud` |
+| HLAVNI_POJISTKA | ok | kabel s prvkem hlavní pojistka a hodnotou; hodnoty `a`, `proud` |
+| POJISTKA_CHYBI | blok | stejnosměrný kabel s `pojistkaU` „zadna“ bez prvku hlavní pojistka |
+| POJISTKA_NA_SPATNE_STRANE | blok | kabel začíná v baterii, přípojnici, startovací baterii nebo skříňce a pojistka není „od“/„obe“, nebo končí v baterii, přípojnici či startovací baterii a pojistka není „do“/„obe“ (přívod skříňky jistí přípojnice) |
+| POJISTKY_U_ZDROJE | ok | žádný z předchozích dvou nálezů; hodnoty `pocet` stejnosměrných kabelů |
+| BOOSTER_OBE_STRANY | ok | kabel ze startovací baterie má pojistku na obou koncích |
+| POJISTKA_NAD_KABEL | varovani | pojistka kabelu (po tabulce výrobce) > max. pojistka, kterou kabel snese |
+| POJISTKY_V_MEZI | ok | žádná taková pojistka |
+| HLAVNI_VYPINAC | ok / varovani | prvek vypínač na hlavním vedení je / chybí |
+| BOCNIK | ok | prvek bočník na hlavním vedení |
+| MINUSY | info | vždy |
+| ODPOJOVAC_FV | ok | solární kabel s odpojovačem |
+| REGULATOR_NAD_100A, MENIC_NAD_150A | varovani | hláška z `navrhZapojeni`; hodnoty `proud` |
+| NAD_BMS | varovani | `nadBms`; hodnoty `odber`, `bms` |
+| BMS_ZADEJTE | info | proud BMS nezadán; hodnoty `odber` |
+| NAD_NABIJECI | varovani | `nadNabijeci`; hodnoty `nabijeni`, `max` |
+| DVE_BATERIE | info | `pocetBaterii` = 2 |
+| STRANA_230 | info | přípojka nebo zásuvky 230 V ve schématu |
+| PREPINAC_230 | ok | kabel k zásuvkám 230 V s přepínačem |
+| PODLE_VYROBCE | ok | kabely spotřebičů s tabulkou výrobce |
+| MRAZ, PODKLAD | info | vždy |
+
+`navrhZapojeni` nově vrací i `odberA` a `nabijeniA` (součty, ze kterých už počítal `nadBms`, `nadNabijeci` a hlavní proud). Web: sekce „Kontrola schématu“ pod schématem nahrazuje dřívější hlášky pod ním (regulátor, BMS, nabíjení, měnič, chyba kabelu); tlačítko „Vytisknout schéma ke kontrole“ přepne na blokové schéma a vytiskne ho s tabulkou vedení a kontrolním seznamem (A4, „Uložit jako PDF“). Kontrola našla, že vzorový projekt R1 (`/cs/schema-r1/`) měl pojistku kabelů regulátor → baterie a booster → baterie na straně regulátoru a boosteru; opraveno v `projekty/r1.json` (`pojistkaU` „do“, vstup boosteru „obe“). Zjednodušené zapojení bez `uplne` (jen testy, web ho nepoužívá) má pojistky u „od“, a kontrola ho proto správně blokuje.

@@ -8,7 +8,7 @@
 //   import tb from "../../../../../content/cs/blokove-schema.json";
 //   const z = navrhZapojeni({ ...vstup, uplne: true });
 //   <BlokoveSchema client:visible t={tb} projekt={z.projekt} kabely={navrhSchematu(z.projekt)} />
-import { useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { KomponentaProjektu, Projekt } from "@caravanix/data";
 import type { KabelSchematu } from "@caravanix/engine";
 import { Button, formatDecimal } from "@caravanix/ui";
@@ -23,6 +23,12 @@ export interface BlokoveSchemaProps {
   kabely: KabelSchematu[];
   /** Datum do razítka (už naformátované), výchozí dnešní. */
   datum?: string;
+  /** Příloha za tabulkou kabelů, tiskne se s ní (kontrolní seznam schématu ke kontrole). */
+  priloha?: ReactNode;
+  /** Když se změní na číslo > 0, schéma se hned vytiskne (tlačítko „Vytisknout schéma ke kontrole“ mimo schéma). */
+  tiskPozadavek?: number;
+  /** Zavolá se po spuštění tisku z tiskPozadavek (rodič požadavek vynuluje). */
+  poTisku?: () => void;
 }
 
 const NBSP = " ";
@@ -251,7 +257,7 @@ function Nazev({ x, y, text, anchor = "middle", max = 22 }: { x: number; y: numb
   );
 }
 
-export function BlokoveSchema({ t, projekt, kabely, datum }: BlokoveSchemaProps) {
+export function BlokoveSchema({ t, projekt, kabely, datum, priloha, tiskPozadavek, poTisku }: BlokoveSchemaProps) {
   const id = useId().replace(/:/g, "");
   const ref = useRef<HTMLDivElement>(null);
   const U = String(projekt.napeti);
@@ -599,6 +605,13 @@ export function BlokoveSchema({ t, projekt, kabely, datum }: BlokoveSchemaProps)
     window.print();
   }
 
+  useEffect(() => {
+    if (!tiskPozadavek) return;
+    vytisknout();
+    poTisku?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tiskPozadavek]);
+
   const titulek = fill(t["svg.titulek"], { nazev: projekt.nazev });
   return (
     <div className="bs" ref={ref}>
@@ -690,6 +703,7 @@ export function BlokoveSchema({ t, projekt, kabely, datum }: BlokoveSchemaProps)
       </div>
 
       <TabulkaKabelu t={t} projekt={projekt} poradi={poradi} wId={wId} nazev={nazev} />
+      {priloha ? <div className="bs__priloha">{priloha}</div> : null}
     </div>
   );
 }

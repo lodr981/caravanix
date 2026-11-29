@@ -196,5 +196,19 @@
   "vyr.bez24": "Výrobce u modelu {nazev} pro {u} V tabulku neuvádí, kalkulačka proto počítá jen z příkonu. Řiďte se návodem k zařízení.",
   "vyr.detVypocet": "Podrobnosti níže platí pro průřez z výpočtu ({prurez} mm²). S kabelem podle výrobce je úbytek menší a kabel unese víc.",
   "vyr.duvod.booster": "Proč víc: výrobce dimenzuje kabely boosteru na jeho jmenovitý proud a kratší kabel s menším úbytkem, aby booster nesnižoval výkon kvůli nízkému napětí na vstupu.",
-  "mam.vyrobce": "U lednic, čerpadel a měničů chtějí výrobci kvůli rozběhu a špičkám často silnější kabel. Zkontrolujte to v režimu „Jaký kabel potřebuji“ s výběrem zařízení."
+  "mam.vyrobce": "U lednic, čerpadel a měničů chtějí výrobci kvůli rozběhu a špičkám často silnější kabel. Zkontrolujte to v režimu „Jaký kabel potřebuji“ s výběrem zařízení.",
+  "krit.h": "Proč právě {prurez} mm²",
+  "krit.oteplen": "Podle oteplení (pojistka)",
+  "krit.ubytek": "Podle úbytku napětí",
+  "krit.vyrobce": "Podle návodu výrobce",
+  "krit.rozhoduje": "rozhoduje",
+  "krit.oteplenNote": "snese pojistku {pojistka} A (nejvýš {max} A)",
+  "krit.ubytekNote": "na {m} m ztratí {q} % (povoleno {d} %)",
+  "krit.zaver": "Platí větší z obou průřezů. Výpočet jen z úbytku by na krátké vedení s velkým proudem navrhl kabel, který se u pojistky přehřeje. Výpočet jen z proudu by na dlouhé trase nechal spotřebiči málo voltů.",
+  "krit.zaverVyrobce": "Platí největší ze tří. Výrobce počítá s rozběhem a špičkami, které výpočet z příkonu nevidí.",
+  "krit.shoda": "Obě kritéria vedou na stejný průřez.",
+  "krit.mamH": "Co kabel omezuje",
+  "krit.mamOteplenNote": "pojistka nejvýš {max} A",
+  "krit.mamUbytekNote": "úbytek nejvýš {d} % na {m} m",
+  "krit.mamZaver": "Platí menší z obou proudů."
 }

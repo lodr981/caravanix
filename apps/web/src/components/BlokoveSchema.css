@@ -168,4 +168,10 @@
   .bs__tabulka tr {
     break-inside: avoid;
   }
+  .bs__priloha {
+    break-before: page;
+  }
+  .bs__priloha li {
+    break-inside: avoid;
+  }
 }

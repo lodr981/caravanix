@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   MM,
+  kriteriaPrurezu,
   mamKabel,
   navrhMenice,
   navrhSVyrobcem,
@@ -21,6 +22,35 @@ import { doporuceniVyrobcu } from "@caravanix/data";
 import { Button, Notice, NumberField, ResultCard, SegmentedControl, Slider, formatDecimal, parseDecimal, type Status } from "@caravanix/ui";
 
 type Texts = Record<string, string>;
+
+interface RadekKriteria {
+  nazev: string;
+  hodnota: string;
+  pozn: string;
+  rozhoduje: boolean;
+}
+
+/** Dvě (nebo tři) kritéria vedle sebe: co by stačilo podle oteplení, podle úbytku a podle výrobce (vlna 1). */
+function Kriteria({ nadpis, radky, zaver, t }: { nadpis: string; radky: RadekKriteria[]; zaver: string; t: Texts }) {
+  return (
+    <section className="kp-krit" aria-labelledby="kp-krit-h">
+      <h3 id="kp-krit-h">{nadpis}</h3>
+      <ul className="kp-krit__radky">
+        {radky.map((r) => (
+          <li key={r.nazev} className={r.rozhoduje ? "kp-krit__radek is-rozhoduje" : "kp-krit__radek"}>
+            <span className="kp-krit__nazev">
+              {r.nazev}
+              {r.rozhoduje ? <span className="kp-krit__znacka">{t["krit.rozhoduje"]}</span> : null}
+            </span>
+            <span className="kp-krit__hodnota cx-num">{r.hodnota}</span>
+            <span className="kp-krit__pozn">{r.pozn}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="cx-hint">{zaver}</p>
+    </section>
+  );
+}
 
 const NBSP = " ";
 const DELKA_MIN = 0.2;
@@ -175,6 +205,11 @@ export function KalkulackaPrurezu({ t }: { t: Texts }) {
   };
   const vysledek = useMemo(
     () => navrhVodice(vstup),
+    [vstup.napeti, vstup.rezim, vstup.hodnota, vstup.delka, vstup.ubytekProc, vstup.zpetny, vstup.prostredi],
+  );
+
+  const krit = useMemo(
+    () => kriteriaPrurezu(vstup),
     [vstup.napeti, vstup.rezim, vstup.hodnota, vstup.delka, vstup.ubytekProc, vstup.zpetny, vstup.prostredi],
   );
 
@@ -448,12 +483,31 @@ export function KalkulackaPrurezu({ t }: { t: Texts }) {
                 <div className="kv-vizualizace">
                   <RezKabelu prurez={s.mamPrurez} t={t} />
                 </div>
+                <Kriteria
+                  t={t}
+                  nadpis={t["krit.mamH"] ?? ""}
+                  radky={[
+                    {
+                      nazev: t["krit.oteplen"] ?? "",
+                      hodnota: `${fmt(mam.proudPodlePojistky, 1)}${NBSP}A`,
+                      pozn: fill(t["krit.mamOteplenNote"], { max: fmt(mam.maxPojistka, 1) }),
+                      rozhoduje: mam.rozhodlo === "oteplen",
+                    },
+                    {
+                      nazev: t["krit.ubytek"] ?? "",
+                      hodnota: `${fmt(mam.proudPodleUbytku, 1)}${NBSP}A`,
+                      pozn: fill(t["krit.mamUbytekNote"], { d: String(s.ubytekProc), m: fmt(s.delka, 1) }),
+                      rozhoduje: mam.rozhodlo === "ubytek",
+                    },
+                  ]}
+                  zaver={t["krit.mamZaver"] ?? ""}
+                />
                 {sdileniKarta}
               </ResultCard>
               <div className="cx-notices">
                 <Notice kind="ok" word={t["result.status.ok"]}>
-                  <p>{t[mam.rozhodlo === "ubytek" ? "mam.rozhodlUbytek" : "mam.rozhodloOteplen"]}</p>
-                <p>{t["mam.vyrobce"]}</p>
+                    <p>{t[mam.rozhodlo === "ubytek" ? "mam.rozhodlUbytek" : "mam.rozhodloOteplen"]}</p>
+                  <p>{t["mam.vyrobce"]}</p>
                 </Notice>
                 {mam.hlasky.includes("MINUS_PRES_KOSTRU") ? hlaska("MINUS_PRES_KOSTRU") : null}
                 <p className="cx-hint">{t["result.predpoklad"]}</p>
@@ -503,6 +557,37 @@ export function KalkulackaPrurezu({ t }: { t: Texts }) {
                 <RezKabelu prurez={prurezVysl} t={t} />
                 <ZatizeniKabelu proud={vysledek.proud} maxPojistka={svOk?.maxPojistka ?? vysledek.maxPojistka} t={t} />
               </div>
+              {krit.stav === "ok" ? (
+                <Kriteria
+                  t={t}
+                  nadpis={fill(t["krit.h"], { prurez: fmt(prurezVysl, 2) })}
+                  radky={[
+                    {
+                      nazev: t["krit.oteplen"] ?? "",
+                      hodnota: `${fmt(krit.prurezOteplen, 2)}${NBSP}mm²`,
+                      pozn: fill(t["krit.oteplenNote"], { pojistka: fmt(krit.pojistka, 1), max: fmt(krit.maxPojistkaOteplen, 1) }),
+                      rozhoduje: !svOk?.rozhodlVyrobce && (krit.shoda || krit.rozhodlo === "oteplen"),
+                    },
+                    {
+                      nazev: t["krit.ubytek"] ?? "",
+                      hodnota: `${fmt(krit.prurezUbytek, 2)}${NBSP}mm²`,
+                      pozn: fill(t["krit.ubytekNote"], { d: String(s.ubytekProc), m: fmt(s.delka, 1), q: fmt(krit.ubytekNaUbytekProc, 1) }),
+                      rozhoduje: !svOk?.rozhodlVyrobce && (krit.shoda || krit.rozhodlo === "ubytek"),
+                    },
+                    ...(svOk && polozkaVyrobce && sv?.vyrobce.stav === "ok"
+                      ? [
+                          {
+                            nazev: t["krit.vyrobce"] ?? "",
+                            hodnota: `${fmt(sv.vyrobce.prurez, 2)}${NBSP}mm²`,
+                            pozn: polozkaVyrobce.nazev,
+                            rozhoduje: svOk.rozhodlVyrobce,
+                          },
+                        ]
+                      : []),
+                  ]}
+                  zaver={krit.shoda && !svOk?.rozhodlVyrobce ? (t["krit.shoda"] ?? "") : (t[svOk && sv?.vyrobce.stav === "ok" ? "krit.zaverVyrobce" : "krit.zaver"] ?? "")}
+                />
+              ) : null}
               {svOk?.rozhodlVyrobce ? <p className="cx-hint">{fill(t["vyr.detVypocet"], { prurez: fmt(vysledek.prurez, 2) })}</p> : null}
               <dl className="kp-det">
                 <dt>{t["det.proud"]}</dt>

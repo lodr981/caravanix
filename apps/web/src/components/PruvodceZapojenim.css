@@ -280,3 +280,96 @@
   margin: var(--cx-space-2) 0 var(--cx-space-1);
   font-weight: 600;
 }
+
+/* Schéma ke kontrole (vlna 1): automatický kontrolní seznam, nejdřív blok, pak varování, v pořádku, nezapomeňte. */
+.zap-kontrola-sekce {
+  display: grid;
+  gap: var(--cx-space-4);
+  min-width: 0;
+}
+.zap-kontrola-sekce > * {
+  margin: 0;
+}
+.zap-kontrola__souhrn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cx-space-2);
+}
+.zap-kontrola__pocet {
+  padding: var(--cx-space-1) var(--cx-space-3);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: var(--cx-fs-small);
+}
+.zap-kontrola__pocet--blok {
+  background: var(--cx-block-bg);
+  color: var(--cx-block-fg);
+}
+.zap-kontrola__pocet--varovani {
+  background: var(--cx-warn-bg);
+  color: var(--cx-warn-fg);
+}
+.zap-kontrola__pocet--ok {
+  background: var(--cx-ok-bg);
+  color: var(--cx-ok-fg);
+}
+.zap-kontrola__pocet--info {
+  border: 1px solid var(--cx-line);
+}
+.zap-kontroly {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cx-space-2);
+  max-width: var(--cx-measure, 52rem);
+}
+.zap-kontrola {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--cx-space-3);
+  align-items: baseline;
+  padding: var(--cx-space-2) var(--cx-space-3);
+  border-left: 4px solid var(--cx-line);
+  border-radius: var(--cx-radius-sm, 4px);
+}
+.zap-kontrola__druh {
+  font-weight: 700;
+  font-size: var(--cx-fs-small);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.zap-kontrola--blok {
+  border-left-color: var(--cx-block-fg);
+  background: var(--cx-block-bg);
+  color: var(--cx-block-fg);
+}
+.zap-kontrola--varovani {
+  border-left-color: var(--cx-warn-fg);
+  background: var(--cx-warn-bg);
+  color: var(--cx-warn-fg);
+}
+.zap-kontrola--ok {
+  border-left-color: var(--cx-ok-fg);
+}
+.zap-kontrola--ok .zap-kontrola__druh {
+  color: var(--cx-ok-fg);
+}
+.zap-kontrola--info .zap-kontrola__druh {
+  color: var(--cx-muted);
+}
+@media (max-width: 30rem) {
+  .zap-kontrola {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cx-space-1);
+  }
+}
+.zap-kontrola-priloha {
+  display: grid;
+  gap: var(--cx-space-3);
+  margin-top: var(--cx-space-5);
+}
+.zap-kontrola-priloha h2 {
+  margin: 0;
+  font-size: var(--cx-fs-h3);
+}

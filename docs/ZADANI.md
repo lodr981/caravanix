@@ -18,6 +18,8 @@ Caravanix provede laika návrhem ostrovní elektroinstalace v obytném voze nebo
 | Plyn | jen jako položka ve schématu a kusovníku, bez návrhu | návrh a dimenzování plynové instalace |
 | Značky | dvě cesty, Optimum a Levně, obě se stejnou bezpečností a spolehlivostí; modely se vyberou ze srovnání značek | – |
 
+**Rozšíření rozsahu (Radek 29. 11. 2026, `docs/ROZHODNUTI.md`):** Caravanix se po vlnách rozšiřuje z elektra na celou stavbu obytné dodávky – izolace a kondenzace, voda, topení, hmotnost a nápravy, česká legislativa (přestavba N1 → SA). Pořadí a seznam doplňků a článků: `docs/obsah/NAVRHY_ROZSIRENI.md`. Plyn zůstává bez návrhu, web píše jen „instalaci a revizi dělá oprávněná osoba“. U baterie z článků web nedává návod na sestavení, jen postup nastavení nabíječů a BMS, kompresi článků, podvody a falešné parametry a na co nezapomenout. Dílny a stavitelé zatím ne.
+
 První alfa je jen česky; němčina, polština a angličtina následují a architektura s nimi počítá od začátku (kapitola Jazyky a země). Jednotky metrické, průřezy v mm².
 
 ## Co musí být ve v1

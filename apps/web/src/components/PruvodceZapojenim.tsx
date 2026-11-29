@@ -2,7 +2,7 @@
 // engine (navrhZapojeni + navrhSchematu) sestaví schéma s průřezy a pojistkami. Komponenta nic nepočítá,
 // jen sčítá metry a kusy z výsledků enginu do nákupního seznamu a skládá odkazy do kalkulaček.
 import { useMemo, useState } from "react";
-import { navrhSchematu, navrhZapojeni, VYCHOZI_DELKA_SPOTREBICE, VYCHOZI_DELKY, type SpotrebicZapojeni } from "@caravanix/engine";
+import { kontrolaZapojeni, navrhSchematu, navrhZapojeni, VYCHOZI_DELKA_SPOTREBICE, VYCHOZI_DELKY, type DruhKontroly, type PolozkaKontroly, type SpotrebicZapojeni } from "@caravanix/engine";
 import { Button, ExamplePicker, IconArrowRight, IconBattery, IconBolt, IconFridge, IconInverter, IconSnow, IconSun, IconVan, Notice, SegmentedControl } from "@caravanix/ui";
 import { ZiveSchema } from "./ZiveSchema.tsx";
 import { BlokoveSchema } from "./BlokoveSchema.tsx";
@@ -56,6 +56,7 @@ const kod = (o: unknown) => encodeURIComponent(JSON.stringify(o));
 
 export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Texts }) {
   const [pohled, setPohled] = useState<"obrazek" | "blok">("obrazek");
+  const [tisk, setTisk] = useState(0);
   // Bez odkazu se zadáním převezme výsledky předchozích kroků cesty (baterie, panely, měnič).
   const [s, set, prevzato] = useStavVUrl<Stav>(VYCHOZI, (c) => ({
     u: c.u,
@@ -109,6 +110,12 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(vstup), t, s.nb, s.zdroj230]);
   const kabely = useMemo(() => (z.stav === "ok" ? navrhSchematu(z.projekt) : []), [z]);
+  // Schéma ke kontrole: automatický kontrolní seznam z enginu (vlna 1, KALKULACKY_ALFA.md kap. N).
+  const kontrola = useMemo(
+    () => kontrolaZapojeni({ ...vstup, pocetBaterii: s.nb === 2 ? 2 : 1 }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [JSON.stringify(vstup), s.nb],
+  );
 
   const nazev = (id: string) => (z.stav === "ok" ? (z.projekt.komponenty.find((c) => c.id === id)?.nazev ?? id) : id);
   const vychoziDelka = (id: string) =>
@@ -122,14 +129,9 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
   // Nákupní seznam: metry kabelu podle průřezu (plus i mínus) a pojistky podle hodnoty – jen součty výsledků enginu.
   const metry = new Map<number, number>();
   const pojistky = new Map<number, number>();
-  let chyba = false;
   let pocetKabelu = 0;
   for (const k of kabely) {
-    if (k.vysledek === null) continue;
-    if (k.vysledek.stav !== "ok") {
-      chyba = true;
-      continue;
-    }
+    if (k.vysledek === null || k.vysledek.stav !== "ok") continue;
     const d = z.stav === "ok" ? (z.projekt.kabely.find((x) => x.id === k.id)?.delkaM ?? 0) : 0;
     metry.set(k.vysledek.prurez, (metry.get(k.vysledek.prurez) ?? 0) + 2 * d);
     // Booster má pojistku na obou koncích, hlavní vedení jistí hlavní pojistka (je v komponentách zvlášť).
@@ -185,6 +187,32 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     ...(s.boo ? [{ href: `/cs/kalkulacka-boosteru/?s=${kod({ u: napeti, a: s.ba, ah: s.ah, zn: true })}`, text: t["kalk.booster"], ikona: IconBolt }] : []),
     ...(s.men ? [{ href: `/cs/kalkulacka-menice/?s=${kod({ u: napeti, r: [{ n: t["kalk.menicRadek"], w: s.mw, r: "1", sou: true }] })}`, text: t["kalk.menic"], ikona: IconInverter }] : []),
   ];
+
+  const DESETINY = new Set(["proud", "odber", "nabijeni"]);
+  const textKontroly = (p: PolozkaKontroly) => {
+    const vars: Record<string, string> = {
+      kabely: (p.kabely ?? [])
+        .map((id) => {
+          const k = kabely.find((x) => x.id === id);
+          return k ? `${nazev(k.od)} → ${nazev(k.do)}` : id;
+        })
+        .join(t["kontrola.oddelovac"] ?? ", "),
+    };
+    for (const [k, x] of Object.entries(p.hodnoty ?? {})) vars[k] = fmt(x, DESETINY.has(k) ? 1 : 0);
+    return fill(t[`kontrola.${p.kod}.${p.druh}`] ?? t[`kontrola.${p.kod}`], vars);
+  };
+  const DRUHY: DruhKontroly[] = ["blok", "varovani", "ok", "info"];
+  const seznamKontrol =
+    kontrola.stav === "ok" ? (
+      <ul className="zap-kontroly">
+        {kontrola.polozky.map((p, i) => (
+          <li key={`${p.kod}-${i}`} className={`zap-kontrola zap-kontrola--${p.druh}`}>
+            <span className="zap-kontrola__druh">{t[`kontrola.druh.${p.druh}`]}</span>
+            <span className="zap-kontrola__text">{textKontroly(p)}</span>
+          </li>
+        ))}
+      </ul>
+    ) : null;
 
   const aktivniSestava = SESTAVY.find((x) => Object.entries(x.stav).every(([k, v]) => JSON.stringify(s[k as keyof Stav]) === JSON.stringify(v)))?.id ?? null;
 
@@ -320,34 +348,50 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
             {pohled === "obrazek" ? (
               <ZiveSchema key={z.projekt.kabely.map((k) => k.id).join()} t={ts} projekt={z.projekt} vychozi={null} />
             ) : (
-              <BlokoveSchema t={tb} projekt={z.projekt} kabely={kabely} />
+              <BlokoveSchema
+                t={tb}
+                projekt={z.projekt}
+                kabely={kabely}
+                tiskPozadavek={tisk}
+                poTisku={() => setTisk(0)}
+                priloha={
+                  seznamKontrol ? (
+                    <section className="zap-kontrola-priloha" aria-label={t["kontrola.priloha.h"]}>
+                      <h2>{t["kontrola.priloha.h"]}</h2>
+                      {seznamKontrol}
+                    </section>
+                  ) : null
+                }
+              />
             )}
-            {z.hlasky.includes("REGULATOR_NAD_100A") ? (
-              <Notice kind="warn" word={t["pozor"]}>
-                <p>{t["REGULATOR_NAD_100A"]}</p>
-              </Notice>
-            ) : null}
-            {z.nadBms ? (
-              <Notice kind="warn" word={t["pozor"]}>
-                <p>{fill(t["NAD_BMS"], { bms: s.bms })}</p>
-              </Notice>
-            ) : null}
-            {z.nadNabijeci ? (
-              <Notice kind="warn" word={t["pozor"]}>
-                <p>{fill(t["NAD_NABIJECI"], { mx: s.mx })}</p>
-              </Notice>
-            ) : null}
-            {z.hlasky.includes("MENIC_NAD_150A") && !chyba ? (
-              <Notice kind="warn" word={t["pozor"]}>
-                <p>{t["MENIC_NAD_150A"]}</p>
-              </Notice>
-            ) : null}
-            {chyba ? (
-              <Notice kind="block" word={t["blok"]}>
-                <p>{t["CHYBA_KABELU"]}</p>
-              </Notice>
-            ) : null}
           </section>
+
+          {kontrola.stav === "ok" ? (
+            <section className="zap-kontrola-sekce" aria-labelledby="zap-kontrola-h">
+              <h2 id="zap-kontrola-h">{t["kontrola.h"]}</h2>
+              <p className="cx-muted">{t["kontrola.lead"]}</p>
+              <p className="zap-kontrola__souhrn">
+                {DRUHY.filter((d) => kontrola.souhrn[d] > 0).map((d) => (
+                  <span key={d} className={`zap-kontrola__pocet zap-kontrola__pocet--${d}`}>
+                    {fill(t[`kontrola.souhrn.${d}`], { n: String(kontrola.souhrn[d]) })}
+                  </span>
+                ))}
+              </p>
+              {seznamKontrol}
+              <div className="cx-btns">
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    setPohled("blok");
+                    setTisk((x) => x + 1);
+                  }}
+                >
+                  {t["kontrola.tisk"]}
+                </Button>
+              </div>
+              <p className="cx-hint">{t[kontrola.souhrn.blok > 0 ? "kontrola.tiskBlok" : "kontrola.tiskHint"]}</p>
+            </section>
+          ) : null}
 
           <section className="zap-tabulka" aria-labelledby="zap-kabely">
             <h2 id="zap-kabely">{t["kabely.h"]}</h2>

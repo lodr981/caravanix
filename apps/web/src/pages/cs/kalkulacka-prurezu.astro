@@ -240,7 +240,7 @@ const radky = referencniTabulka().map((r) => ({
       display: none;
     }
   }
-  :global(.kp-vyrobce) {
+  .kp-vyrobce {
     display: grid;
     gap: var(--cx-space-3);
     padding: var(--cx-space-4) clamp(var(--cx-space-3), 3.5vw, var(--cx-space-5));
@@ -250,30 +250,90 @@ const radky = referencniTabulka().map((r) => ({
     background: var(--cx-surface);
     min-width: 0;
   }
-  :global(.kp-vyrobce > *) {
+  .kp-vyrobce > * {
     margin: 0;
   }
-  :global(.kp-vyrobce h2) {
+  .kp-vyrobce h2 {
     font-size: var(--cx-fs-h3);
   }
-  :global(.kp-vyrobce__srovnani) {
+  .kp-vyrobce__srovnani {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
     gap: var(--cx-space-3);
   }
-  :global(.kp-vyrobce__srovnani div) {
+  .kp-vyrobce__srovnani div {
     display: grid;
     gap: var(--cx-space-1);
   }
-  :global(.kp-vyrobce__srovnani dt) {
+  .kp-vyrobce__srovnani dt {
     color: var(--cx-muted);
   }
-  :global(.kp-vyrobce__srovnani dd) {
+  .kp-vyrobce__srovnani dd {
     margin: 0;
     font-size: var(--cx-fs-h3);
     font-weight: 700;
   }
-  :global(.kp-vyrobce__vysledek) {
+  .kp-vyrobce__vysledek {
     color: var(--cx-accent-text);
+  }
+  /* Dvě kritéria vedle sebe (vlna 1): oteplení, úbytek, případně výrobce; rozhodující řádek zvýrazněn. */
+  .kp-krit {
+    display: grid;
+    gap: var(--cx-space-3);
+    margin-top: var(--cx-space-4);
+    min-width: 0;
+  }
+  .kp-krit > * {
+    margin: 0;
+  }
+  .kp-krit h3 {
+    font-size: var(--cx-fs-body);
+    font-weight: 700;
+  }
+  .kp-krit__radky {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: var(--cx-space-3);
+  }
+  .kp-krit__radek {
+    display: grid;
+    align-content: start;
+    gap: var(--cx-space-1);
+    padding: var(--cx-space-3);
+    border: 1px solid var(--cx-line);
+    border-radius: var(--cx-radius-md);
+    min-width: 0;
+  }
+  .kp-krit__radek.is-rozhoduje {
+    border-color: var(--cx-accent);
+    box-shadow: inset 0 0 0 1px var(--cx-accent);
+  }
+  .kp-krit__nazev {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cx-space-2);
+    color: var(--cx-muted);
+  }
+  .kp-krit__znacka {
+    padding: 0 var(--cx-space-2);
+    border-radius: 999px;
+    background: var(--cx-accent);
+    color: var(--cx-on-accent);
+    font-size: var(--cx-fs-small);
+    font-weight: 700;
+  }
+  .kp-krit__hodnota {
+    font-size: var(--cx-fs-h3);
+    font-weight: 700;
+  }
+  .kp-krit__radek:not(.is-rozhoduje) .kp-krit__hodnota {
+    opacity: 0.75;
+  }
+  .kp-krit__pozn {
+    font-size: var(--cx-fs-small);
   }
 </style>

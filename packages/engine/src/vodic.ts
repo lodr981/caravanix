@@ -162,6 +162,69 @@ export function navrhVodice(vstup: VstupVodice): VysledekVodice {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Dvě kritéria vedle sebe (vlna 1, Radek 29. 11. 2026; docs/KALKULACKA_PRUREZU.md, oddíl „Dvě kritéria“).
+// Jen rozpis výpočtu navrhVodice: stejné vzorce, stejný výsledný průřez, nic nového se nepočítá jinak.
+// ---------------------------------------------------------------------------
+
+export interface KriteriaPrurezuOk {
+  stav: "ok";
+  /** Proud [A]. */
+  proud: number;
+  /** Pojistka z řady v1.1 (≥ 1,25 × proud) [A]. */
+  pojistka: number;
+  /** Nejmenší průřez z MM, který tuto pojistku snese (oteplení) [mm²]. */
+  prurezOteplen: number;
+  /** Max. pojistka pro prurezOteplen [A]. */
+  maxPojistkaOteplen: number;
+  /** Potřebná plocha podle úbytku napětí (spojitá hodnota před výběrem z řady) [mm²]. */
+  plochaUbytek: number;
+  /** Nejmenší průřez z MM, na kterém úbytek nepřekročí zadané procento [mm²]. */
+  prurezUbytek: number;
+  /** Úbytek [%] na prurezUbytek. */
+  ubytekNaUbytekProc: number;
+  /** Úbytek [%] na prurezOteplen (kdyby rozhodovalo jen oteplení). */
+  ubytekNaOteplenProc: number;
+  /** Výsledný průřez = větší z obou, totéž co navrhVodice().prurez [mm²]. */
+  prurez: number;
+  /** Totéž co navrhVodice().rozhodlo (při shodě „ubytek“). */
+  rozhodlo: "ubytek" | "oteplen";
+  /** Obě kritéria vedou na stejný průřez. */
+  shoda: boolean;
+}
+
+export type KriteriaPrurezu = KriteriaPrurezuOk | VysledekVodiceChyba;
+
+/** Rozpis průřezu na kritérium oteplení (pojistka) a kritérium úbytku napětí. Chyby stejně jako navrhVodice. */
+export function kriteriaPrurezu(vstup: VstupVodice): KriteriaPrurezu {
+  const v = navrhVodice(vstup);
+  if (v.stav !== "ok") return v;
+  const { napeti: U, hodnota: x, rezim, delka: L, ubytekProc: drop, zpetny: ret, prostredi } = vstup;
+  const I = rezim === "P" ? x / U : x;
+  const hot = prostredi === "h";
+  const rho = hot ? RHO_H : RHO_N;
+  const k = hot ? K_H : 1;
+  const Areq = (rho * L * ret * I) / ((U * drop) / 100);
+  // navrhVodice vrátil ok, takže oba indexy existují (průřez splňující obě podmínky je v MM).
+  const prurezUbytek = MM.find((m) => m >= Areq)!;
+  const prurezOteplen = MM.find((m) => maxFuse(m, k) >= v.pojistka)!;
+  const ubytek = (a: number) => ((rho * L * ret * I) / a / U) * 100;
+  return {
+    stav: "ok",
+    proud: I,
+    pojistka: v.pojistka,
+    prurezOteplen,
+    maxPojistkaOteplen: maxFuse(prurezOteplen, k),
+    plochaUbytek: Areq,
+    prurezUbytek,
+    ubytekNaUbytekProc: ubytek(prurezUbytek),
+    ubytekNaOteplenProc: ubytek(prurezOteplen),
+    prurez: v.prurez,
+    rozhodlo: v.rozhodlo,
+    shoda: prurezUbytek === prurezOteplen,
+  };
+}
+
 /** Referenční tabulka: prvních 14 průřezů z MM (jako v1, maxFuse bez 300 A). */
 export function referencniTabulka(): RadekTabulky[] {
   return MM.slice(0, 14).map((m) => {

@@ -78,6 +78,9 @@ export interface Zapojeni {
   /** Proud z baterie přes BMS a nabíjecí proud nad zadanou mez. */
   nadBms: boolean;
   nadNabijeci: boolean;
+  /** Součet odběrů z baterie (skříňka + měnič) a součet nabíjecích proudů [A] (pro kontrolu schématu). */
+  odberA: number;
+  nabijeniA: number;
 }
 
 /** Výchozí délky tras [m] podle id kabelu (typická malá dodávka jako R1). */
@@ -282,6 +285,8 @@ export function navrhZapojeni(vstup: VstupZapojeni): Zapojeni | Chyba {
     hlavniPojistkaA,
     nadBms: v.maxProudBmsA !== undefined && odber > v.maxProudBmsA,
     nadNabijeci: v.maxNabijeciA !== undefined && nabijeni > v.maxNabijeciA,
+    odberA: odber,
+    nabijeniA: nabijeni,
   };
 }
 
