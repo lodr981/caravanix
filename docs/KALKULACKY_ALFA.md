@@ -151,3 +151,9 @@ Rozšíření `bilanceSpotrebicu` (oddíl A) jen o **nové volitelné vstupy a v
 ## L. Soběstačnost podle sezóny (laik 18. 11. 2026: zimní spotřeba v letním měsíci)
 
 `sobestacnost({ …, WhDennePoSezonach?: { leto, jaroPodzim, zima } })` (každá 1–50 000 Wh, jinak NEPLATNY_VSTUP s polem `WhDennePoSezonach.<sezona>`). Sezóna měsíce `sezonaMesice(m)`: zima 11, 12, 1, 2; jaro/podzim 3, 4, 9, 10; léto 5–8. Když je vstup zadán, použije se pro zvolený měsíc (simulace, „co pomůže“, potřebné Wp, 3 dny bez slunce) spotřeba jeho sezóny a v `bilancePoMesicich` pro každý měsíc spotřeba jeho sezóny; `potrebaWpSezona` a `potrebaWpRok` počítají každý měsíc s jeho sezónou. Bez vstupu se nic nemění (WhDenne pro všechny měsíce).
+
+## M. Soběstačnost provázaná se spotřebiči (Radek 29. 11. 2026: „k soběstačnosti mi chybí provázání se spotřebou“)
+
+`spotrebaVybranych({ polozky: [{ WhSezony: { leto, jaroPodzim, zima }, zapnuto }] })` – nejvýš 50 položek, každá hodnota 0–50 000 Wh, `zapnuto` boolean; jinak NEPLATNY_VSTUP s polem (`polozky`, `polozky[i].zapnuto`, `polozky[i].WhSezony.<sezona>`). Výstup: `sezony[z]` = součet `WhSezony[z]` zapnutých položek; `poradi[z]` = indexy zapnutých položek seřazené podle `WhSezony[z]` sestupně, při shodě podle indexu.
+
+Web: soběstačnost má režim „Podle spotřebičů“. Seznam převezme z kalkulačky spotřebičů (Wh/den každé položky ve třech sezónách včetně vaření a trvalých odběrů) nebo si ho uživatel složí z katalogu (příkon × hodiny přes `bilanceSpotrebicu`). Do `sobestacnost` jde `WhDennePoSezonach = sezony` a `WhDenne = sezony[sezonaMesice(mesic)]`. „Bez největšího žrouta“ = druhé volání `sobestacnost` s vypnutou první položkou `poradi` zvolené sezóny; rozdíl dní ukáže web.

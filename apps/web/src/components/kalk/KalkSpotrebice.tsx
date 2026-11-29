@@ -188,6 +188,20 @@ export function KalkSpotrebice({ t }: { t: Texts }) {
       whLeto: bil.stav === "ok" ? bil.sezony.leto.WhDenneCelkem : undefined,
       whJaroPodzim: bil.stav === "ok" ? bil.sezony.jaroPodzim.WhDenneCelkem : undefined,
       whZima: bil.stav === "ok" ? bil.sezony.zima.WhDenneCelkem : undefined,
+      // Seznam pro soběstačnost: každá položka s Wh/den ve třech sezónách, vaření jako samostatná položka.
+      seznam:
+        bil.stav === "ok"
+          ? [
+              ...bil.polozky.map((p, i) => ({
+                n: nazev(i),
+                wl: p.WhSezony.leto,
+                wj: p.WhSezony.jaroPodzim,
+                wz: p.WhSezony.zima,
+                sk: i < radky.length ? radky[i]!.sk : "",
+              })),
+              ...(bil.WhVareni > 0 ? [{ n: t["sp.vareniPolozka"] ?? "", wl: bil.WhVareni, wj: bil.WhVareni, wz: bil.WhVareni, sk: "vareni" }] : []),
+            ]
+          : undefined,
     },
     aktivni,
   );

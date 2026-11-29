@@ -68,6 +68,15 @@ export interface HodnotyCesty {
   whLeto?: number;
   whJaroPodzim?: number;
   whZima?: number;
+  /** Seznam spotřebičů z kalkulačky spotřebičů: název a Wh/den v každé sezóně (pro soběstačnost, kapitola M). */
+  seznam?: PolozkaCesty[];
+}
+export interface PolozkaCesty {
+  n: string;
+  wl: number;
+  wj: number;
+  wz: number;
+  sk: string;
 }
 export function ctiCestu(): HodnotyCesty {
   try {
@@ -83,7 +92,9 @@ export function useUlozDoCesty(h: HodnotyCesty, aktivni: boolean) {
   useEffect(() => {
     if (!aktivni) return;
     try {
-      const ciste = Object.fromEntries(Object.entries(h).filter(([, v]) => typeof v === "number" && Number.isFinite(v) && v > 0));
+      const ciste = Object.fromEntries(
+        Object.entries(h).filter(([, v]) => (typeof v === "number" && Number.isFinite(v) && v > 0) || (Array.isArray(v) && v.length > 0)),
+      );
       sessionStorage.setItem(KLIC_CESTY, JSON.stringify({ ...ctiCestu(), ...ciste }));
     } catch {
       // úložiště nedostupné: cesta se jen nepřenese

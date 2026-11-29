@@ -676,6 +676,51 @@ export interface VstupSobestacnosti {
   WhDennePoSezonach?: Record<Sezona, number>;
 }
 
+/** Položka výběru spotřebičů pro soběstačnost (kapitola M). */
+export interface PolozkaVyberu {
+  /** Wh z baterie za den v jednotlivých sezónách (z bilanceSpotrebicu nebo z kalkulačky spotřebičů). */
+  WhSezony: Record<Sezona, number>;
+  /** Zda je spotřebič v daném období zapnutý (počítá se). */
+  zapnuto: boolean;
+}
+
+export interface SpotrebaVybranych {
+  stav: "ok";
+  /** Součet Wh/den zapnutých položek pro každou sezónu. */
+  sezony: Record<Sezona, number>;
+  /** Indexy zapnutých položek od největší spotřeby v dané sezóně; při shodě podle pořadí. */
+  poradi: Record<Sezona, number[]>;
+  hlasky: never[];
+}
+
+/** Součet spotřeby vybraných (zapnutých) spotřebičů podle sezóny a jejich pořadí (kapitola M). */
+export function spotrebaVybranych(vstup: { polozky: PolozkaVyberu[] }): SpotrebaVybranych | Chyba {
+  const polozky = (vstup ?? {}).polozky;
+  if (!Array.isArray(polozky) || polozky.length > 50) return chyba("polozky");
+  for (let i = 0; i < polozky.length; i++) {
+    const p = polozky[i]!;
+    if (typeof p?.zapnuto !== "boolean") return chyba(`polozky[${i}].zapnuto`);
+    for (const z of SEZONY) {
+      const e = mimo(`polozky[${i}].WhSezony.${z}`, p.WhSezony?.[z], 0, 50000);
+      if (e) return chyba(e);
+    }
+  }
+  const sezony = Object.fromEntries(
+    SEZONY.map((z) => [z, polozky.reduce((a, p) => a + (p.zapnuto ? p.WhSezony[z] : 0), 0)]),
+  ) as Record<Sezona, number>;
+  const poradi = Object.fromEntries(
+    SEZONY.map((z) => [
+      z,
+      polozky
+        .map((p, i) => ({ i, wh: p.WhSezony[z], on: p.zapnuto }))
+        .filter((x) => x.on)
+        .sort((a, b) => b.wh - a.wh || a.i - b.i)
+        .map((x) => x.i),
+    ]),
+  ) as Record<Sezona, number[]>;
+  return { stav: "ok", sezony, poradi, hlasky: [] };
+}
+
 /** Sezóna měsíce: zima listopad až únor, jaro/podzim březen, duben, září, říjen, léto květen až srpen. */
 export function sezonaMesice(mesic: number): Sezona {
   return [11, 12, 1, 2].includes(mesic) ? "zima" : [3, 4, 9, 10].includes(mesic) ? "jaroPodzim" : "leto";
