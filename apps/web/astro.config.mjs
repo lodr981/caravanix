@@ -3,6 +3,8 @@ import react from "@astrojs/react";
 
 // Jazyky: alfa jen cs. Další jazyk = nový profil v docs/profily/ a obsah v content/<kód>/.
 export default defineConfig({
+  // Adresa webu pro náhledy odkazů (og:image); při sestavení pro server ji předá Dockerfile (SITE_URL).
+  ...(process.env.SITE_URL ? { site: process.env.SITE_URL } : {}),
   integrations: [react()],
   i18n: {
     defaultLocale: "cs",

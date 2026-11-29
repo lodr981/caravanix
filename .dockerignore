@@ -1,0 +1,13 @@
+# Do obrazu jen to, co je potřeba k sestavení webu.
+.git
+**/node_modules
+**/dist
+**/.astro
+.env
+docs
+tests
+test-results
+playwright-report
+.lighthouseci
+coverage
+*.log

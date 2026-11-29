@@ -72,3 +72,4 @@ Tento soubor mění jen Radek. Agenti ho čtou a řídí se jím.
 | 2026-11-18 | Schváleny karty třídy A k příručkám 18–27 (sedmá a osmá dávka). |
 | 2026-11-18 | Schváleno úplné zapojení a blokové schéma (`docs/KALKULACKY_ALFA.md` kap. K). |
 | 2026-11-18 | Schválena spotřeba podle sezóny (kap. J a L); sezónní hodiny lednice doplnit do katalogu s kartou K-SPOTR (zásobník). |
+| 2026-11-29 | Radek: připravit nahrání na hosting „jako máme rozvadix“ – připraveno (Docker + Caddy, deploy/install.sh, deploy/nasadit.sh, docs/NASAZENI.md), nasazení až po volbě hostingu, domény a souhlasu. |

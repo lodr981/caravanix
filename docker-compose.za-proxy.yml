@@ -1,0 +1,27 @@
+# Caravanix za jiným reverzním proxy (varianta B, docs/NASAZENI.md), např. na stejném serveru jako rozvadix:
+# kontejner se připojí do docker sítě předního Caddy pod jménem „caravanix“ (ten pak předává: reverse_proxy caravanix:80)
+# a pro kontrolu poslouchá i lokálně na portu z .env (výchozí 8081). HTTPS a certifikát řeší přední Caddy.
+# Použití: v .env COMPOSE_FILE=docker-compose.za-proxy.yml, PROXY_SIT=<síť předního Caddy> (rozvadix: rozvadix_default).
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: https://${DOMAIN:?nastavte DOMAIN v .env}
+        VERZE: ${VERZE:-vyvoj}
+    restart: unless-stopped
+    command: caddy run --config /etc/caddy/Caddyfile.za-proxy --adapter caddyfile
+    ports: ["127.0.0.1:${PORT:-8081}:80"]
+    networks:
+      proxy:
+        aliases: [caravanix]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/verze.txt"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging: {driver: json-file, options: {max-size: "20m", max-file: "5"}}
+networks:
+  proxy:
+    name: ${PROXY_SIT:-rozvadix_default}
+    external: true

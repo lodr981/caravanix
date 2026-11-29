@@ -66,5 +66,9 @@
   "nav.spotrebice": "Spotřebiče",
   "nav.zapojeni": "Zapojení",
   "nav.otazky": "Otázky",
-  "home.hlavniStitek": "Začněte tady"
+  "home.hlavniStitek": "Začněte tady",
+  "404.title": "Stránka nenalezena – Caravanix",
+  "404.h1": "Tahle stránka tu není",
+  "404.text": "Adresa možná obsahuje překlep, nebo se stránka přestěhovala. Pokračujte na úvod.",
+  "404.uvod": "Na úvod"
 }

@@ -1,0 +1,19 @@
+# Caravanix na vlastním serveru (varianta A, docs/NASAZENI.md): jeden kontejner s Caddy servíruje statický web
+# a sám si vyřídí HTTPS certifikát. Nejjednodušší cesta: deploy/install.sh. Další verze: deploy/nasadit.sh.
+# Varianta B (za jiným proxy, např. na serveru rozvadixu): v .env nastavte COMPOSE_FILE=docker-compose.za-proxy.yml.
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: https://${DOMAIN:?nastavte DOMAIN v .env}
+        VERZE: ${VERZE:-vyvoj}
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    command: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    ports: ["80:80", "443:443"]
+    volumes: [caddy_data:/data, caddy_config:/config]
+    # stav ověřuje deploy/nasadit.sh zvenku: https://<doména>/verze.txt musí vrátit nasazený commit
+    logging: {driver: json-file, options: {max-size: "20m", max-file: "5"}}
+volumes: {caddy_data: {}, caddy_config: {}}

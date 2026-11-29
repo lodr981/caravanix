@@ -1,0 +1,9 @@
+# Caravanix za jiným reverzním proxy (varianta B v docs/NASAZENI.md, např. na stejném serveru jako rozvadix):
+# jen HTTP uvnitř serveru, HTTPS a certifikát řeší přední Caddy.
+{
+	auto_https off
+}
+
+:80 {
+	import /etc/caddy/caddy-web.caddy
+}
