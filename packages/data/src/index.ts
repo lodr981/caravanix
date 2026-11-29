@@ -58,7 +58,36 @@ export const solarMesta: DataSolarMesta = solarMestaJson as DataSolarMesta;
 
 import spotrebiceJson from "./spotrebice.json" with { type: "json" };
 
-export type SkupinaSpotrebice = "chlazeni" | "klimatizace" | "topeni" | "vareni" | "voda" | "elektronika";
+export type SkupinaSpotrebice = "chlazeni" | "klimatizace" | "topeni" | "vareni" | "voda" | "elektronika" | "hygiena" | "komfort" | "staly-odber";
+
+/**
+ * Výběr vybavení vozu (docs/design/VYBAVENI.md, docs/KALKULACKY_ALFA.md kap. O). `navrh` je příklad použití
+ * k úpravě (stejný status jako příklady kalkulaček), ne číslo z karty; příkon a rozsah jsou z karty položky.
+ */
+export interface VybavaKatalogu {
+  /** Filtr v panelu přidávání: kuchyně, chlazení a klima, topení a voda, práce a zábava, nabíjení, světla a větrání, hygiena a zdraví, zásuvky, běží pořád. */
+  kategorie: "kuchyne" | "chlazeni" | "topeni" | "prace" | "nabijeni" | "svetla" | "hygiena" | "zasuvky" | "stale";
+  /** Klíč ikony z @caravanix/ui (Icon + klíč), chybějící = obecná zásuvka. */
+  ikona: string;
+  /** pevne = okruh ve skříňce, zasuvka12/usb = ze zásuvky, zasuvka = sama zásuvka, 230 = přes měnič, pripojka = jen z přípojky, primo = bez okruhu (měnič, monitor). */
+  pripojeni: "pevne" | "zasuvka12" | "usb" | "zasuvka" | "230" | "pripojka" | "primo";
+  palivo?: "plyn" | "nafta";
+  velky230?: boolean;
+  ubytekProc?: 3 | 5 | 10;
+  /** Id doporučení výrobce pro průřez (doporuceni-vyrobcu.json). */
+  vyrobce?: string;
+  /** Položky se stejným návrhem okruhu nabídne web sloučit do jednoho okruhu. */
+  navrhOkruhu?: string;
+  tip?: boolean;
+  navrh: {
+    hodin?: number;
+    hodinSezona?: Partial<Record<"leto" | "jaroPodzim" | "zima", number>>;
+    pouziti?: number;
+    minut?: number;
+    trvale?: boolean;
+    ks?: number;
+  };
+}
 
 export interface SpotrebicKatalogu {
   id: string;
@@ -71,13 +100,19 @@ export interface SpotrebicKatalogu {
   rozsahW: [number, number];
   /** Typická doba chodu za den [h], je-li podložená; jinak null. */
   hodinDenne: number | null;
+  /** Doba chodu za den [h] podle sezóny, jen když ji podloží karta; chybějící sezóna použije hodinDenne. */
+  hodinSezona?: Partial<Record<"leto" | "jaroPodzim" | "zima", number>>;
   /** Rozběh nebo start [W], je-li v datasheetu; jinak null. */
   spickaW: number | null;
+  /** Odběr v pohotovosti [W], je-li v datasheetu. */
+  pohotovostW?: number;
   poznamka: string;
   karta: string;
+  /** Údaje pro výběr vybavení; bez nich se položka ve výběru nenabízí. */
+  vybava?: VybavaKatalogu;
 }
 
-/** Přehledový katalog spotřebičů s typickými příkony (karty K-SPOTR-0001 až 0006). */
+/** Přehledový katalog spotřebičů s typickými příkony (karty K-SPOTR-0001 až 0010 a 0040 až 0052). */
 export const spotrebice: Tabulka<SpotrebicKatalogu> = spotrebiceJson as unknown as Tabulka<SpotrebicKatalogu>;
 
 import r1Json from "./projekty/r1.json" with { type: "json" };

@@ -8,7 +8,7 @@ import { KatalogTabulka } from "../../components/KatalogTabulka.tsx";
 import t from "../../../../../content/cs/spotrebice.json";
 
 const T = t as Record<string, string>;
-const skupiny = ["chlazeni", "klimatizace", "topeni", "vareni", "voda", "elektronika"] as const;
+const skupiny = ["chlazeni", "klimatizace", "topeni", "vareni", "voda", "elektronika", "hygiena", "komfort", "staly-odber"] as const;
 const karty = [...new Set(spotrebice.polozky.map((p) => p.karta))].join(", ");
 ---
 

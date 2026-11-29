@@ -3,8 +3,11 @@
 // Základ je Phosphor Icons, řez Bold (MIT, © 2023 Phosphor Icons, licence v LICENSE-phosphor.txt vedle tohoto
 // souboru; evidence v docs/licence/EVIDENCE.md). Cesty jsou zkopírované z @phosphor-icons/core 2.1.1
 // (assets/bold), bez závislosti. Bold má na mřížce 256 tah 24 jednotek, tedy 2,25 px na mřížce 24.
-// Vlastní ikony oboru (baterie, booster, MPPT, pojistka, měnič, lednice, kabel) jsou kreslené na mřížce 24
-// stejným tahem 2,25 se zaoblenými konci a rohy, s okrajem asi 2 px jako Phosphor.
+// Vlastní ikony oboru (baterie, booster, MPPT, pojistka, měnič, lednice, kabel) a spotřebiče, které Phosphor
+// nemá (bojler, topení, vařiče, čerpadlo, mikrovlnka, konvice, odvlhčovač, CPAP, antény, deka, klimatizace,
+// plynová lahev, chladicí box, bodovka, LED pásek, zásuvky, vyhřívání nádrže, hlásič, fritéza)
+// jsou kreslené na mřížce 24 stejným tahem 2,25 se zaoblenými konci a rohy, s okrajem asi 2 px jako Phosphor.
+// Malé symboly paliva (kapka, plamen) uvnitř obrysu jsou plné, bez tahu, aby si zachovaly špičku.
 import type { ReactElement, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -111,6 +114,102 @@ export const IconCalendar = ph(
   "M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z",
 );
 
+// Spotřebiče (výběr vybavení v kalkulačce soběstačnosti), Phosphor Bold 2.1.1.
+/** Kávovar: hrnek s párou (coffee). */
+export const IconCoffee = ph(
+  "M212,76H32A12,12,0,0,0,20,88v48a100.24,100.24,0,0,0,26.73,68H32a12,12,0,0,0,0,24H208a12,12,0,0,0,0-24H193.27a100.75,100.75,0,0,0,20-32A44,44,0,0,0,256,128v-8A44.05,44.05,0,0,0,212,76Zm-16,60a76.27,76.27,0,0,1-42,68H86a76.27,76.27,0,0,1-42-68V100H196Zm36-8a20,20,0,0,1-12.57,18.55A97.17,97.17,0,0,0,220,136V101.68A20,20,0,0,1,232,120ZM68,48V24a12,12,0,0,1,24,0V48a12,12,0,0,1-24,0Zm40,0V24a12,12,0,0,1,24,0V48a12,12,0,0,1-24,0Zm40,0V24a12,12,0,0,1,24,0V48a12,12,0,0,1-24,0Z",
+);
+/** Notebook (laptop). */
+export const IconLaptop = ph(
+  "M232,156h-4V72a28,28,0,0,0-28-28H56A28,28,0,0,0,28,72v84H24a12,12,0,0,0-12,12v24a28,28,0,0,0,28,28H216a28,28,0,0,0,28-28V168A12,12,0,0,0,232,156ZM52,72a4,4,0,0,1,4-4H200a4,4,0,0,1,4,4v84H52ZM220,192a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V180H220ZM156,96a12,12,0,0,1-12,12H112a12,12,0,0,1,0-24h32A12,12,0,0,1,156,96Z",
+);
+/** Monitor nebo stolní počítač (desktop). */
+export const IconDesktop = ph(
+  "M208,36H48A28,28,0,0,0,20,64V172a28,28,0,0,0,28,28h68v12H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V200h68a28,28,0,0,0,28-28V64A28,28,0,0,0,208,36ZM48,60H208a4,4,0,0,1,4,4v72H44V64A4,4,0,0,1,48,60ZM208,176H48a4,4,0,0,1-4-4V160H212v12A4,4,0,0,1,208,176Z",
+);
+/** Televize (television-simple). */
+export const IconTv = ph(
+  "M216,60H157l27.52-27.52a12,12,0,0,0-17-17L128,55,88.49,15.51a12,12,0,0,0-17,17L99,60H40A20,20,0,0,0,20,80V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V80A20,20,0,0,0,216,60Zm-4,136H44V84H212Z",
+);
+/** Telefon (device-mobile). */
+export const IconPhone = ph(
+  "M176,12H80A28,28,0,0,0,52,40V216a28,28,0,0,0,28,28h96a28,28,0,0,0,28-28V40A28,28,0,0,0,176,12ZM76,76H180V180H76Zm4-40h96a4,4,0,0,1,4,4V52H76V40A4,4,0,0,1,80,36Zm96,184H80a4,4,0,0,1-4-4V204H180v12A4,4,0,0,1,176,220Z",
+);
+/** Router, mobilní internet a wifi (wifi-high). */
+export const IconRouter = ph(
+  "M144,204a16,16,0,1,1-16-16A16,16,0,0,1,144,204ZM239.61,83.91a176,176,0,0,0-223.22,0,12,12,0,1,0,15.23,18.55,152,152,0,0,1,192.76,0,12,12,0,1,0,15.23-18.55Zm-32.16,35.73a128,128,0,0,0-158.9,0,12,12,0,0,0,14.9,18.81,104,104,0,0,1,129.1,0,12,12,0,0,0,14.9-18.81ZM175.07,155.3a80.05,80.05,0,0,0-94.14,0,12,12,0,0,0,14.14,19.4,56,56,0,0,1,65.86,0,12,12,0,1,0,14.14-19.4Z",
+);
+/** Ventilátor (fan). */
+export const IconFan = ph(
+  "M236.85,134a64,64,0,0,0-87.43-42.11l14.22-56.77a12,12,0,0,0-5.17-13A64,64,0,0,0,86,127.52L29.72,143.59a12,12,0,0,0-8.69,11,64,64,0,0,0,127.56,10l42,40.7a12,12,0,0,0,13.86,2A64,64,0,0,0,236.85,134ZM116,128a12,12,0,1,1,12,12A12,12,0,0,1,116,128Zm8-92a40,40,0,0,1,14,2.53L124.6,92.17a36,36,0,0,0-25.85,14.88A40,40,0,0,1,124,36ZM105,192.1A40,40,0,0,1,45.5,164l53.18-15.19a36,36,0,0,0,25.8,15A39.84,39.84,0,0,1,105,192.1Zm104.7-21.56a39.92,39.92,0,0,1-9.21,10.89L160.73,143a35.9,35.9,0,0,0,.05-29.83,40,40,0,0,1,48.89,57.4Z",
+);
+/** Fén (hair-dryer). */
+export const IconHairDryer = ph(
+  "M200,88a32,32,0,1,0-32,32A32,32,0,0,0,200,88Zm-32,8a8,8,0,1,1,8-8A8,8,0,0,1,168,96Zm13.06,112.28,31.25-68.76A68,68,0,0,0,168,20a11.81,11.81,0,0,0-2,.16L28.71,43.05A19.94,19.94,0,0,0,12,62.78v50.44A19.94,19.94,0,0,0,28.71,133L124,148.83V200a20,20,0,0,0,16.69,19.7A44.06,44.06,0,0,0,184,256h16a12,12,0,0,0,0-24H184a20,20,0,0,1-18.41-12.19A20.09,20.09,0,0,0,181.06,208.28ZM36,66.17,168.93,44a44,44,0,0,1,0,88L36,109.83Zm130,89.67a11.81,11.81,0,0,0,2,.16,68.08,68.08,0,0,0,10.85-.88L160.27,196H148V152.83Z",
+);
+/** Elektrokolo: nabíjení kola (bicycle). */
+export const IconEBike = ph(
+  "M204,108a51.82,51.82,0,0,0-15.13,2.25L168.89,76H192a4,4,0,0,1,4,4,12,12,0,0,0,24,0,28,28,0,0,0-28-28H148a12,12,0,0,0-10.37,18l8.14,14H109.56L94.37,58A12,12,0,0,0,84,52H52a12,12,0,0,0,0,24H77.11L88.18,95,74,112.89a52.17,52.17,0,1,0,18.8,14.92l8.37-10.57L118,146.05A12,12,0,1,0,138.7,134L123.56,108h36.21l8.39,14.38A52,52,0,1,0,204,108ZM80,160a28,28,0,1,1-21.71-27.28l-15.7,19.83a12,12,0,0,0,18.82,14.9l15.7-19.83A27.84,27.84,0,0,1,80,160Zm124,28a28,28,0,0,1-23.11-43.79l12.74,21.84A12,12,0,0,0,214.37,154l-12.75-21.84c.79-.07,1.58-.11,2.38-.11a28,28,0,0,1,0,56Z",
+);
+/** Toaleta s ventilátorem nebo separační (toilet). */
+export const IconToilet = ph(
+  "M128,68a12,12,0,0,1-12,12H100a12,12,0,0,1,0-24h16A12,12,0,0,1,128,68Zm48.15,127.62,3.65,25.55A20,20,0,0,1,160,244H96a20,20,0,0,1-19.8-22.83l3.65-25.55A100.08,100.08,0,0,1,28,108,12,12,0,0,1,40,96H52V40A20,20,0,0,1,72,20H184a20,20,0,0,1,20,20V96h12a12,12,0,0,1,12,12A100.08,100.08,0,0,1,176.15,195.62ZM76,96H180V44H76Zm77.21,108.78a100.3,100.3,0,0,1-50.42,0L100.61,220h54.78ZM203.05,120H53a76,76,0,0,0,150.1,0Z",
+);
+/** Rádio a reproduktor (radio). */
+export const IconRadio = ph(
+  "M160,172a36,36,0,1,0-36-36A36,36,0,0,0,160,172Zm0-48a12,12,0,1,1-12,12A12,12,0,0,1,160,124Zm56-64H113.76l81.69-24.5a12,12,0,0,0-6.9-23l-160,48A12,12,0,0,0,20,72V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V80A20,20,0,0,0,216,60Zm-4,128H44V84H212ZM60,116a12,12,0,0,1,12-12H96a12,12,0,0,1,0,24H72A12,12,0,0,1,60,116Zm0,40a12,12,0,0,1,12-12H96a12,12,0,0,1,0,24H72A12,12,0,0,1,60,156Z",
+);
+/** Dron (drone). */
+export const IconDrone = ph(
+  "M42.06,109.94a48,48,0,1,1,67.88-67.88A12,12,0,0,1,93,59,24,24,0,1,0,59,93a12,12,0,1,1-17,17ZM163,59A24,24,0,1,1,197,93a12,12,0,1,0,17,17,48,48,0,1,0-67.88-67.88,12,12,0,0,0,17,17Zm33.94,87a12,12,0,0,0,0,17A24,24,0,1,1,163,197a12,12,0,0,0-17,17,48,48,0,1,0,67.88-67.88A12,12,0,0,0,197,146.06ZM93,197A24,24,0,1,1,59,163a12,12,0,0,0-17-17,48,48,0,1,0,67.88,67.88,12,12,0,1,0-17-17Zm71-88V147l24.49,24.48a12,12,0,0,1-17,17L147,164H109L84.49,188.49a12,12,0,0,1-17-17L92,147V109L67.51,84.49a12,12,0,0,1,17-17L109,92H147l24.48-24.49a12,12,0,0,1,17,17Zm-48,31h24V116H116Z",
+);
+/** Aku nářadí (toolbox). */
+export const IconTools = ph(
+  "M224,64H180V56a28,28,0,0,0-28-28H104A28,28,0,0,0,76,56v8H32A20,20,0,0,0,12,84V192a20,20,0,0,0,20,20H224a20,20,0,0,0,20-20V84A20,20,0,0,0,224,64ZM100,56a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4v8H100ZM220,88v32H196v-4a12,12,0,0,0-24,0v4H84v-4a12,12,0,0,0-24,0v4H36V88ZM36,188V144H60v4a12,12,0,0,0,24,0v-4h88v4a12,12,0,0,0,24,0v-4h24v44Z",
+);
+/** Kamera a alarm (security-camera). */
+export const IconCamera = ph(
+  "M244,132a12,12,0,0,0-12,12v12H197l-14.35-14.34,47.52-47.52a20,20,0,0,0,0-28.28l-56-56a20,20,0,0,0-28.32,0L6.42,150.47A22,22,0,0,0,22,188h33.7l26.14,26.14a20,20,0,0,0,28.29,0l55.51-55.51,15.52,15.51A19.86,19.86,0,0,0,195.31,180H232v12a12,12,0,0,0,24,0V144A12,12,0,0,0,244,132ZM160,29.67l15,15L55.71,164H26.81ZM96,194.34,77.65,176,192,61.66,210.34,80l-53.17,53.17h0Z",
+);
+
+// Spotřebiče a zdroje, druhá dávka (docs/design/VYBAVENI.md, oddíl 12), Phosphor Bold 2.1.1.
+/** Nafta: kanystr (gas-can). */
+export const IconDieselCan = ph(
+  "M200,20H131.31a19.86,19.86,0,0,0-14.14,5.86L105.66,37.37,90.14,21.86a20,20,0,0,0-28.28,0l-24,24a20,20,0,0,0,0,28.28L53.37,89.66,41.86,101.17A19.86,19.86,0,0,0,36,115.31V216a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V40A20,20,0,0,0,200,20ZM57.66,60,76,41.66,88.69,54.34,70.34,72.69ZM196,212H60V117L78.83,98.14h0L133,44h63ZM136,68a12,12,0,0,1,12-12h20a12,12,0,0,1,0,24H148A12,12,0,0,1,136,68Zm39.5,65.37L147.21,156l28.29,22.63a12,12,0,0,1-15,18.74l-32.5-26-32.5,26a12,12,0,0,1-15-18.74L108.79,156,80.5,133.37a12,12,0,0,1,15-18.74l32.5,26,32.5-26a12,12,0,0,1,15,18.74Z",
+);
+/** Sprcha: teplá voda (shower). */
+export const IconShower = ph(
+  "M68,236a16,16,0,1,1-16-16A16,16,0,0,1,68,236Zm16-48a16,16,0,1,0,16,16A16,16,0,0,0,84,188Zm-64,0a16,16,0,1,0,16,16A16,16,0,0,0,20,188Zm32,0a16,16,0,1,0-16-16A16,16,0,0,0,52,188ZM256,40a12,12,0,0,1-12,12H221L195.19,77.79,173.74,203.33a20,20,0,0,1-33.86,10.8l-98-98A20,20,0,0,1,52.72,82.25l125.5-21.44,29.29-29.3A12,12,0,0,1,216,28h28A12,12,0,0,1,256,40ZM169.32,86.68l-105,17.94,87.07,87.07Z",
+);
+/** Motor: ohřev vody výměníkem z motoru (engine). */
+export const IconEngine = ph(
+  "M236,100H225L190.83,65.86A19.86,19.86,0,0,0,176.69,60H144V44h20a12,12,0,0,0,0-24H100a12,12,0,0,0,0,24h20V60H64A20,20,0,0,0,44,80v48H28V108a12,12,0,0,0-24,0v64a12,12,0,0,0,24,0V152H44v16.69a19.86,19.86,0,0,0,5.86,14.14l39.31,39.31A19.86,19.86,0,0,0,103.31,228h73.38a19.86,19.86,0,0,0,14.14-5.86L225,188h11a20,20,0,0,0,20-20V120A20,20,0,0,0,236,100Zm-4,64H220a12,12,0,0,0-8.49,3.51L175,204H105L68,167V84H175l36.48,36.49A12,12,0,0,0,220,124h12Z",
+);
+/** Volba „bez“: klidný přeškrtnutý kruh (prohibit). */
+export const IconNone = ph(
+  "M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm84,108a83.6,83.6,0,0,1-16.75,50.28L77.72,60.75A84,84,0,0,1,212,128ZM44,128A83.6,83.6,0,0,1,60.75,77.72L178.28,195.25A84,84,0,0,1,44,128Z",
+);
+/** Lampička na čtení (lamp). */
+export const IconReadingLamp = ph(
+  "M251,147.27l-48-112A12,12,0,0,0,192,28H64a12,12,0,0,0-11,7.27l-48,112A12,12,0,0,0,16,164H116v40H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V164h48v28a12,12,0,0,0,24,0V164h28a12,12,0,0,0,11-16.73ZM34.2,140,71.91,52H184.09l37.71,88Z",
+);
+/** Tablet (device-tablet). */
+export const IconTablet = ph(
+  "M192,20H64A28,28,0,0,0,36,48V208a28,28,0,0,0,28,28H192a28,28,0,0,0,28-28V48A28,28,0,0,0,192,20ZM60,84H196v88H60Zm4-40H192a4,4,0,0,1,4,4V60H60V48A4,4,0,0,1,64,44ZM192,212H64a4,4,0,0,1-4-4V196H196v12A4,4,0,0,1,192,212Z",
+);
+/** Alarm a GPS lokátor: štít (shield-check). */
+export const IconShield = ph(
+  "M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z",
+);
+/** Kompresor na pneumatiky: pneumatika (tire). */
+export const IconCompressor = ph(
+  "M152,128c0-22.09,7.16-40,16-40s16,17.91,16,40-7.16,40-16,40S152,150.09,152,128Zm92,96a12,12,0,0,1-12,12H92c-18.5,0-35.3-12.22-47.32-34.4C33.92,181.74,28,155.6,28,128s5.92-53.74,16.68-73.6C56.7,32.22,73.5,20,92,20h72c18.5,0,35.3,12.22,47.32,34.4C222.08,74.26,228,100.4,228,128s-5.92,53.74-16.68,73.6a95.07,95.07,0,0,1-6.51,10.4H232A12,12,0,0,1,244,224ZM164,44c-18.92,0-40,34.5-40,84s21.08,84,40,84,40-34.5,40-84S182.92,44,164,44ZM54.33,155.59,73,142.24a12,12,0,0,1,13.94,0l14.66,10.46A186.77,186.77,0,0,1,100,128c0-3.61.11-7.2.31-10.75L80,102.75,52.09,122.68C52,124.44,52,126.21,52,128A160.1,160.1,0,0,0,54.33,155.59ZM56.54,90,73,78.24a12,12,0,0,1,13.94,0l16.91,12.07a134.79,134.79,0,0,1,12.8-35.91A95.07,95.07,0,0,1,123.19,44H92C78.44,44,63.77,61.73,56.54,90ZM92,212h31.19a95.07,95.07,0,0,1-6.51-10.4,115.79,115.79,0,0,1-6-12.91L80,166.75,61.14,180.22C69,200.08,80.88,212,92,212Z",
+);
+/** Lidé, sestava rodina (users-three). */
+export const IconFamily = ph(
+  "M164.38,181.1a52,52,0,1,0-72.76,0,75.89,75.89,0,0,0-30,28.89,12,12,0,0,0,20.78,12,53,53,0,0,1,91.22,0,12,12,0,1,0,20.78-12A75.89,75.89,0,0,0,164.38,181.1ZM100,144a28,28,0,1,1,28,28A28,28,0,0,1,100,144Zm147.21,9.59a12,12,0,0,1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12,12,0,0,1-1.82-22.91,20,20,0,1,0-24.78-28.3,12,12,0,1,1-21-11.6,44,44,0,1,1,73.28,48.35,92.18,92.18,0,0,1,22.85,21.69A12,12,0,0,1,247.21,153.59Zm-192.28-24c-9.48,2.05-21,10.55-29.33,21.65A12,12,0,0,1,6.41,136.79,92.37,92.37,0,0,1,29.26,115.1a44,44,0,1,1,73.28-48.35,12,12,0,1,1-21,11.6,20,20,0,1,0-24.78,28.3,12,12,0,0,1-1.82,22.91Z",
+);
+
 // ---------- Vlastní ikony oboru (mřížka 24, tah 2,25) ----------
 
 /** Baterie: tělo s pólem nahoře a dvěma dílky. */
@@ -158,6 +257,219 @@ export const IconCable = (p: IconProps) =>
     <path key="v" d="M14.5 12h7" />,
   ]);
 
+// ---------- Vlastní ikony spotřebičů (mřížka 24, tah 2,25) ----------
+
+/** Tři vlnky stoupajícího tepla nad topidlem. */
+const HEAT_WAVES = "M7 7.5c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5M12 7.5c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5M17 7.5c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5";
+const solid = { fill: "currentColor", stroke: "none" } as const;
+
+/** Bojler: válcová nádrž s teploměrem a dvěma trubkami. */
+export const IconWaterHeater = (p: IconProps) =>
+  base(p, [
+    <rect key="n" x="6" y="2.5" width="12" height="16" rx="3.5" />,
+    <path key="t" d="M9.5 18.5v3M14.5 18.5v3" />,
+    <path key="m" d="M12 7v4" />,
+    <circle key="b" cx="12" cy="13.5" r="1.75" fill="currentColor" />,
+  ]);
+/** Naftové topení: topidlo s vlnkami tepla a kapkou nafty. */
+export const IconHeaterDiesel = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="10.5" width="19" height="11" rx="2" />,
+    <path key="w" d={HEAT_WAVES} />,
+    <path key="k" {...solid} d="M12 12.6c-1.55 1.95-2.35 3.2-2.35 4.4a2.35 2.35 0 0 0 4.7 0c0-1.2-.8-2.45-2.35-4.4Z" />,
+  ]);
+/** Plynové topení: topidlo s vlnkami tepla a plamenem. */
+export const IconHeaterGas = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="10.5" width="19" height="11" rx="2" />,
+    <path key="w" d={HEAT_WAVES} />,
+    <path key="f" {...solid} d="M12.3 12.2c1.8 1.4 2.9 2.8 2.9 4.3a3.2 3.2 0 0 1-6.4 0c0-1 .4-1.9 1.1-2.6.2.8.7 1.3 1.3 1.5-.1-1.3.2-2.3 1.1-3.2Z" />,
+  ]);
+/** Plynový vařič: plamen nad tělem vařiče s ovladači. */
+export const IconGasStove = (p: IconProps) =>
+  base(p, [
+    <path key="f" d="M12 2.5c2.4 2 3.75 4 3.75 6a3.75 3.75 0 0 1-7.5 0c0-1.4.6-2.6 1.5-3.6.3 1 .9 1.7 1.6 2-.1-1.6.1-3.1.65-4.4Z" />,
+    <rect key="r" x="2.5" y="15.5" width="19" height="6" rx="2" />,
+    <circle key="o1" {...solid} cx="7" cy="18.5" r="1.15" />,
+    <circle key="o2" {...solid} cx="17" cy="18.5" r="1.15" />,
+  ]);
+/** Naftový vařič: hrnec na desce, v těle kapka nafty. */
+export const IconDieselStove = (p: IconProps) =>
+  base(p, [
+    <path key="h" d="M5.5 4.5h13v5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2ZM2.5 6.5h3M18.5 6.5h3" />,
+    <rect key="r" x="2.5" y="13.5" width="19" height="8" rx="2" />,
+    <path key="k" {...solid} d="M12 15.1c-1.1 1.4-1.7 2.3-1.7 3.2a1.7 1.7 0 0 0 3.4 0c0-.9-.6-1.8-1.7-3.2Z" />,
+  ]);
+/** Indukční deska: deska shora s varnou zónou (cívkou). */
+export const IconInduction = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="2.5" width="19" height="19" rx="3" />,
+    <circle key="z" cx="12" cy="12" r="6" />,
+    <circle key="c" cx="12" cy="12" r="2.4" />,
+  ]);
+/** Vodní čerpadlo: odstředivé čerpadlo s výtlakem a kapkou. */
+export const IconPump = (p: IconProps) =>
+  base(p, [
+    <circle key="c" cx="10" cy="13.5" r="7" />,
+    <path key="v" d="M10 6.5h11.5M21.5 4v5" />,
+    <path key="k" {...solid} d="M10 10c-1.7 2.1-2.6 3.5-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.3-.9-2.7-2.6-4.8Z" />,
+  ]);
+/** Mikrovlnná trouba: dvířka s okénkem a ovládání vpravo. */
+export const IconMicrowave = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="4.5" width="19" height="15" rx="2" />,
+    <rect key="o" x="5.5" y="7.5" width="9" height="9" rx="1" />,
+    <circle key="t1" {...solid} cx="18" cy="10" r="1.2" />,
+    <circle key="t2" {...solid} cx="18" cy="14" r="1.2" />,
+  ]);
+/** Rychlovarná konvice: konvice s uchem na podstavci. */
+export const IconKettle = (p: IconProps) =>
+  base(p, [
+    <path key="t" d="M7 6.5h8l1.75 12H5.25Z" />,
+    <path key="u" d="M15.25 8.5H18a2 2 0 0 1 2 2v2.5a2 2 0 0 1-2 2h-1.5" />,
+    <path key="h" d="M7 6.5 4 4.5M9.75 3.5h2.5M4.5 21.5h13" />,
+  ]);
+/** Odvlhčovač: skříň s mřížkou a kapkou. */
+export const IconDehumidifier = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="5" y="2.5" width="14" height="19" rx="2.5" />,
+    <path key="m" d="M8.5 6.5h7" />,
+    <path key="k" {...solid} d="M12 10.5c-1.8 2.2-2.7 3.7-2.7 5a2.7 2.7 0 0 0 5.4 0c0-1.3-.9-2.8-2.7-5Z" />,
+  ]);
+/** Dýchací přístroj (CPAP): přístroj, hadice a maska. */
+export const IconCpap = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="13" width="11" height="8.5" rx="2" />,
+    <path key="d" d="M6 17.25h4" />,
+    <path key="h" d="M8 13c0-3.3 2-5 6-5" />,
+    <path key="m" d="M17.5 2.5c1.9 0 3.5 3.3 3.5 5.6 0 1.6-1.6 2.4-3.5 2.4S14 9.7 14 8.1c0-2.3 1.6-5.6 3.5-5.6Z" />,
+  ]);
+/** Satelitní anténa (parabola) s ozařovačem a signálem. */
+export const IconSatelliteDish = (p: IconProps) =>
+  base(p, [
+    <path key="p" d="M4 9.5 14.5 20a7.5 7.5 0 0 1-10.5-10.5Z" />,
+    <path key="r" d="M9.25 14.75 15 9" />,
+    <circle key="o" cx="15.75" cy="8.25" r="1.1" fill="currentColor" />,
+    <path key="s" d="M16 3.5a4.5 4.5 0 0 1 4.5 4.5" />,
+  ]);
+/** Internet přes satelit: plochá anténa na stojanu s vlnami. */
+export const IconSatellite = (p: IconProps) =>
+  base(p, [
+    <rect key="a" x="3.5" y="7.25" width="11" height="5.5" rx="1.25" transform="rotate(35 9 10)" />,
+    <path key="s" d="M9 13.4v8.1M5.5 21.5h7" />,
+    <path key="v" d="M15 5.75A3.25 3.25 0 0 1 18.25 9M15 2.5A6.5 6.5 0 0 1 21.5 9" />,
+  ]);
+/** Elektrická deka: látka se zvlněným lemem a topným vodičem. */
+export const IconBlanket = (p: IconProps) =>
+  base(p, [
+    <path
+      key="d"
+      d="M4.5 4.5h15a2 2 0 0 1 2 2v12c-1.6 1.3-3.15 1.3-4.75 0s-3.15-1.3-4.75 0-3.15 1.3-4.75 0-3.15-1.3-4.75 0v-12a2 2 0 0 1 2-2Z"
+    />,
+    <path key="v" d="M6.5 8h10a1.6 1.6 0 0 1 0 3.2h-9a1.6 1.6 0 0 0 0 3.2h10" />,
+  ]);
+/** Klimatizace: nástěnná jednotka s proudem vzduchu. */
+export const IconAirCon = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="3.5" width="19" height="9" rx="2" />,
+    <path key="l" d="M6.5 9h11" />,
+    <path key="v" d="M8 16l-1.25 4.5M12 16v5M16 16l1.25 4.5" />,
+  ]);
+
+// Druhá dávka (docs/design/VYBAVENI.md, oddíl 12).
+/** Plynová lahev: válec s kulatými rameny, švem a ventilem. */
+export const IconGasBottle = (p: IconProps) =>
+  base(p, [
+    <path key="l" d="M5.5 21.5v-9a5.5 5.5 0 0 1 5.5-5.5h2a5.5 5.5 0 0 1 5.5 5.5v9Z" />,
+    <path key="s" d="M5.5 15h13" />,
+    <path key="v" d="M12 7V3.5M9.5 3.5h5" />,
+  ]);
+/** Chladicí box: širší víko s rukojetí, tělo s ovládáním. */
+export const IconCoolBox = (p: IconProps) =>
+  base(p, [
+    <rect key="v" x="2.5" y="6" width="19" height="4.5" rx="1.5" />,
+    <path key="t" d="M4 10.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.5" />,
+    <path key="r" d="M9 6V4h6v2" />,
+    <path key="o" d="M9.5 15.75h5" />,
+  ]);
+/** LED bodovka: světlo zapuštěné ve stropě s paprsky dolů. */
+export const IconSpotlight = (p: IconProps) =>
+  base(p, [
+    <path key="s" d="M2.5 4.5h19M8 4.5v1a4 4 0 0 0 8 0v-1" />,
+    <path key="p" d="M12 13v5.5M8 12.5l-2.75 4.5M16 12.5l2.75 4.5" />,
+  ]);
+/** LED pásek: pásek se třemi diodami, které svítí. */
+export const IconLedStrip = (p: IconProps) =>
+  base(p, [
+    <path key="p" d="M6.5 6v2.5M12 6v2.5M17.5 6v2.5" />,
+    <rect key="r" x="2.5" y="12" width="19" height="6.5" rx="1.5" />,
+    <rect key="d1" {...solid} x="5" y="13.75" width="3" height="3" rx=".5" />,
+    <rect key="d2" {...solid} x="10.5" y="13.75" width="3" height="3" rx=".5" />,
+    <rect key="d3" {...solid} x="16" y="13.75" width="3" height="3" rx=".5" />,
+  ]);
+/** Zásuvka USB-C: rámeček s oválným konektorem. */
+export const IconUsbSocket = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="2.5" width="19" height="19" rx="4" />,
+    <rect key="c" x="6.5" y="9.5" width="11" height="5" rx="2.5" />,
+  ]);
+/** Zásuvka 12 V (zapalovač): kruhová objímka se středovým kolíkem. */
+export const IconSocket12 = (p: IconProps) =>
+  base(p, [
+    <circle key="o" cx="12" cy="12" r="9.25" />,
+    <circle key="i" cx="12" cy="12" r="4.75" />,
+    <circle key="k" {...solid} cx="12" cy="12" r="1.5" />,
+  ]);
+/** Zásuvka 230 V: rámeček, kruhové lůžko a dvě dutinky. */
+export const IconSocket230 = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="2.5" width="19" height="19" rx="4" />,
+    <circle key="l" cx="12" cy="12" r="6.5" />,
+    <circle key="d1" {...solid} cx="9.25" cy="12" r="1.25" />,
+    <circle key="d2" {...solid} cx="14.75" cy="12" r="1.25" />,
+  ]);
+/** Vlastní spotřebič: zásuvka s plusem. */
+export const IconCustom = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="8" width="13.5" height="13.5" rx="3" />,
+    <circle key="d1" {...solid} cx="7" cy="14.75" r="1.2" />,
+    <circle key="d2" {...solid} cx="11.5" cy="14.75" r="1.2" />,
+    <path key="p" d="M18.75 2.5V8M16 5.25h5.5" />,
+  ]);
+/** Přímotop: topidlo s vlnkami tepla a bleskem. */
+export const IconHeaterElectric = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="10.5" width="19" height="11" rx="2" />,
+    <path key="w" d={HEAT_WAVES} />,
+    <path key="b" {...solid} d="M13 12.6 9.6 16.6h2.5l-.8 3.2 3.4-4.1h-2.5Z" />,
+  ]);
+/** Vyhřívání nádrže a potrubí: nádrž s hladinou a teplo zespodu. */
+export const IconTankHeater = (p: IconProps) =>
+  base(p, [
+    <rect key="n" x="2.5" y="2.5" width="19" height="10.5" rx="2" />,
+    <path key="h" d="M6 7.75c1-.8 2-.8 3 0s2 .8 3 0 2-.8 3 0 2 .8 3 0" />,
+    <path
+      key="w"
+      d="M7 21.5c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5M12 21.5c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5M17 21.5c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5"
+    />,
+  ]);
+/** Hlásič CO a plynu: hlásič na stropě, k němu stoupají výpary. */
+export const IconAlarmSensor = (p: IconProps) =>
+  base(p, [
+    <path key="h" d="M2.5 5h19M5 5v2.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5" />,
+    <path
+      key="v"
+      d="M8 20c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5M12 20c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5M16 20c-1-.85-1-1.65 0-2.5s1-1.65 0-2.5"
+    />,
+  ]);
+/** Horkovzdušná fritéza: tělo s ovladačem a šuplíkem s rukojetí. */
+export const IconAirFryer = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="4" y="2.5" width="16" height="19" rx="4" />,
+    <path key="s" d="M4 11h16M9 15.5h6" />,
+    <circle key="o" cx="12" cy="6.75" r="1.6" />,
+  ]);
+
 /** Značka Caravanixu: řez vodičem (prstenec izolace a měděné jádro). */
 export const Logo = (p: IconProps) => (
   <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" {...p}>
@@ -196,4 +508,56 @@ export const ICON_SET: { name: string; Icon: (p: IconProps) => ReactElement; sou
   { name: "IconInverter", Icon: IconInverter, source: "vlastni" },
   { name: "IconFridge", Icon: IconFridge, source: "vlastni" },
   { name: "IconCable", Icon: IconCable, source: "vlastni" },
+  // Spotřebiče
+  { name: "IconCoffee", Icon: IconCoffee, source: "phosphor" },
+  { name: "IconLaptop", Icon: IconLaptop, source: "phosphor" },
+  { name: "IconDesktop", Icon: IconDesktop, source: "phosphor" },
+  { name: "IconTv", Icon: IconTv, source: "phosphor" },
+  { name: "IconPhone", Icon: IconPhone, source: "phosphor" },
+  { name: "IconRouter", Icon: IconRouter, source: "phosphor" },
+  { name: "IconFan", Icon: IconFan, source: "phosphor" },
+  { name: "IconHairDryer", Icon: IconHairDryer, source: "phosphor" },
+  { name: "IconEBike", Icon: IconEBike, source: "phosphor" },
+  { name: "IconToilet", Icon: IconToilet, source: "phosphor" },
+  { name: "IconRadio", Icon: IconRadio, source: "phosphor" },
+  { name: "IconDrone", Icon: IconDrone, source: "phosphor" },
+  { name: "IconTools", Icon: IconTools, source: "phosphor" },
+  { name: "IconCamera", Icon: IconCamera, source: "phosphor" },
+  { name: "IconWaterHeater", Icon: IconWaterHeater, source: "vlastni" },
+  { name: "IconHeaterDiesel", Icon: IconHeaterDiesel, source: "vlastni" },
+  { name: "IconHeaterGas", Icon: IconHeaterGas, source: "vlastni" },
+  { name: "IconGasStove", Icon: IconGasStove, source: "vlastni" },
+  { name: "IconDieselStove", Icon: IconDieselStove, source: "vlastni" },
+  { name: "IconInduction", Icon: IconInduction, source: "vlastni" },
+  { name: "IconPump", Icon: IconPump, source: "vlastni" },
+  { name: "IconMicrowave", Icon: IconMicrowave, source: "vlastni" },
+  { name: "IconKettle", Icon: IconKettle, source: "vlastni" },
+  { name: "IconDehumidifier", Icon: IconDehumidifier, source: "vlastni" },
+  { name: "IconCpap", Icon: IconCpap, source: "vlastni" },
+  { name: "IconSatelliteDish", Icon: IconSatelliteDish, source: "vlastni" },
+  { name: "IconSatellite", Icon: IconSatellite, source: "vlastni" },
+  { name: "IconBlanket", Icon: IconBlanket, source: "vlastni" },
+  { name: "IconAirCon", Icon: IconAirCon, source: "vlastni" },
+  // Druhá dávka: zdroje, zásuvky, světla, sestavy
+  { name: "IconDieselCan", Icon: IconDieselCan, source: "phosphor" },
+  { name: "IconShower", Icon: IconShower, source: "phosphor" },
+  { name: "IconEngine", Icon: IconEngine, source: "phosphor" },
+  { name: "IconNone", Icon: IconNone, source: "phosphor" },
+  { name: "IconReadingLamp", Icon: IconReadingLamp, source: "phosphor" },
+  { name: "IconTablet", Icon: IconTablet, source: "phosphor" },
+  { name: "IconShield", Icon: IconShield, source: "phosphor" },
+  { name: "IconCompressor", Icon: IconCompressor, source: "phosphor" },
+  { name: "IconFamily", Icon: IconFamily, source: "phosphor" },
+  { name: "IconGasBottle", Icon: IconGasBottle, source: "vlastni" },
+  { name: "IconCoolBox", Icon: IconCoolBox, source: "vlastni" },
+  { name: "IconSpotlight", Icon: IconSpotlight, source: "vlastni" },
+  { name: "IconLedStrip", Icon: IconLedStrip, source: "vlastni" },
+  { name: "IconUsbSocket", Icon: IconUsbSocket, source: "vlastni" },
+  { name: "IconSocket12", Icon: IconSocket12, source: "vlastni" },
+  { name: "IconSocket230", Icon: IconSocket230, source: "vlastni" },
+  { name: "IconCustom", Icon: IconCustom, source: "vlastni" },
+  { name: "IconHeaterElectric", Icon: IconHeaterElectric, source: "vlastni" },
+  { name: "IconTankHeater", Icon: IconTankHeater, source: "vlastni" },
+  { name: "IconAlarmSensor", Icon: IconAlarmSensor, source: "vlastni" },
+  { name: "IconAirFryer", Icon: IconAirFryer, source: "vlastni" },
 ];

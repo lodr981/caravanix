@@ -112,6 +112,37 @@ Animace: pruhy, nádrž a sloupce grafu mění velikost přechodem `--cx-motion-
 
 Poznámka: „Co pomůže nejvíc“ teď ukazuje „+5 dní“ místo věty `sb.prinos` („vydržíte déle (dní navíc: {dny})“); klíč zůstal v souboru nepoužitý. Názvy variant (`sb.BATERIE_100AH` …) končí dvojtečkou, ta se v pruhu skrývá – autor ji může z textu odebrat.
 
+## Výběr spotřebičů (29. 11.)
+
+Rešerše k zadání Radka „schémata vybavení“ a k rozšíření zapojení. Výsledný koncept: `docs/design/VYBAVENI.md`. Prošel jsem 11 stránek naživo (prohlížeč) nebo přes text; vzhled nepřebíráme.
+
+| Zdroj | Co je dobré | Co ne |
+| --- | --- | --- |
+| RV Power Designer (kbcianfa.github.io) | knihovna asi 40 spotřebičů jako karty po skupinách s hledáním; na kartě W, h/den, AC/DC, Wh/den a jedna věta; 11 šablon na start; nápověda „AC pod 100 W: má 12V adaptér?“ | modální okno, hustý text, značky v názvech, výsledky na jiné záložce |
+| FarOutRide (Van Electrical Calculator) | léto a zima ve dvou sloupcích, počítá horší; profil „Sun Seeker / 3 Seasons / Snow Chaser“; zaškrtnutí „běží současně“ pro měnič; tlačítka předvyplnění | tabulka jako v Excelu, DC v ampérech a AC ve wattech, zkratky (CUR, PWR, INV), plyn a nafta úplně mimo |
+| EcoFlow (kalkulačka Delta Pro Ultra) | dlaždice s čárovou ikonou, názvem a „W / h denně“ po skupinách, tlačítko výsledku vždy vidět | vybraný stav jen malé zaškrtávátko, hodnoty nejdou upravit na místě, výsledek až na další stránce, prodej modelu |
+| Battle Born (Battery Bank Calculator) | pevný seznam typických spotřebičů + „vlastní“, počet kusů, u klimatizace volba velikosti | bez výchozích hodnot (všude „nevybráno“), 12 V / 230 V jen v názvu, cíl je košík |
+| Victron (článek „RV battery bank size“, 2026) | připomíná měnič naprázdno z datasheetu a občas nabíjené věci (drony, reproduktory), přirážka za měnič | jen tabulka, žádný nástroj, nic o plynu a sezónách |
+| The Van Smith (solar & battery calculator) | nezaškrtnuté položky šedé, sezóna léto / jaro a podzim / zima, rozpis „ze slunce / z jízdy / spotřeba / bilance“ | výběr jen pro dva typy dodávek, výchozí seznam prázdný |
+| OneSDR (solar calculator for vans) | jednoduché „+ Device“ a řádek W × h | prázdný začátek, bez ikon, bez vysvětlení |
+| Jackery (Power Calculator) | – | jediné pole „W“ a výběr modelu stanice; laik neví, co zadat |
+| explorist.life (Power Audit Calculator) | řádky s označením „běží současně“ pro měnič | stránku 29. 11. blokuje ochrana proti robotům, posuzováno jen z popisu |
+| promobil.de (Gas oder Strom im Wohnmobil) | srovnání plyn × elektřina po oblastech (chlazení, topení, voda, vaření) – přesně ta otázka, kterou si laik klade | čísla si odporují (u kávovaru 0,8 kWh na jedno vaření, ventilátor topení 1–2 kWh za hodinu), žádný nástroj |
+| camperstyle.de (Stromverbrauch) | doporučuje tabulku spotřebičů, upozorňuje, že štítek má někdy jen ampéry | jen článek a šablona ke stažení |
+
+Renogy (kalkulačka přesměrovává na nedostupnou adresu) a Bluetti (samostatný nástroj jsem nenašel) 29. 11. nešly. Německý interaktivní „Stromverbrauch Rechner“ pro obytňáky jsem nenašel, jen články s tabulkami: pro budoucí němčinu je to volné místo.
+
+**Čím budeme lepší**
+
+1. **Nejdřív způsob, ne spotřebič:** nikdo z nich neřeší „plyn, nafta, nebo indukce“. U nás volba přidá správné položky a hned ukáže, kolik to bere z baterie (plyn 0 Wh, indukce velké číslo přes měnič).
+2. **Typické hodnoty předvyplněné a ověřené kartou**, ale vždy přepsatelné na místě (EcoFlow je nedovolí upravit, Battle Born je nemá).
+3. **Sezóny u položky** (topení jen v zimě, lednice v létě víc) a výsledek podle zvoleného měsíce, ne jen „léto / zima“ za celé zadání.
+4. **Jedno vybavení pro tři výstupy:** energie za den, okruhy s průřezy a pojistkami, dny bez přípojky. Ostatní mají kalkulačky oddělené.
+5. **„Často zapomenuté“** jako vlastní skupina (měnič naprázdno, hlásiče, ventilátor WC, router, dron, CPAP).
+6. **Čitelnost pro 20–80 let:** žádné zkratky, popisky nad poli, cíle 48 px, žádné modální okno, žádný prodej.
+
+Zdroje: kbcianfa.github.io/RVPowerSystems · faroutride.com/van-electrical-calculator · ecoflow.com/ca/calculators/delta-pro-ultra · battlebornbatteries.com/pages/calculator · victronenergy.com/knowledge-articles/2026/9/12/rv-battery-bank-size · thevansmith.com/pages/camper-van-solar-battery-calculator · onesdr.com/solar-calculator-for-van-conversions · jackery.com/pages/jackery-power-calculator · shop.explorist.life/power-audit-calculator · promobil.de/weitere-ratgeber/gas-oder-strom-im-wohnmobil-was-spart-mehr-geld-und-schont-die-umwelt · camperstyle.de/stromverbrauch-und-stromsparen-im-wohnmobil
+
 ## Zdroje
 
 - https://www.omnicalculator.com/physics/battery-life

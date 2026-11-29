@@ -579,3 +579,55 @@ Stav všech: `navrh` (ověřovatel zatím neověřil). Všechny jsou třídy A.
 **Tvrzení:** U Euro 6 kolísá napětí chytrého alternátoru zhruba 12,6–15,5 V; booster spouštěný napětím (příklad nad 13,3 V) se nehodí, spouští se signálem D+ (pak pracuje od asi 11,7 V); připojení na zapalování je jen nouzové a může vybít startovací baterii.
 **Hlavní zdroj:** Votronic: Lade-Wandler VCC 1212-30, Montage- und Bedienungsanleitung, s. 1, 7, 8 (odkaz jako u K-LEKCE-0043).
 **Kdyby karta byla špatně:** Booster by se za jízdy nespouštěl, nebo by se zapalováním vybíjel startovací baterii a vůz by nenastartoval.
+
+## Vlna 1 (29. 11. 2026): nastavení LiFePO4
+
+Šest karet třídy A pro nástroj „Nastavení nabíjení LiFePO4“ a příručku „LiFePO4: nastavení, komprese a podvody“. Všechny ověřené 29. 11. (`docs/karty/nalezy/<id>-2026-11-29.md`), bez podstatného nálezu.
+
+## K-LFP-0001
+
+- [ ] Schvaluji
+
+**Tvrzení:** Nabíjecí napětí hotové baterie LiFePO4 se nastavuje podle návodu jejího výrobce; příklad Victron (Lithium Smart i Lithium NG): 12,8 V – absorpce 14,2 V a udržovací (float) 13,5 V, 25,6 V – absorpce 28,4 V a float 27,0 V; má-li nabíječ zvlášť napětí bulk, nastaví se stejně jako absorpce, režim storage stejně jako float.
+**Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, kap. 4.8 Charger settings a 5.2 Charging the battery and recommended charger settings (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/installation.html).
+**Kdyby karta byla špatně:** Nabíječe by baterii přebíjely nebo nikdy nenabily do plna; při napětí nad mezí článků hrozí poškození baterie.
+
+## K-LFP-0003
+
+- [ ] Schvaluji
+
+**Tvrzení:** U každého nabíječe obytné baterie LiFePO4 vypněte teplotní kompenzaci nabíjecího napětí, nebo ji nastavte na 0 mV/°C; lithiová baterie ji nepotřebuje.
+**Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, kap. 5.2 Recommended charger settings (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/operation.html).
+**Kdyby karta byla špatně:** Nabíječ s kompenzací by v chladu zvedal napětí nad doporučenou hodnotu a baterii přebíjel.
+
+## K-LFP-0004
+
+- [ ] Schvaluji
+
+**Tvrzení:** Pod dolní teplotní mezí z datasheetu baterie se nabíjení LiFePO4 musí zablokovat (BMS, nebo nabíječ, který BMS vypíná přes dálkové vypnutí); mez je u Victron Lithium Smart a NG +5 °C, u článku EVE LF280K 0 °C, nikdy ne níž než 0 °C; Victron NG navíc pod +15 °C omezuje nabíjecí proud na nejvýš 0,3C.
+**Hlavní zdroj:** Victron Energy: Lithium NG battery manual, kap. 5.3 Observe the operating conditions (https://www.victronenergy.com/media/pg/Lithium_NG_battery_12%2C8_V/en/operation.html).
+**Kdyby karta byla špatně:** Nabíjení v mrazu nevratně poškodí články (pokovení lithiem); uživatel by spoléhal na nabíječ místo BMS.
+
+## K-LFP-0010
+
+- [ ] Schvaluji
+
+**Tvrzení:** Trvalý odběr z baterie LiFePO4 držte pod trvalým proudem z datasheetu baterie a Victron doporučuje nejvýš 1C; deklarovaný trvalý proud nemusí být v praxi bez rizika – v testu promobil jedna baterie při svém deklarovaném trvalém proudu 250 A silně hřála a v následné pauze nouzově vypnula kvůli teplotě.
+**Hlavní zdroj:** Victron Energy: Lithium NG battery manual, kap. 5.2.1 Recommended discharge current (https://www.victronenergy.com/media/pg/Lithium_NG_battery_12%2C8_V/en/operation.html).
+**Kdyby karta byla špatně:** Trvalý odběr nad možnosti baterie a BMS: přehřátí, nouzové vypnutí uprostřed provozu, kratší životnost.
+
+## K-LFP-0011
+
+- [ ] Schvaluji
+
+**Tvrzení:** Póly baterie a článků se dotahují momentem podle výrobce a izolovaným nářadím a maximum se nepřekračuje: Victron Lithium Smart M8 10 Nm (12,8 V 50–100 Ah a 25,6 V 100 Ah), M8 14 Nm (12,8 V 160–200 Ah a 25,6 V 200 Ah), M10 20 Nm (12,8 V 300–330 Ah), Victron Lithium NG 10 Nm; článek EVE LF280K: vnitřní závit M6, méně než 8 Nm, účinná hloubka závitu 6 mm.
+**Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, kap. 4.5 Connecting battery cables a 4.9 Commissioning (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/installation.html).
+**Kdyby karta byla špatně:** Volný spoj na pólu se hřeje a může začít hořet; přetažený závit pólu článku se poškodí.
+
+## K-LFP-0012
+
+- [ ] Schvaluji
+
+**Tvrzení:** Lithiovou baterii z alternátoru nabíjejte jen přes prvek, který omezí proud (DC-DC nabíječ neboli booster, nebo BMS s alternátorovým vstupem), a nabíjení z alternátoru musí jít odpojit při vysokém napětí článků nebo vysoké teplotě; podle Victron se většina 12V alternátorů přehřeje a selže, když běží na plný výkon déle než 5 minut, a lithiová baterie s nízkým vnitřním odporem odebírá velký proud.
+**Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, System design and BMS selection guide, kap. 3.4 Charging from an alternator (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/system-design-and-bms-selection-guide.html).
+**Kdyby karta byla špatně:** Alternátor by lithiová baterie přetížila až k jeho přehřátí a poruše.

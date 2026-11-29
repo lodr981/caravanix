@@ -1,0 +1,93 @@
+/* Kontrolní seznam (vlna 1): schéma ke kontrole v průvodci zapojením a nastavení LiFePO4.
+   Nejdřív blok, pak varování, v pořádku, nezapomeňte. */
+.kontroly-sekce {
+  display: grid;
+  gap: var(--cx-space-4);
+  min-width: 0;
+}
+.kontroly-sekce > * {
+  margin: 0;
+}
+.kontrola__souhrn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cx-space-2);
+}
+.kontrola__pocet {
+  padding: var(--cx-space-1) var(--cx-space-3);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: var(--cx-fs-small);
+}
+.kontrola__pocet--blok {
+  background: var(--cx-block-bg);
+  color: var(--cx-block-fg);
+}
+.kontrola__pocet--varovani {
+  background: var(--cx-warn-bg);
+  color: var(--cx-warn-fg);
+}
+.kontrola__pocet--ok {
+  background: var(--cx-ok-bg);
+  color: var(--cx-ok-fg);
+}
+.kontrola__pocet--info {
+  border: 1px solid var(--cx-line);
+}
+.kontroly {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cx-space-2);
+  max-width: var(--cx-measure, 52rem);
+}
+.kontrola {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--cx-space-3);
+  align-items: baseline;
+  padding: var(--cx-space-2) var(--cx-space-3);
+  border-left: 4px solid var(--cx-line);
+  border-radius: var(--cx-radius-sm, 4px);
+}
+.kontrola__druh {
+  font-weight: 700;
+  font-size: var(--cx-fs-small);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kontrola--blok {
+  border-left-color: var(--cx-block-fg);
+  background: var(--cx-block-bg);
+  color: var(--cx-block-fg);
+}
+.kontrola--varovani {
+  border-left-color: var(--cx-warn-fg);
+  background: var(--cx-warn-bg);
+  color: var(--cx-warn-fg);
+}
+.kontrola--ok {
+  border-left-color: var(--cx-ok-fg);
+}
+.kontrola--ok .kontrola__druh {
+  color: var(--cx-ok-fg);
+}
+.kontrola--info .kontrola__druh {
+  color: var(--cx-muted);
+}
+@media (max-width: 30rem) {
+  .kontrola {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cx-space-1);
+  }
+}
+.kontroly-priloha {
+  display: grid;
+  gap: var(--cx-space-3);
+  margin-top: var(--cx-space-5);
+}
+.kontroly-priloha h2 {
+  margin: 0;
+  font-size: var(--cx-fs-h3);
+}

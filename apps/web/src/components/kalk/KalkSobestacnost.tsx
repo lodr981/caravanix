@@ -1,10 +1,12 @@
 // Kalkulačka soběstačnosti (oddíl G v docs/KALKULACKY_ALFA.md). Počítá engine, data měst z @caravanix/data.
 // Vizualizace jen převádějí výstup enginu na tvar (výška, šířka pruhu), nic nepočítají.
 import { useEffect, type CSSProperties } from "react";
-import { bilanceSpotrebicu, sezonaMesice, sobestacnost, spotrebaVybranych, type Sezona, type Soustava } from "@caravanix/engine";
-import { solarMesta, spotrebice as katalog } from "@caravanix/data";
+import { sezonaMesice, sobestacnost, spotrebaVybranych, type Sezona, type Soustava } from "@caravanix/engine";
+import { solarMesta } from "@caravanix/data";
 import { BarList, IconBattery, IconBolt, IconPlug, IconSolarPanel, IconSun, ResultCard, SegmentedControl, TankGauge } from "@caravanix/ui";
 import { ChybaVstupu, Cislo, CisloPosuvnik, Hlaska, NBSP, Predpoklady, Priklady, Sdileni, cislo, dnu, fill, fmt, useStavVUrl, useUlozDoCesty, Prevzato, OdkazNaSpotrebice, ctiCestu, type HodnotyCesty, type Texts } from "./spolecne.tsx";
+import { VybavaVozu, nazevRadku, typRadku } from "../vybava/VybavaVozu.tsx";
+import { PRAZDNA, platnaVybava, spotrebaVybavy, zPrevzatych, type PolozkaVybavy, type Vybava } from "../vybava/stav.ts";
 
 const cele = (n: number | undefined) => (n === undefined ? undefined : String(Math.round(n)));
 
@@ -23,8 +25,17 @@ interface RadekSob {
   ac: boolean;
 }
 const prevzaty = (r: RadekSob) => r.wl.trim() !== "" && r.wj.trim() !== "" && r.wz.trim() !== "";
-const zeSeznamu = (c: HodnotyCesty): RadekSob[] =>
-  (c.seznam ?? []).map((x) => ({ n: x.n, sk: x.sk, on: true, wl: String(Math.round(x.wl)), wj: String(Math.round(x.wj)), wz: String(Math.round(x.wz)), w: "", h: "", ac: false }));
+/** Starý seznam (sp, do 29. 11. 2026) → společné vybavení: převzaté řádky s Wh, ruční jako vlastní spotřebiče. */
+const zeStarehoSeznamu = (sp: RadekSob[]): Vybava => ({
+  sch: null,
+  ok: [],
+  p: sp.map((x): PolozkaVybavy => {
+    if (prevzaty(x)) return { ...zPrevzatych([{ n: x.n, wl: Number(x.wl), wj: Number(x.wj), wz: Number(x.wz) }])[0]!, on: x.on };
+    const id = `st${Math.random().toString(36).slice(2, 8)}`;
+    return { id, k: "vlastni", n: x.n, ks: "1", w: x.w, ac: x.ac, f: "h", h: x.h, hl: x.h, hj: x.h, hz: x.h, po: "1", mi: "10", on: x.on, okr: id };
+  }),
+});
+const zeSeznamu = (c: HodnotyCesty): Vybava => ({ sch: null, ok: [], p: zPrevzatych(c.seznam ?? []) });
 const VYCHOZI = {
   m: "praha",
   mes: 7 as number,
@@ -38,6 +49,7 @@ const VYCHOZI = {
   wz: "",
   sr: "c",
   sp: [] as RadekSob[],
+  vb: PRAZDNA as Vybava,
   jh: "0",
   ja: "30",
   pr: "0",
@@ -78,35 +90,31 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
     wl: cele(c.whLeto),
     wj: cele(c.whJaroPodzim),
     wz: cele(c.whZima),
-    ...(c.seznam?.length ? { sr: "s", sp: zeSeznamu(c) } : {}),
+    ...(c.seznam?.length ? { sr: "s", vb: zeSeznamu(c) } : {}),
   }));
   // Návrat z kalkulačky spotřebičů: převzít i seznam spotřebičů (uložený v cestě).
   useEffect(() => {
     if (zdroj !== "spotrebice") return;
     const c = ctiCestu();
-    if (c.seznam?.length) set({ sr: "s", sp: zeSeznamu(c) });
+    if (c.seznam?.length) set({ sr: "s", vb: zeSeznamu(c) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zdroj]);
+  // Starý odkaz (seznam sp) → společné vybavení.
+  useEffect(() => {
+    if (Array.isArray(s.sp) && s.sp.length > 0 && platnaVybava(s.vb).p.length === 0) set({ vb: zeStarehoSeznamu(s.sp), sp: [] });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.sp]);
   // Spotřeba podle sezóny z kalkulačky spotřebičů: pak se pro každý měsíc použije jeho sezóna.
   const poSezonach = s.wl.trim() && s.wj.trim() && s.wz.trim() ? { leto: cislo(s.wl), jaroPodzim: cislo(s.wj), zima: cislo(s.wz) } : undefined;
   const napeti = (s.u === 24 ? 24 : 12) as Soustava;
   const sezona: Sezona = sezonaMesice(s.mes);
-  const radkySp = Array.isArray(s.sp) ? s.sp : [];
+  const vb = platnaVybava(s.vb);
   const rezimSp = s.sr === "s";
-  // Řádky z katalogu přepočte engine (příkon × hodiny), převzaté mají Wh po sezónách.
-  const rucni = radkySp.map((x, i) => ({ x, i })).filter(({ x }) => !prevzaty(x));
-  const bilRucni = rucni.length
-    ? bilanceSpotrebicu({ napeti, polozky: rucni.map(({ x }) => ({ prikonW: cislo(x.w), hodinDenne: cislo(x.h), na230V: x.ac })) })
-    : null;
-  const whSezony = (i: number): Record<Sezona, number> => {
-    const x = radkySp[i]!;
-    if (prevzaty(x)) return { leto: cislo(x.wl), jaroPodzim: cislo(x.wj), zima: cislo(x.wz) };
-    const j = rucni.findIndex((y) => y.i === i);
-    return bilRucni && bilRucni.stav === "ok" ? bilRucni.polozky[j]!.WhSezony : { leto: Number.NaN, jaroPodzim: Number.NaN, zima: Number.NaN };
-  };
-  const vyberPolozky = (vypnout?: number) => radkySp.map((x, i) => ({ WhSezony: whSezony(i), zapnuto: x.on && i !== vypnout }));
-  const vyber = rezimSp ? spotrebaVybranych({ polozky: vyberPolozky() }) : null;
-  const spotrebaZeSeznamu = vyber && vyber.stav === "ok" && SEZ.every((z) => vyber.sezony[z] >= 1) ? vyber.sezony : null;
+  // Spotřeba vybavení: Wh každého řádku z enginu, součty a pořadí žroutů ze spotrebaVybranych (stav.ts).
+  const nazevR = (x: PolozkaVybavy) => nazevRadku(t, x);
+  const spv = rezimSp ? spotrebaVybavy(vb, napeti, typRadku, nazevR) : null;
+  const vyber = spv ? spv.vse : null;
+  const spotrebaZeSeznamu = spv && spv.chybaIndex < 0 && vyber && vyber.stav === "ok" && SEZ.every((z) => vyber.sezony[z] >= 1) ? vyber.sezony : null;
   const vstupSpotreby = (sez: Record<Sezona, number> | null) =>
     rezimSp
       ? sez
@@ -129,8 +137,10 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
   // Bez největšího žrouta zvolené sezóny: stejný výpočet s jeho vypnutím (rozdíl dní ukáže web).
   const zrout = vyber && vyber.stav === "ok" ? vyber.poradi[sezona][0] : undefined;
   const bezZrouta = (() => {
-    if (zrout === undefined || v.stav !== "ok") return null;
-    const v2 = spotrebaVybranych({ polozky: vyberPolozky(zrout) });
+    if (zrout === undefined || v.stav !== "ok" || !spv) return null;
+    const v2 = spotrebaVybranych({
+      polozky: spv.radky.map((x, i) => ({ WhSezony: x.wh ?? { leto: 0, jaroPodzim: 0, zima: 0 }, zapnuto: x.wh !== null && x.r.on && !x.r.pr && i !== zrout })),
+    });
     if (v2.stav !== "ok" || !SEZ.every((z) => v2.sezony[z] >= 1)) return null;
     const w = sobestacnost({
       mesto: s.m,
@@ -147,7 +157,6 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
     });
     return w.stav === "ok" ? w : null;
   })();
-  const zmenRadek = (i: number, z: Partial<RadekSob>) => set({ sp: radkySp.map((x, j) => (j === i ? { ...x, ...z } : x)) });
   const r = { t, chyba: t["spol.rozsah"]! };
 
   useUlozDoCesty({ u: s.u, wh: rezimSp ? spotrebaZeSeznamu?.[sezona] : cislo(s.wh), ahMam: cislo(s.ah), wp: cislo(s.wp) }, aktivni);
@@ -177,9 +186,9 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
           value={rezimSp ? "s" : "c"}
           onChange={(x) => {
             // Při prvním přepnutí na spotřebiče převzít seznam z kalkulačky spotřebičů, je-li v cestě.
-            if (x === "s" && radkySp.length === 0) {
+            if (x === "s" && vb.p.length === 0) {
               const c = ctiCestu();
-              set({ sr: "s", sp: c.seznam?.length ? zeSeznamu(c) : [] });
+              set({ sr: "s", vb: c.seznam?.length ? zeSeznamu(c) : PRAZDNA });
             } else set({ sr: x });
           }}
           options={[
@@ -188,53 +197,26 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
           ]}
         />
         {rezimSp ? (
-          <div className="kalk-blok sb-spotrebice">
-            {radkySp.length === 0 ? <p className="cx-hint">{t["sb.spPrazdny"]}</p> : null}
-            <ul className="sb-spotrebice__seznam">
-              {radkySp.map((x, i) => {
-                const wh = whSezony(i)[sezona];
-                return (
-                  <li key={i} className={`sb-spotrebic${x.on ? "" : " sb-spotrebic--vyp"}`}>
-                    <label className="kalk-check">
-                      <input type="checkbox" checked={x.on} onChange={(e) => zmenRadek(i, { on: e.target.checked })} />
-                      <span>{x.n || t["sb.spBezNazvu"]}</span>
-                    </label>
-                    {prevzaty(x) ? null : (
-                      <span className="sb-spotrebic__vstupy">
-                        <Cislo label={t["sb.spW"]} unit="W" value={x.w} onChange={(w) => zmenRadek(i, { w })} min={0} max={10000} chyba={t["spol.rozsah"]!} />
-                        <Cislo label={t["sb.spH"]} unit="h" value={x.h} onChange={(h) => zmenRadek(i, { h })} min={0} max={24} chyba={t["spol.rozsah"]!} />
-                      </span>
-                    )}
-                    <span className="sb-spotrebic__wh cx-num">{Number.isFinite(wh) ? `${fmt(wh, 0)}${NBSP}Wh` : "–"}</span>
-                    <button type="button" className="cx-btn cx-btn--quiet" onClick={() => set({ sp: radkySp.filter((_, j) => j !== i) })}>
-                      <span>{t["sb.spOdebrat"]}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="kalk-mrizka">
-              <Vyber
-                id="sb-katalog"
-                label={t["sb.spPridat"]!}
-                value=""
-                onChange={(id) => {
-                  const k = katalog.polozky.find((y) => y.id === id);
-                  if (!k) return;
-                  const c = (n: number) => String(n).replace(".", ",");
-                  set({ sp: [...radkySp, { n: k.nazev, sk: k.skupina, on: true, wl: "", wj: "", wz: "", w: c(k.prikonW), h: k.hodinDenne === null ? "1" : c(k.hodinDenne), ac: k.napajeni === "230V" }] });
-                }}
-                options={[{ value: "", label: t["sb.spPridatVyber"]! }, ...katalog.polozky.map((k) => ({ value: k.id, label: `${k.nazev} (${String(k.prikonW).replace(".", ",")} W)` }))]}
-              />
-            </div>
-            {spotrebaZeSeznamu ? (
-              <p className="cx-hint">
-                {fill(t["sb.spSoucet"], { mesic: MESICE[s.mes - 1]!, sezona: t[`sp.sezona.${sezona}`] ?? sezona, wh: fmt(spotrebaZeSeznamu[sezona], 0) })}
-              </p>
-            ) : radkySp.length ? (
-              <p className="cx-hint">{t["sb.spNicZapnuto"]}</p>
+          <VybavaVozu t={t} kontext="sobestacnost" napeti={napeti} sezona={sezona} vybava={vb} onChange={(x) => set({ vb: x })}>
+            {vb.p.length > 0 ? (
+              <div className="cx-btns">
+                <a
+                  className="cx-btn cx-btn--secondary"
+                  href={`/cs/zapojeni/?s=${encodeURIComponent(JSON.stringify({ u: napeti, ah: s.ah, wp: s.wp, sol: cislo(s.wp) > 0, vb }))}&z=sobestacnost`}
+                >
+                  <span>{t["vy.doZapojeni"]}</span>
+                </a>
+                <p className="cx-hint">{t["vy.doZapojeniHint"]}</p>
+              </div>
             ) : null}
-          </div>
+          </VybavaVozu>
+        ) : null}
+        {rezimSp && spotrebaZeSeznamu ? (
+          <p className="cx-hint">
+            {fill(t["sb.spSoucet"], { mesic: MESICE[s.mes - 1]!, sezona: t[`sp.sezona.${sezona}`] ?? sezona, wh: fmt(spotrebaZeSeznamu[sezona], 0) })}
+          </p>
+        ) : rezimSp && vb.p.length ? (
+          <p className="cx-hint">{t["sb.spNicZapnuto"]}</p>
         ) : null}
         <div className="kalk-mrizka kalk-mrizka--posuvniky">
           {rezimSp ? null : poSezonach ? (
@@ -341,10 +323,10 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
               <h2 id="sb-zrouti">{fill(t["sb.zrouti"], { mesic: MESICE[s.mes - 1]! })}</h2>
               <BarList
                 rows={vyber.poradi[sezona].slice(0, 6).map((i) => {
-                  const wh = whSezony(i)[sezona];
-                  const nej = whSezony(vyber.poradi[sezona][0]!)[sezona];
+                  const wh = spv!.radky[i]!.wh?.[sezona] ?? 0;
+                  const nej = spv!.radky[vyber.poradi[sezona][0]!]!.wh?.[sezona] ?? 0;
                   return {
-                    label: radkySp[i]!.n || t["sb.spBezNazvu"]!,
+                    label: nazevR(spv!.radky[i]!.r),
                     value: `${fmt(wh, 0)}${NBSP}Wh`,
                     share: nej > 0 ? wh / nej : 0,
                     tone: "copper" as const,
@@ -354,7 +336,7 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
               {bezZrouta && zrout !== undefined ? (
                 <p>
                   {fill(t[bezZrouta.vydrzi ? "sb.bezZroutaVydrzi" : "sb.bezZrouta"], {
-                    n: radkySp[zrout]!.n || t["sb.spBezNazvu"]!,
+                    n: nazevR(spv!.radky[zrout]!.r),
                     dny: bezZrouta.dnyBezPripojky !== null ? `${fmt(bezZrouta.dnyBezPripojky, 0)}${NBSP}${dnu(bezZrouta.dnyBezPripojky, t)}` : "",
                   })}
                 </p>

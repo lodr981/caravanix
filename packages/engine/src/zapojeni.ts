@@ -13,6 +13,8 @@ export const RADA_MPPT = [10, 15, 20, 30, 40, 50, 60, 70, 85, 100] as const;
 export const ZTRATA_BOOSTERU = 1.1;
 /** Nejvýš spotřebičů ve schématu (víc se do kresby nevejde čitelně). */
 export const MAX_SPOTREBICU = 8;
+/** Úplné zapojení: nejvýš 16 okruhů ve skříňce (kapitola O, Radek 29. 11. 2026: „víc spotřebičů“). */
+export const MAX_OKRUHU_UPLNE = 16;
 
 export interface SpotrebicZapojeni {
   id: string;
@@ -110,7 +112,7 @@ export function navrhZapojeni(vstup: VstupZapojeni): Zapojeni | Chyba {
   if (napetiVozu !== 12 && napetiVozu !== 24) return chyba("napetiVozu");
   if (v.maxProudBmsA !== undefined && !vRozsahu(v.maxProudBmsA, 1, 1000)) return chyba("maxProudBmsA");
   if (v.maxNabijeciA !== undefined && !vRozsahu(v.maxNabijeciA, 1, 1000)) return chyba("maxNabijeciA");
-  if (!Array.isArray(v.spotrebice) || v.spotrebice.length > MAX_SPOTREBICU) return chyba("spotrebice");
+  if (!Array.isArray(v.spotrebice) || v.spotrebice.length > (v.uplne ? MAX_OKRUHU_UPLNE : MAX_SPOTREBICU)) return chyba("spotrebice");
   const idcka = new Set<string>();
   for (let i = 0; i < v.spotrebice.length; i++) {
     const s = v.spotrebice[i]!;

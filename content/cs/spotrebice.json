@@ -26,5 +26,8 @@
   "napajeni.230V": "230 V",
   "zdroj": "Zdroje hodnot: karty {karty}.",
   "jakNaTo": "Spotřebu za den spočítáte v kalkulačce spotřebičů: příkon × hodin denně. Spotřebiče na 230 V berou z baterie víc kvůli ztrátě v měniči.",
-  "doKalkulacky": "Otevřít kalkulačku spotřebičů"
+  "doKalkulacky": "Otevřít kalkulačku spotřebičů",
+  "skupina.hygiena": "Hygiena",
+  "skupina.komfort": "Zdraví a komfort",
+  "skupina.staly-odber": "Běží pořád (klidové odběry)"
 }

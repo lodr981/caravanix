@@ -8,8 +8,9 @@ import tz from "../../../../../content/cs/zapojeni.json";
 import ka from "../../../../../content/cs/kalkulacky-alfa.json";
 import ts from "../../../../../content/cs/schema.json";
 import tb from "../../../../../content/cs/blokove-schema.json";
+import tv from "../../../../../content/cs/vybava.json";
 
-const t = { ...ka, ...tz } as Record<string, string>;
+const t = { ...ka, ...tv, ...tz } as Record<string, string>;
 ---
 
 <Zaklad title={t.title!} description={t.description!} noindex>

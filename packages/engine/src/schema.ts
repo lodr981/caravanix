@@ -18,6 +18,8 @@ export interface KabelSchematu {
   /** Kde je pojistka kabelu (výchozí „od“) a prvky v cestě. */
   pojistkaU: "od" | "do" | "obe" | "zadna";
   prvky: NonNullable<Projekt["kabely"][number]["prvky"]>;
+  /** Výrobce spotřebiče předepisuje pojistku větší, než kabel snese (navrhSVyrobcem; jen u kabelu s výrobcem). */
+  pojistkaNadKabel?: boolean;
 }
 
 export function navrhSchematu(projekt: Projekt): KabelSchematu[] {
@@ -37,13 +39,27 @@ export function navrhSchematu(projekt: Projekt): KabelSchematu[] {
       prostredi: "n",
     };
     let vysledek = navrhVodice(vstup);
+    let pojistkaNadKabel = false;
     const vyr = k.vyrobce ? doporuceniVyrobcu.polozky.find((x) => x.id === k.vyrobce) : undefined;
     if (vyr && vysledek.stav === "ok") {
       const sv = navrhSVyrobcem(vstup, vyr);
+      pojistkaNadKabel = sv.pojistkaNadKabel;
       if (sv.prurez !== null && sv.pojistka !== null && sv.maxPojistka !== null && sv.ubytekV !== null && sv.ubytekProc !== null)
         vysledek = { ...vysledek, prurez: sv.prurez, pojistka: sv.pojistka, maxPojistka: sv.maxPojistka, ubytekV: sv.ubytekV, ubytekProc: sv.ubytekProc };
     }
     const proudA = rezim === "I" ? hodnota : hodnota / projekt.napeti;
-    return { id: k.id, od: k.od, do: k.do, proudA, vysledek, rezimy: k.rezimy, popis: k.popis ?? null, druh: null, pojistkaU: k.pojistkaU ?? "od", prvky: k.prvky ?? [] };
+    return {
+      id: k.id,
+      od: k.od,
+      do: k.do,
+      proudA,
+      vysledek,
+      rezimy: k.rezimy,
+      popis: k.popis ?? null,
+      druh: null,
+      pojistkaU: k.pojistkaU ?? "od",
+      prvky: k.prvky ?? [],
+      ...(pojistkaNadKabel ? { pojistkaNadKabel } : {}),
+    };
   });
 }

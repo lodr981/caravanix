@@ -45,11 +45,183 @@ const blokove = [
 import { sobestacnost } from "@caravanix/engine";
 const rezVysledek = sobestacnost({ mesto: "praha", mesic: 7, panelyWp: 200, kapacitaAh: 200, napeti: 12, WhDenne: 800 });
 
+// Komponenty pro vybavení vozu (docs/design/VYBAVENI.md, oddíl 11). Ukázková data a texty jsou tady jako konstanty
+// (interní stránka; dev server soubory v content/ za běhu znovu nenačítá). Nic se nepočítá, čísla jsou jen ilustrace.
+import { VybaveniDemo, type VybaveniDemoData } from "../../../../../packages/ui/src/demo/VybaveniDemo.tsx";
+// Česká typografie: nezlomitelná mezera po jednopísmenné předložce či spojce a mezi číslem a jednotkou nebo tisíci.
+const nb = (s: string) =>
+  s.replace(/(?<=^|[\s( ])([vkszouai]) /gi, "$1 ").replace(/(\d) (?=\d{3}\b|[A-Za-z%×])/g, "$1 ");
+const typo = <T,>(v: T): T =>
+  (typeof v === "string" ? nb(v) : Array.isArray(v) ? v.map(typo) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typo(x)])) : v) as T;
+const slot = (id: string, title: string, valueText: string, icon: string) => ({ id, title, valueText, icon, description: `Okruh ${title}, pojistka ${valueText}` });
+const vybaveni: VybaveniDemoData = typo({
+  t: {
+    nav: "Vybavení",
+    title: "Vybavení vozu: dlaždice, štítky, pruh a skříňka",
+    lead: "Sedm komponent pro společný výběr spotřebičů. Ukázková data, nic se nepočítá; na webu čísla dá engine.",
+    "tiles.title": "Dlaždice voleb (OptionTiles)",
+    "bar.title": "Pruh rozdělený na části (SegmentBar)",
+    "bar.note": "Přepněte nahoře Vaření na Indukci: šrafovaná část naroste. Druhý pruh má úzkou část (částka je jen v legendě), třetí jen jednu část.",
+    "badges.title": "Štítky (Badge)",
+    "fields.title": "Počítadlo a textové pole (Stepper, TextField)",
+    "stepper.label": "Počet kusů",
+    "stepper.dec": "Ubrat kus",
+    "stepper.inc": "Přidat kus",
+    "stepper.unit": "ks",
+    "stepper.hint": "1 až 50 kusů. Šipkami nahoru a dolů po jednom, číslo jde i přepsat.",
+    "text.label": "Vlastní název",
+    "text.placeholder": "třeba Kávovar na kapsle",
+    "text.hint": "Název uvidíte v seznamu i ve schématu.",
+    "picker.title": "Panel s dlaždicemi (TilePicker)",
+    "picker.search": "Hledat spotřebič",
+    "picker.placeholder": "třeba kafe nebo wifi",
+    "picker.filter": "Skupina",
+    "picker.results": "Nalezeno: {n}",
+    "picker.added": "Přidáno {k}×",
+    "picker.aria": "Přidat: {n}",
+    "picker.ariaMore": "Přidat další: {n}",
+    "picker.announce": "Přidáno: {n}, teď {k}×.",
+    "picker.limit": "Víc než {n} kusů ukázka nepřidá. Začněte znovu.",
+    "picker.reset": "Začít znovu",
+    "fuse.title": "Pojistková skříňka (FuseBox)",
+    "fuse.stepper": "Obsazené okruhy (ukázka)",
+    "fuse.dec": "Ubrat okruh",
+    "fuse.inc": "Přidat okruh",
+    "fuse.label": "Pojistková skříňka",
+    "fuse.count": "Okruhů: {n} z {c}",
+    "fuse.empty": "volno",
+    "fuse.over": "Do skříňky se nevejde.",
+    "fuse.selected": "Vybraný okruh: {n}. Na webu se tu posune na jeho kartu.",
+  },
+  areas: [
+    {
+      name: "sg-va",
+      legend: "Vaření",
+      icon: "IconPot",
+      hint: "Plyn a nafta berou z baterie jen ventilátor a řízení. Indukce bere hodně a jde přes měnič.",
+      value: "plyn",
+      options: [
+        { value: "plyn", label: "Plyn", icon: "IconGasStove", badge: { tone: "zdroj", text: "bez elektřiny" }, detail: "0 Wh", share: 0 },
+        { value: "nafta", label: "Nafta", icon: "IconDieselStove", badge: { tone: "zdroj", text: "malý odběr 12 V" }, detail: "20 Wh", share: 0.02 },
+        { value: "indukce", label: "Indukce", icon: "IconInduction", badge: { tone: "menic", text: "přes měnič 230 V" }, detail: "1 111 Wh", share: 1 },
+        { value: "bez", label: "Bez", detail: "0 Wh", sub: "Vaříte venku nebo studenou kuchyni." },
+      ],
+    },
+    {
+      name: "sg-to",
+      legend: "Topení",
+      icon: "IconFlame",
+      hint: "V červenci topení neběží, zimní spotřeba je pod hodnotou.",
+      value: "nafta",
+      options: [
+        { value: "nafta", label: "Nafta", icon: "IconHeaterDiesel", badge: { tone: "zdroj", text: "malý odběr 12 V" }, detail: "0 Wh", sub: "v zimě 200 Wh", share: 0 },
+        { value: "plyn", label: "Plyn", icon: "IconHeaterGas", badge: { tone: "zdroj", text: "malý odběr 12 V" }, detail: "0 Wh", sub: "v zimě 130 Wh", share: 0 },
+        { value: "elektrina", label: "Elektřina", icon: "IconPlug", badge: { tone: "pripojka", text: "jen na přípojce" }, detail: "nepočítá se", sub: "Z baterie topit nejde." },
+        { value: "bez", label: "Bez", detail: "0 Wh" },
+      ],
+    },
+  ],
+  bars: Object.fromEntries(
+    (
+      [
+        ["plyn", "450", 450, "280", 280],
+        ["nafta", "470", 470, "280", 280],
+        ["indukce", "450", 450, "1 390", 1390],
+        ["bez", "450", 450, "280", 280],
+      ] as const
+    ).map(([k, a, av, b, bv]) => [
+      k,
+      {
+        label: `Přímo z 12 V ${a} Wh, přes měnič 230 V ${b} Wh za den`,
+        parts: [
+          { label: "Přímo z 12 V", value: av, valueText: `${a} Wh`, fill: "solid" as const },
+          { label: "Přes měnič 230 V", value: bv, valueText: `${b} Wh`, fill: "hatch" as const },
+        ],
+      },
+    ]),
+  ),
+  barsExtra: [
+    {
+      label: "Přímo z 12 V 1 780 Wh, přes měnič 230 V 60 Wh za den",
+      parts: [
+        { label: "Přímo z 12 V", value: 1780, valueText: "1 780 Wh", fill: "solid" },
+        { label: "Přes měnič 230 V", value: 60, valueText: "60 Wh", fill: "hatch" },
+      ],
+    },
+    {
+      label: "Přímo z 12 V 610 Wh, přes měnič nic",
+      parts: [
+        { label: "Přímo z 12 V", value: 610, valueText: "610 Wh", fill: "solid" },
+        { label: "Přes měnič 230 V", value: 0, valueText: "0 Wh", fill: "hatch" },
+      ],
+    },
+  ],
+  badges: [
+    { tone: "neutral", text: "12 V" },
+    { tone: "zdroj", text: "malý odběr 12 V" },
+    { tone: "menic", text: "přes měnič 230 V" },
+    { tone: "velky", text: "velký, běží sám" },
+    { tone: "pripojka", text: "jen na přípojce" },
+    { tone: "tip", text: "často zapomenuté" },
+    { tone: "prevzato", text: "převzato" },
+  ],
+  filters: [
+    { value: "vse", label: "Vše" },
+    { value: "kuchyne", label: "Kuchyně" },
+    { value: "chlazeni", label: "Chlazení a klima" },
+    { value: "prace", label: "Práce a zábava" },
+    { value: "nabijeni", label: "Nabíjení" },
+    { value: "svetla", label: "Světla a větrání" },
+    { value: "voda", label: "Voda a hygiena" },
+    { value: "tip", label: "Často zapomenuté" },
+  ],
+  tiles: [
+    { id: "kavovar", label: "Kávovar na kapsle", detail: "1 260 W · přes měnič", aria: "Kávovar na kapsle, 1 260 W, 230 V přes měnič", icon: "IconCoffee", group: "kuchyne", keywords: "kafe káva espresso" },
+    { id: "konvice", label: "Konvice", detail: "1 000 W · přes měnič", aria: "Konvice, 1 000 W, 230 V přes měnič", icon: "IconKettle", group: "kuchyne", keywords: "voda čaj" },
+    { id: "mikrovlnka", label: "Mikrovlnka", detail: "800 W · přes měnič", aria: "Mikrovlnka, 800 W, 230 V přes měnič", icon: "IconMicrowave", group: "kuchyne" },
+    { id: "lednice", label: "Kompresorová lednice", detail: "45 W · 12 V", aria: "Kompresorová lednice, 45 W, 12 V", icon: "IconFridge", group: "chlazeni", keywords: "chladnička" },
+    { id: "klima", label: "Střešní klimatizace", detail: "jen na přípojce", aria: "Střešní klimatizace, jen na přípojce", icon: "IconAirCon", group: "chlazeni" },
+    { id: "notebook", label: "Notebook přes USB-C", detail: "65 W · USB-C", aria: "Notebook přes USB-C, 65 W", icon: "IconLaptop", group: "prace", keywords: "počítač" },
+    { id: "router", label: "Router a mobilní internet", detail: "10 W · 12 V", aria: "Router a mobilní internet, 10 W, 12 V", icon: "IconRouter", group: "prace tip", keywords: "wifi internet" },
+    { id: "satelit", label: "Satelitní internet", detail: "35 W · 12 V", aria: "Satelitní internet, 35 W, 12 V", icon: "IconSatelliteDish", group: "prace", keywords: "starlink" },
+    { id: "telefon", label: "Nabíjení telefonu", detail: "20 W · USB", aria: "Nabíjení telefonu, 20 W, USB", icon: "IconPhone", group: "nabijeni", keywords: "mobil" },
+    { id: "dron", label: "Nabíjení dronu", detail: "60 W · 12 V", aria: "Nabíjení dronu, 60 W, 12 V", icon: "IconDrone", group: "nabijeni tip" },
+    { id: "ventilator", label: "Střešní ventilátor", detail: "25 W · 12 V", aria: "Střešní ventilátor, 25 W, 12 V", icon: "IconFan", group: "svetla" },
+    { id: "bodovka", label: "LED bodovka", detail: "1,7 W · 12 V", aria: "LED bodovka, 1,7 W, 12 V", icon: "IconBulb", group: "svetla", keywords: "světlo lampa" },
+    { id: "cerpadlo", label: "Vodní čerpadlo", detail: "41 W · 12 V", aria: "Vodní čerpadlo, 41 W, 12 V", icon: "IconPump", group: "voda" },
+    { id: "wc", label: "Ventilátor separačního WC", detail: "2 W · běží pořád", aria: "Ventilátor separačního WC, 2 W, běží pořád", icon: "IconToilet", group: "voda tip", keywords: "záchod" },
+    { id: "vlastni", label: "Vlastní spotřebič", detail: "název, příkon a čas zadáte sami", aria: "Vlastní spotřebič", icon: "IconPlug", group: "", custom: true },
+  ],
+  limit: 8,
+  slots: [
+    slot("lednice", "Lednice", "15 A", "IconFridge"),
+    slot("svetla", "Světla", "5 A", "IconBulb"),
+    slot("cerpadlo", "Čerpadlo", "5 A", "IconPump"),
+    slot("usb", "USB-C", "10 A", "IconPhone"),
+    slot("topeni", "Topení", "10 A", "IconHeaterDiesel"),
+    slot("internet", "Internet", "7,5 A", "IconSatelliteDish"),
+    slot("ventilator", "Ventilátor", "5 A", "IconFan"),
+    slot("zasuvka", "Zásuvka", "15 A", "IconPlug"),
+    slot("vyhrivani", "Vyhřívání", "5 A", "IconBlanket"),
+    slot("router", "Router", "3 A", "IconRouter"),
+    slot("monitor", "Monitor", "5 A", "IconDesktop"),
+    slot("tv", "Televize", "7,5 A", "IconTv"),
+    slot("wc", "WC", "3 A", "IconToilet"),
+    slot("cpap", "CPAP", "5 A", "IconCpap"),
+    slot("odvlhcovac", "Odvlhčovač", "7,5 A", "IconDehumidifier"),
+    slot("radio", "Rádio", "3 A", "IconRadio"),
+    slot("kamera", "Kamera", "3 A", "IconCamera"),
+    slot("kompresor", "Kompresor", "20 A", "IconTools"),
+  ],
+  capacity: 16,
+});
+
 const nav = [
   { href: "#barvy", label: t["nav.colors"] },
   { href: "#ikony", label: t["nav.icons"] },
   { href: "#podpis", label: t["nav.signature"] },
   { href: "#ovladani", label: t["nav.controls"] },
+  { href: "#vybaveni", label: vybaveni.t.nav ?? "" },
   { href: "#vysledek", label: t["nav.result"] },
   { href: "#tabulka", label: t["nav.table"] },
   { href: "#sdileni", label: t["nav.share"] },
@@ -147,7 +319,10 @@ const typeRows = levels.map(([k, wgt]) => ({
         {
           ICON_SET.map(({ name, Icon, source }) => (
             <li class="icons__item">
-              <Icon className="icons__glyph" />
+              <span class="icons__glyphs">
+                <Icon className="icons__glyph" />
+                <Icon className="icons__glyph icons__glyph--24" />
+              </span>
               <span class="icons__name">{name.replace("Icon", "")}</span>
               <span class="icons__src">{source === "phosphor" ? t["icons.phosphor"] : t["icons.own"]}</span>
             </li>
@@ -206,6 +381,14 @@ const typeRows = levels.map(([k, wgt]) => ({
             { label: t["gauges.bar2"], value: t["gauges.bar2v"], share: 0.28 },
           ]}
         />
+      </div>
+    </section>
+
+    <section id="vybaveni" class="demo-sec" aria-labelledby="vybaveni-h">
+      <h2 id="vybaveni-h">{vybaveni.t.title}</h2>
+      <p class="cx-muted">{vybaveni.t.lead}</p>
+      <div class="demo-panel demo-panel--wide">
+        <VybaveniDemo client:visible d={vybaveni} />
       </div>
     </section>
 
@@ -373,10 +556,19 @@ const typeRows = levels.map(([k, wgt]) => ({
     text-align: center;
     min-width: 0;
   }
+  .icons__glyphs {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--cx-space-3);
+  }
   .icons__item :global(.icons__glyph) {
     width: 32px;
     height: 32px;
     color: var(--cx-text);
+  }
+  .icons__item :global(.icons__glyph--24) {
+    width: 24px;
+    height: 24px;
   }
   .icons__name {
     font-weight: 600;
@@ -398,6 +590,34 @@ const typeRows = levels.map(([k, wgt]) => ({
   @media (min-width: 60rem) {
     .sig {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .demo-panel--wide {
+    max-width: 52rem;
+  }
+  .demo :global(.vyb) {
+    display: grid;
+    gap: var(--cx-space-7);
+  }
+  .demo :global(.vyb__block) {
+    display: grid;
+    gap: var(--cx-space-4);
+    min-width: 0;
+  }
+  .demo :global(.vyb__h) {
+    margin: 0;
+  }
+  .demo :global(.vyb__lead) {
+    margin: 0;
+  }
+  .demo :global(.vyb__two) {
+    display: grid;
+    gap: var(--cx-space-5);
+    align-items: start;
+  }
+  @media (min-width: 40rem) {
+    .demo :global(.vyb__two) {
+      grid-template-columns: auto minmax(0, 1fr);
     }
   }
   .gauges {

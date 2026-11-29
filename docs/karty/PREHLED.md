@@ -202,3 +202,48 @@ Nové karty (všechny třída A, stav `navrh`, ke schválení v osmé dávce v `
 **Použité existující karty (beze změny):** K-LEKCE-0001, -0004, -0005, -0006, -0007, -0008, -0009, -0015, -0016, -0019, -0020, -0024, -0025, -0027; K-VODIC-0013, -0015, -0021, -0023, -0024; K-VYROBCE-0001, -0004; K-SPOTR-0001.
 
 **Nedoloženo:** hodnota odporu a doba předbíjení (výrobce neuvádí, lekce bez čísla); místo odběru D+ v konkrétních vozech (podklady výrobců vozů pro nástavbáře nehledány); české předpisy pro revize plynu v obytném voze; průřez solárních kabelů od výrobce regulátoru; evropská verze návodu absorpční lednice (použit severoamerický RML 10.4).
+
+## Katalog spotřebičů a nabíjení LiFePO4, vlna 1 (29. 11. 2026)
+
+Rešeršér 29. 11. 2026 (zadání Radka 29. 11., doplněk k části B téhož dne). Všechny karty `navrh`, čekají na jedno kolo ověření; karty třídy A zapíše hlavní vlákno do `KE_SCHVALENI.md`. Zdroje jsou otevřené dokumenty výrobců (PDF přes pdftotext, stránky Victron jako HTML), u kopií je uvedeno, kde leží.
+
+### Katalog spotřebičů (`packages/data/src/spotrebice.json`, verze 2026-11-29)
+
+| ID | Třída | Tvrzení (zkráceně) | Položky katalogu |
+| --- | --- | --- | --- |
+| [K-SPOTR-0007](K-SPOTR-0007.md) | B | Topení podle modelů: Webasto Air Top 2000 STC 14–29 W, start 75 W; Autoterm AIR-2D 10–29 W, start bez čísla (žhavení až 120 s, vypnuté 30–40 mA); Truma VarioHeat (plyn) 0,85–3,65 A, pohotovost 0,004 A. | `topeni-webasto-air-top-2000-stc` (22 W, 14–29, špička 75), `topeni-autoterm-air-2d` (20 W, 10–29), `topeni-truma-varioheat` (27 W, 10–44) – nové |
+| [K-SPOTR-0008](K-SPOTR-0008.md) | B | Tlaková čerpadla: Shurflo 4008 2,8–7,5 A (11,3 l/min při 0 bar, 5,1 A při 2,1 bar); Lilie Soft max. 3,5 A (5,2 A u 3,1 bar), 7,5–11,3 l/min; Fiamma Aqua 8 1,4–2,7 A (7 l/min), 3,8–4,7 A (10 l/min). | `cerpadlo-shurflo-4008` (61 W, 34–90), `cerpadlo-lilie-soft` (42 W, 42–62), `cerpadlo-fiamma-aqua8-7` (25 W, 17–32), `cerpadlo-fiamma-aqua8-10` (51 W, 46–56) – nové |
+| [K-SPOTR-0009](K-SPOTR-0009.md) | B | Střešní ventilátor: Fiamma Turbo-Vent 0,3–3 A (4–36 W), MaxxFan okruh aspoň 5 A (60 W horní mez); po stupních výrobci neuvádějí, typicky 12 W beze změny. | `ventilator-strecha` – upřesněn rozsah 2–60 → 4–60 W, karta 0006 → 0009 |
+| [K-SPOTR-0010](K-SPOTR-0010.md) | B | Měnič zapnutý bez zátěže 4 W (250 VA) až 20 W (3 000 VA), typicky 10 W, 24 h; indukce v pohotovosti nevložena (datasheet s W nenalezen). | `menic-naprazdno` (10 W, 4–20, 24 h, napájení 12V) – nová |
+
+Typ `SpotrebicKatalogu` (`packages/data/src/index.ts`) má nové volitelné pole `hodinSezona` (Partial<Record<"leto" \| "jaroPodzim" \| "zima", number>>). **Zatím ho nemá žádná položka** – viz „Nedoloženo“.
+
+### Karty K-LFP (nová rodina: nastavení nabíjení a „co nepodcenit“ u LiFePO4)
+
+| ID | Třída | Tvrzení (zkráceně) | Použití |
+| --- | --- | --- | --- |
+| [K-LFP-0001](K-LFP-0001.md) | A | Napětí podle výrobce baterie; Victron 12,8 V 14,2 / 13,5 V, 25,6 V 28,4 / 27,0 V; bulk = absorpce, storage = float; 3,55 V/článek pod mezí článku 3,65 V. | nástroj nastavení nabíječe, lekce |
+| [K-LFP-0002](K-LFP-0002.md) | B | Absorpce 2 h (Victron); ukončovací proud hotové baterie Victron neuvádí; článek EVE: 0,5C do 3,65 V, konec při 0,05C (14 A u 280 Ah). | nástroj |
+| [K-LFP-0003](K-LFP-0003.md) | A | Teplotní kompenzace vypnutá nebo 0 mV/°C (Victron Smart 5.2, NG 5.2.1). | nástroj, lekce |
+| [K-LFP-0004](K-LFP-0004.md) | A | Pod mezí z datasheetu nabíjení blokovat (Victron +5 °C, článek EVE 0 °C, nikdy pod 0 °C), nabíječe vypínat přes BMS; NG pod +15 °C max. 0,3C. | nástroj, lekce zima |
+| [K-LFP-0005](K-LFP-0005.md) | B | Vyvážení: aspoň 2 h absorpce měsíčně (málo cyklované), 4–8 h (silně cyklované), nepřerušovat do „balanced“; série nejdřív každou baterii zvlášť do plna. | nástroj, lekce |
+| [K-LFP-0006](K-LFP-0006.md) | B | Hotová baterie ve voze: udržovat nabitou, nebo (téměř) plnou odpojit; po vypnutí podpětím hned dobít (1 Ah na 100 Ah, 10 mA zničí 200 Ah za > 8 dní). | odstávka baterie |
+| [K-LFP-0007](K-LFP-0007.md) | B | Články ve skladu: > 1 měsíc, 0–35 °C, 30–50 % (3,0–3,3 V), každých 6 měsíců cyklovat, nad 2,9 V; samovybíjení LF280N 3 %/měsíc. Rozpor s 0006 = jiný případ (sklad bez zátěže vs. vůz s klidovými odběry). | odstávka, co nepodcenit |
+| [K-LFP-0008](K-LFP-0008.md) | B | Komprese: EVE měří životnost pod 300 kgf (asi 83 kPa na čele LF280K): LF280K 6 000 / 2 500 cyklů (25 / 45 °C), LF280N 3 500 / 1 800; cykly bez sevření výrobce neuvádí (LF280K má rozporný popisek „Without fixture“). | co nepodcenit |
+| [K-LFP-0009](K-LFP-0009.md) | B | Kapacitu doloží jen měření (0,5C do vypnutí, bočník; postup EVE); promobil: 5 z 9 baterií o 1–5 % pod štítkem, dvě o 4 kg lehčí, než udává výrobce. QR / „B-grade“ bez zdroje. | co nepodcenit |
+| [K-LFP-0010](K-LFP-0010.md) | A | Trvalý proud ≤ datasheet BMS, Victron doporučuje ≤ 1C; promobil: baterie při deklarovaných 250 A přehřátá, nouzové vypnutí. Pojistka ≤ nejnižší z kabelu, baterie a systému. | co nepodcenit, měnič |
+| [K-LFP-0011](K-LFP-0011.md) | A | Moment pólů podle výrobce: Victron Smart M8 10 / 14 Nm, M10 20 Nm podle modelu, NG 10 Nm; článek EVE M6 < 8 Nm, závit 6 mm. | co nepodcenit, montáž |
+| [K-LFP-0012](K-LFP-0012.md) | A | Z alternátoru jen přes omezení proudu (booster nebo BMS s alternátorovým vstupem), nabíjení odpojitelné při přepětí článků a teplotě; 12V alternátor se na plný výkon přehřeje za > 5 min (Victron). Load dump bez zdroje. | booster, co nepodcenit |
+
+**Použité existující karty k „co nepodcenit“ (beze změny, nové karty nezakládám):** pojistka co nejblíž baterii K-VODIC-0013 (nejvýš 17,5 cm), K-LEKCE-0005 (hlavní pojistka Class T), K-LEKCE-0034 (pojistka na plusu každé lithiové baterie); nabíjení pod 0 °C K-LEKCE-0002 a 0003; paralelně jen stejný typ a stáří K-LEKCE-0010 a 0035; booster K-LEKCE-0001 a 0049; moment z návodu obecně K-LEKCE-0041; klidový odběr K-LEKCE-0028; měnič naprázdno K-LEKCE-0015.
+
+**Nálezy pro hlavní vlákno (test podstatnosti, nic dalšího jsem neměnil):**
+
+1. **Sezónní hodiny lednice (`hodinSezona`) nevkládám.** Body 25 °C (6 h) a 32 °C (12 h) jsou v K-SPOTR-0001 ze stránek Dometic CRX 50, které dnes vracejí 404 (5 pokusů, i nástupce NRX má na stránce výrobce jen 25 °C: produktová karta NRX, asi 0,77 A průměrně při 25 °C). Žádný otevřený zdroj výrobce nedává spotřebu pod 25 °C, takže zima nemá zdroj, a přiřazení sezóny k venkovní teplotě (léto = 32 °C, jaro a podzim = 25 °C) je rozhodnutí modelu, ne údaj výrobce. Návrh, pokud mistr přiřazení schválí: `{ "leto": 12, "jaroPodzim": 6 }` a zima chybí, takže platí `hodinDenne` 12 h (na bezpečné straně). Pro jaro a podzim by to snížilo spotřebu lednice na polovinu, tedy méně opatrný výsledek, proto ne bez rozhodnutí.
+2. **Generická položka `cerpadlo` (K-SPOTR-0005):** Fiamma 10 l/min má podle návodu 3,8–4,7 A, ne 3,4 A (prodejce); horní mez 54 W je o 2 W pod návodem. Nepodstatné, neměněno.
+3. **Podklad `RESERSE_POSTUPY.md`, LFP-1:** Victron chce nabít každou baterii předem do plna jen při řazení do série (kap. 4.3.1), ne vždy. Opraveno v K-LFP-0005, podklad neměním.
+4. **Ventilátor:** typická hodnota 12 W nemá zdroj výrobce (jen prodejce). Střed rozsahu Fiamma by byl asi 20 W, rozdíl asi 64 Wh za den při 8 h; nechávám 12 W.
+
+**Nedoloženo (bez zdroje, jen obecné varování bez čísla):** spotřeba kompresorové lednice pod 25 °C a otevřený dokument výrobce s 25 i 32 °C; příkon ventilátoru po stupních (Fiamma, MaxxFan, Dometic); indukční vařič v pohotovosti ve W; startovní příkon svíčky Autoterm a startovní odběr VarioHeat; ukončovací proud hotové baterie (Victron); počet cyklů článku bez sevření; ověření QR kódu a „B-grade“ článků výrobcem (EVE, CATL, CALB nenalezeno); napěťová špička alternátoru při odpojení BMS; texty IEC 62620 a IEC 61960-3 (jen číslem). Datasheety LF304, CATL a CALB jsem v rozpočtu neotevřel.
+
+**K ověření (jedno kolo):** u K-SPOTR-0007 až 0010 hodnoty proti tabulkám PDF a přepočty na W (zvlášť posunuté řádky v Annex 1 Autoterm a v tabulce Smart Serie Lilie, sloupce Phoenix VE.Direct); u K-LFP citace Victron (kapitoly operation 5.2–5.5 Smart, 5.2.1–5.4 NG, installation 4.5, 4.7, 4.8), čísla EVE LF280K a LF280N (zvlášť rozporný popisek „Without fixture“ v 6.1 bod 5) a výsledky promobil.

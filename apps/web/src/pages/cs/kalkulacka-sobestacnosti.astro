@@ -2,7 +2,9 @@
 // Kalkulačka soběstačnosti (docs/KALKULACKY_ALFA.md). Zkušební verze pro lokální alfu.
 import KalkStranka from "../../layouts/KalkStranka.astro";
 import { KalkSobestacnost } from "../../components/kalk/KalkSobestacnost.tsx";
-import t from "../../../../../content/cs/kalkulacky-alfa.json";
+import tk from "../../../../../content/cs/kalkulacky-alfa.json";
+import tv from "../../../../../content/cs/vybava.json";
+const t = { ...tk, ...tv };
 ---
 
 <KalkStranka prefix="sb">

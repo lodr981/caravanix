@@ -39,6 +39,6 @@ describe("kriteriaPrurezu", () => {
     expect(kriteriaPrurezu({ napeti: 12, rezim: "P", hodnota: 0, delka: 1, ubytekProc: 3, zpetny: 2, prostredi: "n" })).toEqual({ stav: "chyba", hlasky: ["NEPLATNY_VSTUP"] });
     const h = kriteriaPrurezu({ napeti: 12, rezim: "I", hodnota: 250, delka: 1, ubytekProc: 3, zpetny: 2, prostredi: "n" });
     expect(h.stav).toBe("chyba");
-    expect(h.hlasky).toEqual(["HLAVNI_VEDENI"]);
+    if (h.stav === "chyba") expect(h.hlasky).toEqual(["HLAVNI_VEDENI"]);
   });
 });

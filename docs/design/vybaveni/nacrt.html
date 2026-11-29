@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vybavení vozu – náčrt</title>
+<!--
+  Drátěný náčrt ke konceptu docs/design/VYBAVENI.md (designér, 29. 11. 2026).
+  JEN INTERNÍ: ukázková data, nic se nepočítá, texty nejsou z content/cs. Tokeny jsou opsané z packages/ui/src/tokens.css
+  pod stejnými názvy, aby šly při implementaci 1 : 1 nahradit. Ikony jsou zástupné čtverce s klíčem z oddílu 12.
+-->
+<style>
+:root {
+  --cx-bg:#F6F4F0; --cx-surface:#FFFFFF; --cx-surface2:#EEEAE3; --cx-text:#1B1815; --cx-muted:#57504A;
+  --cx-border:#857B70; --cx-line:#E2DCD3; --cx-accent:#7A3A17; --cx-on-accent:#FFFFFF; --cx-accent-text:#74361A;
+  --cx-copper:#B4652F; --cx-copper-soft:#F2DFCF; --cx-warn-fg:#5E3A00; --cx-warn-bg:#F8ECD2; --cx-ok-fg:#17502F; --cx-ok-bg:#E3EFE5;
+  --cx-display-bg:#1C1916; --cx-display-text:#F5F1EA; --cx-display-muted:#B9AFA3; --cx-display-accent:#E3A574;
+  --cx-tap:max(48px,2.75rem); --cx-r-sm:6px; --cx-r-md:10px; --cx-r-lg:14px; --cx-motion:200ms;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cx-bg:#12100E; --cx-surface:#1C1915; --cx-surface2:#26221D; --cx-text:#F2EDE5; --cx-muted:#BFB4A6;
+    --cx-border:#91867A; --cx-line:#332D27; --cx-accent:#E2A070; --cx-on-accent:#1A0F08; --cx-accent-text:#E9AE80;
+    --cx-copper:#D4864D; --cx-copper-soft:#4A3020; --cx-warn-fg:#F3CB7C; --cx-warn-bg:#2B2110; --cx-ok-fg:#A6E0B8; --cx-ok-bg:#142519;
+    --cx-display-bg:#0A0908; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --cx-bg:#12100E; --cx-surface:#1C1915; --cx-surface2:#26221D; --cx-text:#F2EDE5; --cx-muted:#BFB4A6;
+  --cx-border:#91867A; --cx-line:#332D27; --cx-accent:#E2A070; --cx-on-accent:#1A0F08; --cx-accent-text:#E9AE80;
+  --cx-copper:#D4864D; --cx-copper-soft:#4A3020; --cx-warn-fg:#F3CB7C; --cx-warn-bg:#2B2110; --cx-ok-fg:#A6E0B8; --cx-ok-bg:#142519;
+  --cx-display-bg:#0A0908; color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) { :root { --cx-motion: 0ms; } }
+
+* { box-sizing: border-box; }
+html { font-size: 112.5%; }
+@media (min-width: 1024px) { html { font-size: 125%; } }
+body { margin: 0; background: var(--cx-bg); color: var(--cx-text); font: 400 1rem/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem max(16px, 4vw) 4rem; }
+h1 { font-size: clamp(1.75rem, 1.1rem + 3.4vw, 2.6rem); line-height: 1.15; margin: 0 0 .5rem; font-weight: 600; }
+h2 { font-size: clamp(1.4rem, 1.1rem + 1.6vw, 1.7rem); margin: 2.5rem 0 .75rem; font-weight: 600; }
+h3 { font-size: 1.2rem; margin: 1.5rem 0 .5rem; font-weight: 600; }
+p { max-width: 36em; margin: 0 0 .75rem; }
+.hint { color: var(--cx-muted); font-size: .875rem; }
+.num { font-variant-numeric: tabular-nums; }
+.nacrt-pozn { border: 2px dashed var(--cx-border); border-radius: var(--cx-r-md); padding: .75rem 1rem; color: var(--cx-muted); font-size: .875rem; margin: 0 0 1.5rem; max-width: none; }
+.ico { flex: none; width: 1.5rem; height: 1.5rem; border: 2px solid var(--cx-copper); border-radius: 5px; display: grid; place-items: center;
+  font: 700 .5rem/1 system-ui; color: var(--cx-copper); text-transform: uppercase; letter-spacing: -.02em; }
+.ico--lg { width: 2rem; height: 2rem; font-size: .55rem; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--cx-accent); outline-offset: 2px; }
+.btn { min-height: var(--cx-tap); padding: .5rem 1rem; border-radius: var(--cx-r-sm); border: 2px solid var(--cx-border); background: var(--cx-surface); font-weight: 600; cursor: pointer; display: inline-flex; gap: .5rem; align-items: center; }
+.btn--primary { background: var(--cx-accent); border-color: var(--cx-accent); color: var(--cx-on-accent); }
+.btn--quiet { border-color: transparent; background: transparent; color: var(--cx-accent-text); text-decoration: underline; padding-inline: .5rem; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Layout: seznam vlevo, souhrn vpravo (lepivý jen na desktopu) */
+.vybava { display: grid; gap: 1.5rem; }
+@media (min-width: 64rem) { .vybava { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; } .souhrn { position: sticky; top: 1rem; } }
+
+/* Sestavy (ExamplePicker) */
+.sestavy { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.sestava { text-align: left; min-height: var(--cx-tap); padding: .75rem; border: 2px solid var(--cx-line); border-radius: var(--cx-r-md); background: var(--cx-surface); display: flex; gap: .75rem; cursor: pointer; }
+.sestava b { display: block; } .sestava span.hint { display: block; }
+.sestava[aria-pressed="true"] { background: var(--cx-copper-soft); border-color: var(--cx-accent); }
+
+/* OptionTiles (schémata) */
+.oblast { border: 0; padding: 0; margin: 0 0 1.25rem; container-type: inline-size; }
+.oblast legend { font-weight: 600; display: flex; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+.dlazdice { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container (min-width: 40rem) { .dlazdice { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.volba { position: relative; display: flex; flex-direction: column; gap: .25rem; padding: .75rem; min-height: 6.5rem;
+  border: 2px solid var(--cx-line); border-radius: var(--cx-r-md); background: var(--cx-surface); cursor: pointer; }
+.volba input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.volba:has(input:focus-visible) { outline: 3px solid var(--cx-accent); outline-offset: 2px; }
+.volba:has(input:checked) { background: var(--cx-copper-soft); border-color: var(--cx-accent); }
+.volba__hlava { display: flex; gap: .5rem; align-items: center; font-weight: 600; }
+.volba__ok { position: absolute; top: .4rem; right: .55rem; font-weight: 700; color: var(--cx-accent-text); visibility: hidden; }
+.volba__hlava { padding-right: 1rem; flex-wrap: wrap; }
+.volba:has(input:checked) .volba__ok { visibility: visible; }
+.volba__wh { margin-top: auto; font-weight: 600; }
+.volba__mer { height: 6px; border-radius: 3px; background: var(--cx-surface2); overflow: hidden; }
+.volba__mer i { display: block; height: 100%; width: var(--s); background: var(--cx-copper); border-radius: 3px; transition: width var(--cx-motion); }
+
+/* Badge */
+.badge { display: inline-flex; align-items: center; gap: .25rem; font-size: .875rem; line-height: 1.3; padding: .1rem .45rem; border-radius: 999px; background: var(--cx-surface2); color: var(--cx-text); white-space: nowrap; }
+.badge--menic { background: var(--cx-copper-soft); }
+.badge--pripojka { background: var(--cx-warn-bg); color: var(--cx-warn-fg); }
+.badge--tip { background: var(--cx-ok-bg); color: var(--cx-ok-fg); }
+.badges { display: flex; flex-wrap: wrap; gap: .25rem; }
+
+/* Souhrn */
+.karta { background: var(--cx-surface); border: 1px solid var(--cx-line); border-radius: var(--cx-r-lg); padding: 1rem; }
+.souhrn__cislo { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.sezony { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; margin: .75rem 0 1rem; padding: 0; list-style: none; }
+.sezony li { padding: .35rem .5rem; border-radius: var(--cx-r-sm); background: var(--cx-surface2); font-size: .875rem; }
+.sezony li[aria-current] { outline: 2px solid var(--cx-accent); background: var(--cx-copper-soft); }
+.sezony b { display: block; font-size: 1rem; }
+.segbar { display: flex; gap: 2px; height: 28px; margin: .5rem 0 .4rem; }
+.segbar span { border-radius: 4px; display: flex; align-items: center; padding-left: .4rem; font-size: 1.05rem; font-weight: 700; /* velký tučný text: kontrast 3 : 1 na mědi stačí */ min-width: 0; overflow: hidden; white-space: nowrap; transition: flex-grow var(--cx-motion); }
+.seg--12 { background: var(--cx-copper); color: #1B1815; }
+.seg--230 { background: repeating-linear-gradient(45deg, var(--cx-copper) 0 6px, var(--cx-surface) 6px 9px); color: var(--cx-text); }
+.seg--230 b { background: var(--cx-surface); padding: 0 .3rem; border-radius: 3px; }
+.legenda { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; margin: 0 0 1rem; list-style: none; font-size: .875rem; }
+.legenda i { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -2px; margin-right: .3rem; }
+.zrouti { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.zrouti .hlava { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.zrouti .hlava span { display: flex; gap: .5rem; align-items: center; min-width: 0; }
+.pruh { height: 8px; background: var(--cx-surface2); border-radius: 4px; margin-top: .25rem; }
+.pruh i { display: block; height: 100%; width: var(--s); background: var(--cx-copper); border-radius: 4px; transition: width var(--cx-motion); }
+
+/* Seznam */
+.skupina { margin: 1.25rem 0 .5rem; display: flex; gap: .5rem; align-items: center; font-weight: 600; }
+.skupina .num { margin-left: auto; font-weight: 600; }
+.radky { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.radek { background: var(--cx-surface); border: 1px solid var(--cx-line); border-radius: var(--cx-r-md); padding: .5rem .75rem;
+  display: grid; grid-template-columns: auto auto minmax(0,1fr) auto; grid-template-areas: "chk ico nazev wh" ". . meta meta" ". . akce akce"; gap: .25rem .6rem; align-items: center; }
+@media (min-width: 48rem) { .radek { grid-template-areas: "chk ico nazev wh" ". . meta akce"; } }
+.radek input[type=checkbox] { grid-area: chk; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--cx-accent); }
+.radek .ico { grid-area: ico; }
+.radek__nazev { grid-area: nazev; font-weight: 600; }
+.radek__meta { grid-area: meta; color: var(--cx-muted); font-size: .875rem; display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; }
+.radek__wh { grid-area: wh; font-weight: 700; text-align: right; }
+.radek__akce { grid-area: akce; display: flex; gap: .25rem; justify-content: flex-end; flex-wrap: wrap; }
+.radek--vyp { opacity: .7; } .radek--vyp .radek__wh { text-decoration: line-through; }
+.uprava { grid-column: 1 / -1; border-top: 1px solid var(--cx-line); margin-top: .5rem; padding-top: .75rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.pole label, .pole .lbl { display: block; font-weight: 600; font-size: .875rem; margin-bottom: .25rem; }
+.vstup { display: flex; border: 2px solid var(--cx-border); border-radius: var(--cx-r-sm); background: var(--cx-surface); min-height: var(--cx-tap); }
+.vstup input { flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; font: inherit; padding: 0 .6rem; font-variant-numeric: tabular-nums; }
+.vstup span { padding: 0 .6rem; display: grid; place-items: center; background: var(--cx-surface2); color: var(--cx-muted); }
+.stepper { display: flex; gap: .5rem; align-items: center; }
+.stepper button { width: var(--cx-tap); height: var(--cx-tap); border: 2px solid var(--cx-border); border-radius: var(--cx-r-sm); background: var(--cx-surface); font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.stepper output { min-width: 2.5rem; text-align: center; font-weight: 700; font-size: 1.15rem; }
+.seg { display: flex; flex-wrap: wrap; gap: .25rem; }
+.seg label { min-height: var(--cx-tap); padding: 0 .75rem; border: 2px solid var(--cx-border); border-radius: var(--cx-r-sm); display: flex; align-items: center; cursor: pointer; font-size: .875rem; font-weight: 600; }
+.seg label:has(input:checked) { background: var(--cx-accent); border-color: var(--cx-accent); color: var(--cx-on-accent); }
+.seg input { position: absolute; opacity: 0; }
+.odebrano { padding: .5rem .75rem; border: 1px dashed var(--cx-border); border-radius: var(--cx-r-md); display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+
+/* TilePicker */
+.picker { margin-top: 1rem; padding: 1rem; border: 2px solid var(--cx-accent); border-radius: var(--cx-r-lg); background: var(--cx-surface); }
+.cipy { border: 0; padding: 0; margin: .75rem 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.cipy legend { font-weight: 600; font-size: .875rem; margin-bottom: .4rem; }
+.cip { min-height: 2.75rem; padding: 0 .8rem; border: 2px solid var(--cx-border); border-radius: 999px; display: inline-flex; align-items: center; font-size: .875rem; font-weight: 600; cursor: pointer; }
+.cip:has(input:checked) { background: var(--cx-accent); border-color: var(--cx-accent); color: var(--cx-on-accent); }
+.cip input { position: absolute; opacity: 0; }
+.mrizka { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); container-type: inline-size; }
+@media (min-width: 48rem) { .mrizka { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .mrizka { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tile { text-align: left; min-height: 6rem; padding: .75rem; border: 2px solid var(--cx-line); border-radius: var(--cx-r-md); background: var(--cx-surface); cursor: pointer; display: flex; flex-direction: column; gap: .3rem; }
+.tile:hover { border-color: var(--cx-border); }
+.tile b { line-height: 1.25; }
+.tile .hint { margin-top: auto; }
+.tile--pridano { border-color: var(--cx-accent); }
+.tile__pridano { font-size: .875rem; font-weight: 600; color: var(--cx-accent-text); }
+.tile--vlastni { border-style: dashed; }
+
+/* Zapojení: skříňka a okruhy */
+.skrinka { list-style: none; padding: .75rem; margin: 0 0 1rem; background: var(--cx-surface2); border-radius: var(--cx-r-lg); display: grid; gap: .4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 48rem) { .skrinka { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.slot a, .slot span.volno { min-height: 4.5rem; border-radius: var(--cx-r-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; text-decoration: none; color: inherit; font-size: .875rem; text-align: center; padding: .25rem; }
+.slot a { background: var(--cx-surface); border: 2px solid var(--cx-copper); }
+.slot a b { font-size: 1rem; }
+.slot .volno { border: 2px dashed var(--cx-border); color: var(--cx-muted); }
+.okruhy { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.okruh h4 { margin: 0 0 .5rem; font-size: 1.05rem; display: flex; gap: .5rem; align-items: center; }
+.clenove { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .75rem; padding: 0; list-style: none; }
+.vysl { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; margin: .75rem 0 .25rem; font-size: 1.15rem; font-weight: 700; }
+.navrh { background: var(--cx-ok-bg); color: var(--cx-ok-fg); border-radius: var(--cx-r-md); padding: .75rem 1rem; margin-bottom: 1rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.navrh p { margin: 0; color: var(--cx-ok-fg); }
+.prevzato { background: var(--cx-ok-bg); color: var(--cx-ok-fg); border-left: 4px solid var(--cx-ok-fg); padding: .75rem 1rem; border-radius: var(--cx-r-sm); margin-bottom: 1rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.prevzato p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vybavení vozu</h1>
+  <p class="nacrt-pozn">Drátěný náčrt ke konceptu <code>docs/design/VYBAVENI.md</code>. Jen interní. Čísla jsou ukázková (na webu je dá engine), ikony jsou zástupné čtverce s klíčem pro ilustrátora. Zkuste šířku 360 px, tmavý režim zařízení a klávesnici.</p>
+
+  <div class="prevzato" role="status">
+    <span class="ico" aria-hidden="true">ok</span>
+    <p><b>Převzato ze zapojení:</b> 14 položek, baterie 200 Ah, panely 400 Wp.</p>
+    <button class="btn btn--quiet" type="button">Vrátit předchozí</button>
+  </div>
+
+  <p>Začněte sestavou, pak si ji upravte. Čísla jsou typická, přepište je podle štítku.</p>
+  <div class="sestavy" role="group" aria-label="Sestavy na start">
+    <button class="sestava" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">sl</span><span><b>Víkend v létě</b><span class="hint">Lednice, světla, telefony</span></span></button>
+    <button class="sestava" type="button" aria-pressed="true"><span class="ico" aria-hidden="true">nb</span><span><b>Práce z vozu</b><span class="hint">Notebook, monitor, internet, kávovar</span></span></button>
+    <button class="sestava" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">vl</span><span><b>Zima na horách</b><span class="hint">Nafta topí, vyhřívaná nádrž</span></span></button>
+    <button class="sestava" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">li</span><span><b>Rodina (2 + 2)</b><span class="hint">Víc světel, telefonů, fén</span></span></button>
+    <button class="sestava" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">bl</span><span><b>Bez plynu</b><span class="hint">Indukce a bojler přes měnič</span></span></button>
+  </div>
+
+  <div class="vybava">
+    <div>
+      <h2>Čím vaříte, topíte a chladíte</h2>
+      <p class="hint">Plyn a nafta berou z baterie jen ventilátor a řízení. Indukce a bojler na 230 V berou hodně a jdou přes měnič.</p>
+
+      <fieldset class="oblast">
+        <legend><span class="ico" aria-hidden="true">hr</span>Vaření</legend>
+        <div class="dlazdice">
+          <label class="volba"><input type="radio" name="va"><span class="volba__hlava"><span class="ico" aria-hidden="true">pl</span>Plyn<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge">bez elektřiny</span></span><span class="volba__wh num">0 Wh</span><span class="volba__mer" aria-hidden="true"><i style="--s:0%"></i></span></label>
+          <label class="volba"><input type="radio" name="va"><span class="volba__hlava"><span class="ico" aria-hidden="true">nf</span>Nafta<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge">malý odběr 12 V</span></span><span class="volba__wh num">ukázka Wh</span><span class="volba__mer" aria-hidden="true"><i style="--s:4%"></i></span></label>
+          <label class="volba"><input type="radio" name="va" checked><span class="volba__hlava"><span class="ico" aria-hidden="true">in</span>Indukce<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge badge--menic">přes měnič 230 V</span></span><span class="volba__wh num">1 111 Wh</span><span class="volba__mer" aria-hidden="true"><i style="--s:100%"></i></span></label>
+          <label class="volba"><input type="radio" name="va"><span class="volba__hlava"><span class="ico" aria-hidden="true">bz</span>Bez<span class="volba__ok" aria-hidden="true">✓</span></span><span class="hint">Vaříte venku nebo studeně</span><span class="volba__wh num">0 Wh</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="oblast">
+        <legend><span class="ico" aria-hidden="true">pm</span>Topení</legend>
+        <div class="dlazdice">
+          <label class="volba"><input type="radio" name="to" checked><span class="volba__hlava"><span class="ico" aria-hidden="true">nf</span>Nafta<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge">malý odběr 12 V</span></span><span class="volba__wh num">0 Wh <span class="hint">v červenci · v zimě 200 Wh</span></span><span class="volba__mer" aria-hidden="true"><i style="--s:0%"></i></span></label>
+          <label class="volba"><input type="radio" name="to"><span class="volba__hlava"><span class="ico" aria-hidden="true">pl</span>Plyn<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge">malý odběr 12 V</span></span><span class="volba__wh num">0 Wh <span class="hint">v zimě 130 Wh</span></span><span class="volba__mer" aria-hidden="true"><i style="--s:0%"></i></span></label>
+          <label class="volba"><input type="radio" name="to"><span class="volba__hlava"><span class="ico" aria-hidden="true">pt</span>Elektřina<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge badge--pripojka">⚠ jen na přípojce</span></span><span class="volba__wh num">nepočítá se</span></label>
+          <label class="volba"><input type="radio" name="to"><span class="volba__hlava"><span class="ico" aria-hidden="true">bz</span>Bez<span class="volba__ok" aria-hidden="true">✓</span></span><span class="volba__wh num">0 Wh</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="oblast">
+        <legend><span class="ico" aria-hidden="true">sp</span>Teplá voda</legend>
+        <div class="dlazdice">
+          <label class="volba"><input type="radio" name="vo" checked><span class="volba__hlava"><span class="ico" aria-hidden="true">pl</span>Plyn<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge">malý odběr 12 V</span></span><span class="volba__wh num">ukázka Wh</span></label>
+          <label class="volba"><input type="radio" name="vo"><span class="volba__hlava"><span class="ico" aria-hidden="true">bo</span>Bojler 230 V<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge badge--menic">přes měnič 230 V</span></span><span class="volba__wh num">ukázka Wh</span></label>
+          <label class="volba"><input type="radio" name="vo"><span class="volba__hlava"><span class="ico" aria-hidden="true">bo</span>Bojler 12 V<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge">velký odběr 12 V</span></span><span class="volba__wh num">ukázka Wh</span></label>
+          <label class="volba"><input type="radio" name="vo"><span class="volba__hlava"><span class="ico" aria-hidden="true">mo</span>Z motoru<span class="volba__ok" aria-hidden="true">✓</span></span><span class="badges"><span class="badge">bez elektřiny</span></span><span class="volba__wh num">0 Wh</span></label>
+        </div>
+        <p class="hint">Vodu ohřívá stejné plynové topení, jeho 12 V už počítáte. (Volba „Bez“ je pátá dlaždice, v náčrtu vynechaná.)</p>
+      </fieldset>
+
+      <h2>Vaše vybavení</h2>
+      <div class="skupina"><span class="ico" aria-hidden="true">hr</span>Kuchyně<span class="num">1 391 Wh</span></div>
+      <ul class="radky">
+        <li class="radek">
+          <input type="checkbox" checked aria-label="Počítat: Indukční deska">
+          <span class="ico" aria-hidden="true">in</span>
+          <span class="radek__nazev">Indukční deska</span>
+          <span class="radek__wh num">1 111 Wh</span>
+          <span class="radek__meta"><span>2 000 W · 2× za den po 15 min</span><span class="badges"><span class="badge badge--menic">přes měnič 230 V</span><span class="badge">velký, běží sám</span><span class="badge">z volby Vaření</span></span></span>
+          <span class="radek__akce"><button class="btn btn--quiet" type="button" aria-expanded="false">Upravit</button><button class="btn btn--quiet" type="button">Odebrat</button></span>
+        </li>
+        <li class="radek">
+          <input type="checkbox" checked aria-label="Počítat: Kávovar na kapsle">
+          <span class="ico" aria-hidden="true">ka</span>
+          <span class="radek__nazev">Kávovar na kapsle</span>
+          <span class="radek__wh num">280 Wh</span>
+          <span class="radek__meta"><span>1 260 W · 4× za den po 3 min</span><span class="badges"><span class="badge badge--menic">přes měnič 230 V</span></span></span>
+          <span class="radek__akce"><button class="btn btn--quiet" type="button" aria-expanded="true">Upravit</button><button class="btn btn--quiet" type="button">Odebrat</button></span>
+          <div class="uprava">
+            <div class="pole"><span class="lbl" id="ks">Počet kusů</span><div class="stepper" role="group" aria-labelledby="ks"><button type="button" aria-label="Ubrat kus">−</button><output class="num">1</output><button type="button" aria-label="Přidat kus">+</button></div></div>
+            <div class="pole"><label for="w1">Příkon jednoho kusu</label><div class="vstup"><input id="w1" inputmode="decimal" value="1 260"><span>W</span></div><p class="hint">Typicky 1 150–1 260 W. Přesné číslo je na štítku.</p></div>
+            <div class="pole"><span class="lbl">Napájení</span><div class="seg"><label><input type="radio" name="ac1">12 V přímo</label><label><input type="radio" name="ac1" checked>230 V přes měnič</label></div></div>
+            <div class="pole" style="grid-column:1/-1"><span class="lbl">Jak zadat čas</span><div class="seg"><label><input type="radio" name="f1">Hodin denně</label><label><input type="radio" name="f1" checked>Použití × minuty</label><label><input type="radio" name="f1">Podle sezóny</label><label><input type="radio" name="f1">Běží pořád</label></div></div>
+            <div class="pole"><label for="po1">Použití za den</label><div class="vstup"><input id="po1" inputmode="decimal" value="4"><span>×</span></div></div>
+            <div class="pole"><label for="mi1">Minut na použití</label><div class="vstup"><input id="mi1" inputmode="decimal" value="3"><span>min</span></div></div>
+          </div>
+        </li>
+      </ul>
+      <div class="skupina"><span class="ico" aria-hidden="true">nb</span>Práce, zábava a nabíjení<span class="num">ukázka Wh</span></div>
+      <ul class="radky">
+        <li class="radek">
+          <input type="checkbox" checked aria-label="Počítat: Satelitní internet">
+          <span class="ico" aria-hidden="true">sat</span>
+          <span class="radek__nazev">Satelitní internet</span>
+          <span class="radek__wh num">280 Wh</span>
+          <span class="radek__meta"><span>35 W · 8 h denně</span><span class="badges"><span class="badge">12 V</span></span></span>
+          <span class="radek__akce"><button class="btn btn--quiet" type="button" aria-expanded="false">Upravit</button><button class="btn btn--quiet" type="button">Odebrat</button></span>
+        </li>
+        <li class="odebrano" role="status"><span>Odebráno: Televize.</span><button class="btn btn--quiet" type="button">Vrátit</button></li>
+        <li class="radek radek--vyp">
+          <input type="checkbox" aria-label="Počítat: Nabíjení telefonu">
+          <span class="ico" aria-hidden="true">tel</span>
+          <span class="radek__nazev">Nabíjení telefonu <span class="num">2×</span></span>
+          <span class="radek__wh num">80 Wh</span>
+          <span class="radek__meta"><span>20 W · 2 h denně · ze zásuvky USB</span></span>
+          <span class="radek__akce"><button class="btn btn--quiet" type="button" aria-expanded="false">Upravit</button><button class="btn btn--quiet" type="button">Odebrat</button></span>
+        </li>
+      </ul>
+
+      <p style="margin-top:1rem"><b>Nezapomněli jste?</b></p>
+      <div class="btns">
+        <button class="cip" type="button">+ Měnič naprázdno</button>
+        <button class="cip" type="button">+ Hlásič CO a plynu</button>
+        <button class="cip" type="button">+ Ventilátor WC</button>
+        <button class="cip" type="button">+ Router</button>
+      </div>
+
+      <div class="btns" style="margin-top:1rem"><button class="btn" type="button" aria-expanded="true" aria-controls="pk"><span aria-hidden="true">+</span> Přidat spotřebič</button></div>
+      <section class="picker" id="pk" aria-label="Přidat spotřebič">
+        <div class="pole"><label for="hl">Hledat spotřebič</label><div class="vstup"><input id="hl" type="search" value="kafe"></div><p class="hint" aria-live="polite">Nalezeno: 3</p></div>
+        <fieldset class="cipy">
+          <legend>Skupina</legend>
+          <label class="cip"><input type="radio" name="sk" checked>Vše</label>
+          <label class="cip"><input type="radio" name="sk">Kuchyně</label>
+          <label class="cip"><input type="radio" name="sk">Chlazení a klima</label>
+          <label class="cip"><input type="radio" name="sk">Topení a voda</label>
+          <label class="cip"><input type="radio" name="sk">Práce a zábava</label>
+          <label class="cip"><input type="radio" name="sk">Nabíjení</label>
+          <label class="cip"><input type="radio" name="sk">Světla a větrání</label>
+          <label class="cip"><input type="radio" name="sk">Hygiena a zdraví</label>
+          <label class="cip"><input type="radio" name="sk">Zásuvky</label>
+          <label class="cip"><input type="radio" name="sk">Běží pořád</label>
+          <label class="cip"><input type="radio" name="sk">Často zapomenuté</label>
+        </fieldset>
+        <div class="mrizka">
+          <button class="tile tile--pridano" type="button" aria-label="Přidat další: Kávovar na kapsle, 1 260 W, 230 V přes měnič. Přidáno 1×."><span class="ico ico--lg" aria-hidden="true">ka</span><b>Kávovar na kapsle</b><span class="tile__pridano">Přidáno 1×</span><span class="hint">1 260 W · přes měnič</span></button>
+          <button class="tile" type="button" aria-label="Přidat: Varná konvice kempinková, 1 000 W, 230 V přes měnič"><span class="ico ico--lg" aria-hidden="true">kon</span><b>Konvice kempinková</b><span class="hint">1 000 W · přes měnič</span></button>
+          <button class="tile" type="button" aria-label="Přidat: Moka konvička na plyn, bez elektřiny"><span class="ico ico--lg" aria-hidden="true">pl</span><b>Kafe na plynu</b><span class="hint">bez elektřiny</span></button>
+          <button class="tile tile--vlastni" type="button"><span class="ico ico--lg" aria-hidden="true">+</span><b>Vlastní spotřebič</b><span class="hint">název, příkon a čas zadáte sami</span></button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="souhrn karta" aria-labelledby="sh">
+      <h3 id="sh" style="margin-top:0">Spotřeba vybavení</h3>
+      <div class="souhrn__cislo num">1 840 Wh</div>
+      <p class="hint">za den v červenci (léto)</p>
+      <ul class="sezony">
+        <li aria-current="true">léto<b class="num">1 840</b></li>
+        <li>jaro, podzim<b class="num">1 790</b></li>
+        <li>zima<b class="num">1 990</b></li>
+      </ul>
+      <p style="margin:0;font-weight:600">Kudy energie teče</p>
+      <div class="segbar" role="img" aria-label="Přímo z 12 V 450 Wh, přes měnič 230 V 1 390 Wh za den">
+        <span class="seg--12" style="flex-grow:450"><b>450</b></span>
+        <span class="seg--230" style="flex-grow:1390"><b>1 390</b></span>
+      </div>
+      <ul class="legenda">
+        <li><i class="seg--12"></i>Přímo z 12 V</li>
+        <li><i class="seg--230"></i>Přes měnič 230 V</li>
+      </ul>
+      <p style="margin:0 0 .5rem;font-weight:600">Kdo nejvíc spotřebuje</p>
+      <ul class="zrouti">
+        <li><div class="hlava"><span><span class="ico" aria-hidden="true">in</span>Indukční deska</span><b class="num">1 111 Wh</b></div><div class="pruh" aria-hidden="true"><i style="--s:100%"></i></div></li>
+        <li><div class="hlava"><span><span class="ico" aria-hidden="true">le</span>Lednice</span><b class="num">540 Wh</b></div><div class="pruh" aria-hidden="true"><i style="--s:49%"></i></div></li>
+        <li><div class="hlava"><span><span class="ico" aria-hidden="true">ka</span>Kávovar</span><b class="num">280 Wh</b></div><div class="pruh" aria-hidden="true"><i style="--s:25%"></i></div></li>
+      </ul>
+      <p class="hint" style="margin-top:.75rem">Bez indukční desky byste vydrželi 9 dní.</p>
+      <div class="btns"><button class="btn" type="button">Do zapojení</button></div>
+    </aside>
+  </div>
+
+  <h2>V zapojení: pojistková skříňka</h2>
+  <p class="hint">Stejné vybavení v pohledu zapojení: místo hodin počet, příkon a okruh. Okruhů: 6 z 16.</p>
+  <div class="navrh" role="status">
+    <p><b>Světla jsou ve 3 okruzích.</b> Stačí jeden.</p>
+    <button class="btn" type="button">Sloučit do okruhu Světla</button>
+  </div>
+  <ul class="skrinka" aria-label="Pojistková skříňka, 6 z 16 okruhů">
+    <li class="slot"><a href="#o1"><span class="ico" aria-hidden="true">le</span><b class="num">15 A</b>Lednice</a></li>
+    <li class="slot"><a href="#o2"><span class="ico" aria-hidden="true">bod</span><b class="num">5 A</b>Světla</a></li>
+    <li class="slot"><a href="#o2"><span class="ico" aria-hidden="true">čer</span><b class="num">5 A</b>Čerpadlo</a></li>
+    <li class="slot"><a href="#o2"><span class="ico" aria-hidden="true">usb</span><b class="num">ukázka</b>USB-C</a></li>
+    <li class="slot"><a href="#o2"><span class="ico" aria-hidden="true">nf</span><b class="num">ukázka</b>Topení</a></li>
+    <li class="slot"><a href="#o2"><span class="ico" aria-hidden="true">sat</span><b class="num">ukázka</b>Internet</a></li>
+    <li class="slot"><span class="volno">volno</span></li><li class="slot"><span class="volno">volno</span></li>
+    <li class="slot"><span class="volno">volno</span></li><li class="slot"><span class="volno">volno</span></li>
+    <li class="slot"><span class="volno">volno</span></li><li class="slot"><span class="volno">volno</span></li>
+    <li class="slot"><span class="volno">volno</span></li><li class="slot"><span class="volno">volno</span></li>
+    <li class="slot"><span class="volno">volno</span></li><li class="slot"><span class="volno">volno</span></li>
+  </ul>
+  <div class="okruhy">
+    <section class="karta okruh" id="o2">
+      <h4><span class="ico" aria-hidden="true">bod</span>Světla</h4>
+      <ul class="clenove"><li class="badge">8× bodovka 1,7 W</li><li class="badge">2× lampička</li></ul>
+      <p class="hint">Celkem najednou: ukázka W</p>
+      <div class="pole"><label for="d2">Délka kabelu</label><div class="vstup"><input id="d2" inputmode="decimal" value="4"><span>m</span></div></div>
+      <div class="vysl num"><span>1,5 mm²</span><span>pojistka 5 A</span></div>
+      <div class="btns"><button class="btn btn--quiet" type="button">Proč?</button><button class="btn btn--quiet" type="button">Přejmenovat</button><button class="btn btn--quiet" type="button">Rozdělit</button></div>
+    </section>
+    <section class="karta okruh">
+      <h4><span class="ico" aria-hidden="true">men</span>Měnič a zásuvky 230 V</h4>
+      <ul class="clenove"><li class="badge">Indukční deska · velký</li><li class="badge">Kávovar · velký</li><li class="badge">Notebook</li></ul>
+      <p class="hint">Z velkých běží vždy jen jeden.</p>
+      <div class="vysl num"><span>trvale aspoň ukázka W</span></div>
+      <div class="btns"><button class="btn btn--primary" type="button">Použít navržený měnič</button></div>
+      <p class="hint" style="margin-top:.75rem">Jen z přípojky v kempu (ne z měniče): Elektrické topení.</p>
+    </section>
+  </div>
+  <div class="btns" style="margin-top:1.5rem"><button class="btn btn--primary" type="button">Promítnout do soběstačnosti</button></div>
+</main>
+</body>
+</html>

@@ -90,3 +90,5 @@ Poznámky rešeršéra:
 - Fén zařazen do skupiny elektronika (zadání nemá skupinu pro drobné spotřebiče 230 V).
 
 Ověření 17. 11. 2026: SEDÍ S POZNÁMKOU; Starlink Mini 35 W.
+
+Rešeršér 29. 11. 2026: položku `ventilator-strecha` v katalogu nově vede karta K-SPOTR-0009 (rozsah 4–60 W z listu výrobce Fiamma a návodu MaxxFan; typická hodnota 12 W beze změny).

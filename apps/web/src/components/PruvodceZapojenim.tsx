@@ -1,14 +1,17 @@
 // Průvodce zapojením (docs/KALKULACKY_ALFA.md, kapitola H): uživatel naklikne baterii, nabíjení a spotřebiče,
 // engine (navrhZapojeni + navrhSchematu) sestaví schéma s průřezy a pojistkami. Komponenta nic nepočítá,
 // jen sčítá metry a kusy z výsledků enginu do nákupního seznamu a skládá odkazy do kalkulaček.
-import { useMemo, useState } from "react";
-import { kontrolaZapojeni, navrhSchematu, navrhZapojeni, VYCHOZI_DELKA_SPOTREBICE, VYCHOZI_DELKY, type DruhKontroly, type PolozkaKontroly, type SpotrebicZapojeni } from "@caravanix/engine";
-import { Button, ExamplePicker, IconArrowRight, IconBattery, IconBolt, IconFridge, IconInverter, IconSnow, IconSun, IconVan, Notice, SegmentedControl } from "@caravanix/ui";
+import { useEffect, useMemo, useState } from "react";
+import { kontrolaZapojeni, navrhSchematu, navrhZapojeni, vybaveni, VYCHOZI_DELKA_SPOTREBICE, VYCHOZI_DELKY, type DruhKontroly, type PolozkaKontroly, type SpotrebicZapojeni } from "@caravanix/engine";
+import { Button, ExamplePicker, FuseBox, IconArrowRight, IconBattery, IconBolt, IconFridge, IconInverter, IconSnow, IconSun, IconVan, Notice, SegmentedControl } from "@caravanix/ui";
+import { VybavaVozu, ikonaPodleKlice, nazevRadku, typRadku } from "./vybava/VybavaVozu.tsx";
+import { BEZ_OKRUHU, MAX_OKRUHU, OKRUH_ZASUVKY, PRAZDNA, doZapojeni, novyRadek, nastavVolbu, platnaVybava, zKatalogu, type PolozkaVybavy, type Vybava } from "./vybava/stav.ts";
 import { ZiveSchema } from "./ZiveSchema.tsx";
 import { BlokoveSchema } from "./BlokoveSchema.tsx";
 import { doporuceniVyrobcu, spotrebice } from "@caravanix/data";
 import { Cislo, CisloPosuvnik, NBSP, Prevzato, Sdileni, cislo, fill, fmt, useStavVUrl, type Texts } from "./kalk/spolecne.tsx";
 import "./PruvodceZapojenim.css";
+import "./Kontroly.css";
 
 /** Nabídka spotřebičů 12 V. Příkony z katalogu spotřebičů (K-SPOTR), zásuvka a světla jako v projektu R1. */
 const NABIDKA: (SpotrebicZapojeni & { katalog: string })[] = [
@@ -22,6 +25,42 @@ const NABIDKA: (SpotrebicZapojeni & { katalog: string })[] = [
   { id: "internet", typ: "internet", nazev: "", prikonW: 35, ubytekProc: 3, rezimy: ["den", "noc", "kemp"], katalog: "satelitni-internet" },
   { id: "vyhrivani", typ: "vyhrivani", nazev: "", prikonW: 38, ubytekProc: 5, rezimy: ["noc", "kemp"], katalog: "vyhrivani-nadrze" },
 ];
+
+/** Starý výběr z pevné nabídky (sp, do 29. 11. 2026) → společné vybavení (kap. O). Id jsou pevná kvůli hydrataci. */
+const ZE_STARE_NABIDKY: Record<string, [string, number] | "topeni"> = {
+  lednice: ["lednice-kompresor", 1],
+  svetla: ["led-bodovka", 6],
+  cerpadlo: ["cerpadlo", 1],
+  ventilator: ["ventilator-strecha", 1],
+  televize: ["televize-12v", 1],
+  internet: ["satelitni-internet", 1],
+  vyhrivani: ["vyhrivani-nadrze", 1],
+  topeni: "topeni",
+};
+function zeStareNabidky(sp: string[]): Vybava {
+  let v: Vybava = { sch: null, p: [], ok: [] };
+  for (const id of sp) {
+    const m = ZE_STARE_NABIDKY[id];
+    if (m === "topeni") {
+      v = nastavVolbu(v, "to", "nafta");
+      continue;
+    }
+    if (id === "zasuvka") {
+      v.p.push({ id: "zasuvka", k: "vlastni", n: "Zásuvka 12 V", ks: "1", w: "60", ac: false, f: "h", h: "2", hl: "2", hj: "2", hz: "2", po: "1", mi: "10", on: true, okr: OKRUH_ZASUVKY });
+      continue;
+    }
+    const kat = m ? zKatalogu(m[0]) : undefined;
+    if (!kat?.vybava) continue;
+    v.p.push({ ...novyRadek(kat), ks: String(m![1]) });
+  }
+  // Pevná id: id = id staré položky, vlastní okruh = id.
+  const p = v.p.map((r, i): PolozkaVybavy => {
+    const id = r.z ? `${r.z}${i}` : sp.find((x) => ZE_STARE_NABIDKY[x] !== "topeni" && Array.isArray(ZE_STARE_NABIDKY[x]) && (ZE_STARE_NABIDKY[x] as [string, number])[0] === r.k) ?? r.id;
+    const okr = r.okr === r.id ? id : r.okr === "topeni" ? "topeni" : r.okr;
+    return { ...r, id, ...(okr ? { okr } : {}) };
+  });
+  return { ...v, p };
+}
 
 const VYCHOZI = {
   u: 12 as number,
@@ -41,6 +80,7 @@ const VYCHOZI = {
   mx: "",
   nb: 1 as number,
   zdroj230: "kemp",
+  vb: zeStareNabidky(["lednice", "svetla", "cerpadlo", "zasuvka"]) as Vybava,
 };
 type Stav = typeof VYCHOZI;
 
@@ -58,7 +98,7 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
   const [pohled, setPohled] = useState<"obrazek" | "blok">("obrazek");
   const [tisk, setTisk] = useState(0);
   // Bez odkazu se zadáním převezme výsledky předchozích kroků cesty (baterie, panely, měnič).
-  const [s, set, prevzato] = useStavVUrl<Stav>(VYCHOZI, (c) => ({
+  const [s, set, prevzato, , zdroj] = useStavVUrl<Stav>(VYCHOZI, (c) => ({
     u: c.u,
     ah: cele(c.ahMam ?? c.ahPotreba),
     ...(c.wp ? { sol: true, wp: cele(c.wp) } : {}),
@@ -66,7 +106,43 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     ...(c.zatez230 ? { men: true, mw: cele(c.zatez230) } : {}),
   }));
   const napeti = s.u === 24 ? 24 : 12;
-  const vybrane = NABIDKA.filter((x) => s.sp.includes(x.id)).map((x) => ({ ...x, nazev: fill(t[`sp.${x.id}`], { w: fmt(x.prikonW, x.prikonW % 1 ? 1 : 0) }) }));
+  // Starý odkaz s pevnou nabídkou (sp) → společné vybavení; jinak platí vb.
+  useEffect(() => {
+    if (Array.isArray(s.sp) && JSON.stringify(s.sp) !== JSON.stringify(VYCHOZI.sp)) set({ vb: zeStareNabidky(s.sp), sp: VYCHOZI.sp });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.sp]);
+  const vb = platnaVybava(s.vb);
+  const nazevR = (r: PolozkaVybavy) => nazevRadku(t, r);
+  const vyb = useMemo(() => {
+    const { polozky, indexy } = doZapojeni(vb, typRadku, nazevR);
+    return { vysl: vybaveni({ napeti: (s.u === 24 ? 24 : 12) as 12 | 24, polozky }), indexy };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(vb), s.u]);
+  /** Název okruhu: vlastní, „Zásuvky“, nebo členové (počet × název). */
+  const nazevOkruhu = (id: string) => {
+    const vlastni = vb.ok.find((o) => o.id === id)?.n;
+    if (vlastni) return vlastni;
+    if (id === OKRUH_ZASUVKY) return t["vy.okruhZasuvky"] ?? id;
+    // Okruh volby schématu (běh a start topení, vařič): název oblasti.
+    if (id === "topeni") return t["vy.oblast.to"] ?? id;
+    if (id === "varic") return t["vy.oblast.va"] ?? id;
+    const clenove = vb.p.filter((r) => !r.ac && (r.okr ?? r.id) === id);
+    return clenove.map((r) => `${Number(r.ks) > 1 ? `${r.ks}× ` : ""}${nazevR(r)}`).join(", ") || id;
+  };
+  const okruhy = vyb.vysl.stav === "ok" ? vyb.vysl.okruhy : [];
+  const vybrane: SpotrebicZapojeni[] = okruhy.map((o) => ({
+    id: o.id,
+    typ: o.typ,
+    nazev: fill(t["k.okruh"], { n: nazevOkruhu(o.id), w: fmt(o.prikonW, o.prikonW % 1 ? 1 : 0) }),
+    prikonW: o.prikonW,
+    ubytekProc: o.ubytekProc,
+    rezimy: o.rezimy,
+    ...(o.vyrobce ? { vyrobce: o.vyrobce } : {}),
+  }));
+  const menic230 = vyb.vysl.stav === "ok" ? vyb.vysl.menic230 : null;
+  const chybaVybavy = vyb.vysl.stav === "chyba" ? vyb.vysl : null;
+  const radekChyby = chybaVybavy ? vb.p[vyb.indexy[Number(/\[(\d+)\]/.exec(chybaVybavy.pole)?.[1] ?? -1)] ?? -1] : undefined;
+  const menicAuto = !s.men && menic230 !== null;
   const delky: Record<string, number> = {};
   for (const [id, raw] of Object.entries(s.d ?? {})) {
     const n = cislo(raw);
@@ -84,7 +160,7 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     uplne: true,
     ...(s.bms.trim() ? { maxProudBmsA: cislo(s.bms) } : {}),
     ...(s.mx.trim() ? { maxNabijeciA: cislo(s.mx) } : {}),
-    menicW: s.men ? cislo(s.mw) : 0,
+    menicW: s.men ? cislo(s.mw) : menic230 ? Math.ceil(menic230.trvalyVykonW) : 0,
     spotrebice: vybrane,
     delky,
   };
@@ -121,10 +197,6 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
   const vychoziDelka = (id: string) =>
     (z.stav === "ok" ? z.projekt.kabely.find((x) => x.id === id)?.delkaM : undefined) ?? VYCHOZI_DELKY[id] ?? VYCHOZI_DELKA_SPOTREBICE;
   const nastavDelku = (id: string, raw: string) => set({ d: { ...s.d, [id]: raw } });
-  const prepni = (id: string) => {
-    const sp = s.sp.includes(id) ? s.sp.filter((x) => x !== id) : [...s.sp, id];
-    set({ sp: NABIDKA.map((x) => x.id).filter((x) => sp.includes(x)) });
-  };
 
   // Nákupní seznam: metry kabelu podle průřezu (plus i mínus) a pojistky podle hodnoty – jen součty výsledků enginu.
   const metry = new Map<number, number>();
@@ -178,10 +250,7 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     .filter((x) => x.href !== null);
 
   const kalkOdkazy = [
-    { href: `/cs/kalkulacka-spotrebicu/?s=${kod({ u: napeti, ah: s.ah, r: vybrane.map((x) => {
-      const k = spotrebice.polozky.find((y) => y.id === x.katalog || (x.katalog.includes("led-bodovka") && y.id === "led-bodovka"));
-      return { n: x.nazev, w: String(x.prikonW).replace(".", ","), h: k?.hodinDenne != null ? String(k.hodinDenne).replace(".", ",") : "0", ac: false, sk: k?.skupina ?? "elektronika" };
-    }) })}`, text: t["kalk.spotrebice"], ikona: IconFridge },
+    { href: `/cs/kalkulacka-sobestacnosti/?s=${kod({ sr: "s", u: napeti, ah: s.ah, wp: s.sol ? s.wp : "0", ...(s.boo ? { ja: s.ba, jh: "1" } : {}), vb })}&z=zapojeni`, text: t["vy.promitnout"], ikona: IconSun },
     { href: `/cs/kalkulacka-baterie/?s=${kod({ u: napeti, ah: s.ah })}`, text: t["kalk.baterie"], ikona: IconBattery },
     ...(s.sol ? [{ href: `/cs/kalkulacka-sobestacnosti/?s=${kod({ u: napeti, ah: s.ah, wp: s.wp })}`, text: t["kalk.sobestacnost"], ikona: IconSun }] : []),
     ...(s.boo ? [{ href: `/cs/kalkulacka-boosteru/?s=${kod({ u: napeti, a: s.ba, ah: s.ah, zn: true })}`, text: t["kalk.booster"], ikona: IconBolt }] : []),
@@ -204,21 +273,21 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
   const DRUHY: DruhKontroly[] = ["blok", "varovani", "ok", "info"];
   const seznamKontrol =
     kontrola.stav === "ok" ? (
-      <ul className="zap-kontroly">
+      <ul className="kontroly">
         {kontrola.polozky.map((p, i) => (
-          <li key={`${p.kod}-${i}`} className={`zap-kontrola zap-kontrola--${p.druh}`}>
-            <span className="zap-kontrola__druh">{t[`kontrola.druh.${p.druh}`]}</span>
-            <span className="zap-kontrola__text">{textKontroly(p)}</span>
+          <li key={`${p.kod}-${i}`} className={`kontrola kontrola--${p.druh}`}>
+            <span className="kontrola__druh">{t[`kontrola.druh.${p.druh}`]}</span>
+            <span className="kontrola__text">{textKontroly(p)}</span>
           </li>
         ))}
       </ul>
     ) : null;
 
-  const aktivniSestava = SESTAVY.find((x) => Object.entries(x.stav).every(([k, v]) => JSON.stringify(s[k as keyof Stav]) === JSON.stringify(v)))?.id ?? null;
+  const aktivniSestava = SESTAVY.find((x) => Object.entries(x.stav).every(([k, v]) => k === "sp" || JSON.stringify(s[k as keyof Stav]) === JSON.stringify(v)))?.id ?? null;
 
   return (
     <div className="zap">
-      <Prevzato t={t} ukaz={prevzato} />
+      <Prevzato t={t} ukaz={prevzato} text={zdroj === "sobestacnost" ? fill(t["vy.prevzatoSobestacnost"], { n: String(vb.p.length) }) : undefined} />
       <ExamplePicker
         title={t["sestavy.h"]}
         hint={t["sestavy.hint"]}
@@ -226,7 +295,7 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
         activeId={aktivniSestava}
         onSelect={(id) => {
           const x = SESTAVY.find((y) => y.id === id);
-          if (x) set({ ...VYCHOZI, ...x.stav, d: {} });
+          if (x) set({ ...VYCHOZI, ...x.stav, vb: zeStareNabidky(x.stav.sp ?? VYCHOZI.sp), sp: VYCHOZI.sp, d: {} });
         }}
       />
 
@@ -308,19 +377,54 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
           <h2 id="zap-k3">
             <span className="zap-cislo">3</span> {t["k3.h"]}
           </h2>
-          <fieldset className="zap-spotrebice">
-            <legend className="cx-label">{t["spotrebice"]}</legend>
-            {NABIDKA.map((x) => {
-              const plno = !s.sp.includes(x.id) && s.sp.length >= 8;
-              return (
-                <label key={x.id} className="kalk-check">
-                  <input type="checkbox" checked={s.sp.includes(x.id)} disabled={plno} onChange={() => prepni(x.id)} />
-                  <span>{fill(t[`sp.${x.id}`], { w: fmt(x.prikonW, x.prikonW % 1 ? 1 : 0) })}</span>
-                </label>
-              );
-            })}
-            <p className="cx-hint">{t["spotrebiceHint"]}</p>
-          </fieldset>
+          <VybavaVozu
+            t={t}
+            kontext="zapojeni"
+            napeti={napeti as 12 | 24}
+            sezona="leto"
+            vybava={vb}
+            onChange={(x) => set({ vb: x })}
+            okruhy={okruhy.map((o) => ({ id: o.id, nazev: nazevOkruhu(o.id) }))}
+          />
+          {chybaVybavy ? (
+            <Notice kind="block" word={t["blok"]}>
+              <p>{fill(t["vy.chyba"], { n: radekChyby ? nazevR(radekChyby) : chybaVybavy.pole })}</p>
+            </Notice>
+          ) : null}
+          {okruhy.length > MAX_OKRUHU ? (
+            <Notice kind="warn" word={t["pozor"]}>
+              <p>{t["vy.nad16"]}</p>
+            </Notice>
+          ) : null}
+          {(() => {
+            // Chytrý návrh: světla ve víc okruzích → jeden okruh.
+            const svetla = vb.p.filter((r) => !r.ac && zKatalogu(r.k)?.vybava?.navrhOkruhu === "svetla");
+            const ruzne = new Set(svetla.map((r) => r.okr ?? r.id));
+            if (svetla.length < 2 || ruzne.size < 2) return null;
+            const cil = svetla[0]!.okr ?? svetla[0]!.id;
+            return (
+              <div className="zap-navrh-okruhu">
+                <p>{fill(t["vy.navrhSloucit"], { n: String(ruzne.size) })}</p>
+                <Button variant="secondary" onClick={() => set({ vb: { ...vb, p: vb.p.map((r) => (svetla.includes(r) ? { ...r, okr: cil } : r)) } })}>
+                  {t["vy.sloucit"]}
+                </Button>
+              </div>
+            );
+          })()}
+          {menic230 ? (
+            <div className="zap-menic230">
+              <h3>{t["vy.menicH"]}</h3>
+              <p>
+                {fill(t["vy.menicNavrh"], { w: fmt(menic230.trvalyVykonW, 0), spicka: fmt(menic230.spickaW, 0) })}
+                {menicAuto ? ` ${t["vy.menicAuto"]}` : ""}
+              </p>
+              {s.men && Math.abs(cislo(s.mw) - Math.ceil(menic230.trvalyVykonW)) > 0.5 ? (
+                <Button variant="secondary" onClick={() => set({ men: true, mw: String(Math.ceil(menic230.trvalyVykonW)) })}>
+                  {fill(t["vy.menicPouzit"], { w: fmt(Math.ceil(menic230.trvalyVykonW), 0) })}
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
           <label className="kalk-check">
             <input type="checkbox" checked={s.men} onChange={(e) => set({ men: e.target.checked })} />
             <span>{t["menic"]}</span>
@@ -356,7 +460,7 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
                 poTisku={() => setTisk(0)}
                 priloha={
                   seznamKontrol ? (
-                    <section className="zap-kontrola-priloha" aria-label={t["kontrola.priloha.h"]}>
+                    <section className="kontroly-priloha" aria-label={t["kontrola.priloha.h"]}>
                       <h2>{t["kontrola.priloha.h"]}</h2>
                       {seznamKontrol}
                     </section>
@@ -366,13 +470,40 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
             )}
           </section>
 
+          {okruhy.length > 0 ? (
+            <section className="zap-skrin" aria-labelledby="zap-skrin-h">
+              <h2 id="zap-skrin-h">{t["vy.skrinH"]}</h2>
+              <FuseBox
+                label={t["vy.skrinH"] ?? ""}
+                countText={fill(t["vy.okruhy"], { n: String(okruhy.length) })}
+                capacity={MAX_OKRUHU}
+                emptyText={t["vy.volno"] ?? ""}
+                slots={okruhy.map((o) => {
+                  const k = kabely.find((x) => x.id === `rozvod-${o.id}`);
+                  const ok = k?.vysledek?.stav === "ok" ? k.vysledek : null;
+                  const I = ikonaPodleKlice(o.typ === "okruh" ? "Fuse" : o.typ);
+                  return {
+                    id: o.id,
+                    title: nazevOkruhu(o.id),
+                    valueText: ok ? `${fmt(ok.pojistka, ok.pojistka % 1 ? 1 : 0)}${NBSP}A` : "–",
+                    icon: <I className="cx-icon" />,
+                    description: ok
+                      ? fill(t["vy.slotPopis"], { n: nazevOkruhu(o.id), a: fmt(ok.pojistka, ok.pojistka % 1 ? 1 : 0), p: fmt(ok.prurez, 2), w: fmt(o.prikonW, o.prikonW % 1 ? 1 : 0) })
+                      : nazevOkruhu(o.id),
+                  };
+                })}
+              />
+              <p className="cx-hint">{t["vy.skrinHint"]}</p>
+            </section>
+          ) : null}
+
           {kontrola.stav === "ok" ? (
-            <section className="zap-kontrola-sekce" aria-labelledby="zap-kontrola-h">
-              <h2 id="zap-kontrola-h">{t["kontrola.h"]}</h2>
+            <section className="kontroly-sekce" aria-labelledby="kontrola-h">
+              <h2 id="kontrola-h">{t["kontrola.h"]}</h2>
               <p className="cx-muted">{t["kontrola.lead"]}</p>
-              <p className="zap-kontrola__souhrn">
+              <p className="kontrola__souhrn">
                 {DRUHY.filter((d) => kontrola.souhrn[d] > 0).map((d) => (
-                  <span key={d} className={`zap-kontrola__pocet zap-kontrola__pocet--${d}`}>
+                  <span key={d} className={`kontrola__pocet kontrola__pocet--${d}`}>
                     {fill(t[`kontrola.souhrn.${d}`], { n: String(kontrola.souhrn[d]) })}
                   </span>
                 ))}

@@ -101,7 +101,7 @@ Pro každou funkci: příklady spočítané ručně (`tests/priklady/kalkulacky-
 
 `navrhZapojeni(vstup)` v `packages/engine/src/zapojeni.ts` sestaví z výběru komponent projekt pro živé schéma. Průřez a pojistku každého kabelu pak dává `navrhSchematu` (kalkulačka průřezu v1.1, plus i mínus kabelem, samostatně).
 
-1. **Vstupy:** `napeti` 12 / 24; `baterieAh` 10–2000; `solarWp` 0 nebo 10–3000; `boosterA` 0 nebo 5–100; `nabijeckaA` 0 nebo 2–100; `menicW` 0 nebo 50–5000; `spotrebice` nejvýš 8 (jedinečné `id`, `prikonW` 0,1–3000, `ubytekProc` 3 / 5 / 10, `rezimy`); `delky` podle id kabelu 0,1–100 m. Jinak `{stav:"chyba", hlasky:["NEPLATNY_VSTUP"], pole}`.
+1. **Vstupy:** `napeti` 12 / 24; `baterieAh` 10–2000; `solarWp` 0 nebo 10–3000; `boosterA` 0 nebo 5–100; `nabijeckaA` 0 nebo 2–100; `menicW` 0 nebo 50–5000; `spotrebice` nejvýš 8, s `uplne: true` nejvýš 16 (kapitola O) (jedinečné `id`, `prikonW` 0,1–3000, `ubytekProc` 3 / 5 / 10, `rezimy`); `delky` podle id kabelu 0,1–100 m. Jinak `{stav:"chyba", hlasky:["NEPLATNY_VSTUP"], pole}`.
 2. **Solár:** proud z panelů = `solarWp / U` (U = jmenovité napětí LiFePO4 12,8 / 25,6 V). Regulátor = nejbližší vyšší z řady 10, 15, 20, 30, 40, 50, 60, 70, 85, 100 A; nad 100 A hláška `REGULATOR_NAD_100A` a regulátor 100 A. Kabel regulátor → baterie na jmenovitý proud regulátoru, úbytek 3 %, režim den. Kabel panel → regulátor se nepočítá (`druh: "solar"`).
 3. **Booster:** vstup startovací baterie → booster = `boosterA × 1,1` (ztráta 10 %, jako R1), výstup booster → baterie = `boosterA`, úbytek 3 %, režim jízda.
 4. **Nabíječka z 230 V:** nabíječka → baterie = `nabijeckaA`, úbytek 3 %, režim kemp. Přívod 230 V se nepočítá (`druh: "ac"`, elektrikář).
@@ -161,7 +161,7 @@ Okrajové případy (nález testera 29. 11.): když je součet v některé sezó
 
 ## N. Schéma ke kontrole (vlna 1, Radek 29. 11. 2026; nejčastější prosba na fórech „zkontrolujte mi schéma“)
 
-`kontrolaZapojeni(vstup)` – vstup jako `navrhZapojeni` plus volitelné `pocetBaterii` (1 | 2). Nic nového nepočítá: zavolá `navrhZapojeni` a `navrhSchematu` a jejich výsledek roztřídí na položky `{ kod, druh, kabely?, hodnoty? }`, `druh` = blok / varovani / ok / info; seřazené v tomto pořadí (uvnitř druhu podle pořadí pravidel), `souhrn` = počty podle druhu. Chybný vstup vrací stejně jako `navrhZapojeni`. Výstup obsahuje i `zapojeni` a `kabely`.
+`kontrolaZapojeni(vstup)` – vstup jako `navrhZapojeni` plus volitelné `pocetBaterii` (1 | 2; jiná hodnota = NEPLATNY_VSTUP s polem `pocetBaterii`). Nic nového nepočítá: zavolá `navrhZapojeni` a `navrhSchematu` a jejich výsledek roztřídí na položky `{ kod, druh, kabely?, hodnoty? }`, `druh` = blok / varovani / ok / info; seřazené v tomto pořadí (uvnitř druhu podle pořadí pravidel), `souhrn` = počty podle druhu. Chybný vstup vrací stejně jako `navrhZapojeni`. Výstup obsahuje i `zapojeni` a `kabely`.
 
 | Kód | Druh | Kdy |
 | --- | --- | --- |
@@ -172,7 +172,7 @@ Okrajové případy (nález testera 29. 11.): když je součet v některé sezó
 | POJISTKA_NA_SPATNE_STRANE | blok | kabel začíná v baterii, přípojnici, startovací baterii nebo skříňce a pojistka není „od“/„obe“, nebo končí v baterii, přípojnici či startovací baterii a pojistka není „do“/„obe“ (přívod skříňky jistí přípojnice) |
 | POJISTKY_U_ZDROJE | ok | žádný z předchozích dvou nálezů; hodnoty `pocet` stejnosměrných kabelů |
 | BOOSTER_OBE_STRANY | ok | kabel ze startovací baterie má pojistku na obou koncích |
-| POJISTKA_NAD_KABEL | varovani | pojistka kabelu (po tabulce výrobce) > max. pojistka, kterou kabel snese |
+| POJISTKA_NAD_KABEL | varovani | pojistka kabelu (po tabulce výrobce) > max. pojistka, kterou kabel snese, nebo výrobce předepisuje pojistku větší, než kabel snese (`navrhSVyrobcem.pojistkaNadKabel`, ve schématu `KabelSchematu.pojistkaNadKabel`; nález testera 29. 11.) |
 | POJISTKY_V_MEZI | ok | žádná taková pojistka |
 | HLAVNI_VYPINAC | ok / varovani | prvek vypínač na hlavním vedení je / chybí |
 | BOCNIK | ok | prvek bočník na hlavním vedení |
@@ -189,3 +189,27 @@ Okrajové případy (nález testera 29. 11.): když je součet v některé sezó
 | MRAZ, PODKLAD | info | vždy |
 
 `navrhZapojeni` nově vrací i `odberA` a `nabijeniA` (součty, ze kterých už počítal `nadBms`, `nadNabijeci` a hlavní proud). Web: sekce „Kontrola schématu“ pod schématem nahrazuje dřívější hlášky pod ním (regulátor, BMS, nabíjení, měnič, chyba kabelu); tlačítko „Vytisknout schéma ke kontrole“ přepne na blokové schéma a vytiskne ho s tabulkou vedení a kontrolním seznamem (A4, „Uložit jako PDF“). Kontrola našla, že vzorový projekt R1 (`/cs/schema-r1/`) měl pojistku kabelů regulátor → baterie a booster → baterie na straně regulátoru a boosteru; opraveno v `projekty/r1.json` (`pojistkaU` „do“, vstup boosteru „obe“). Zjednodušené zapojení bez `uplne` (jen testy, web ho nepoužívá) má pojistky u „od“, a kontrola ho proto správně blokuje.
+
+## O. Společné vybavení vozu (Radek 29. 11. 2026: „zapojení zásadně rozšiř, víc spotřebičů, bojler, víc zásuvek, LEDky, lampičky, i víckrát několik USB zásuvek a světel, sestavu promítnout do soběstačnosti a zároveň padají průřezy, vše chytře provázat“)
+
+Jeden seznam vybavení slouží průvodci zapojením, kalkulačce spotřebičů a soběstačnosti. `vybaveni({ napeti, polozky, ucinnostMenice?, sezona? })`:
+
+**Položka:** `id` (neprázdný, jedinečný), `nazev`, `typ` (ikona a značka ve schématu, např. „svetla“, „usb“, „bojler“), `ks` celé 1–50, `prikonW` příkon jednoho kusu (12 V 0,1–3000 W, 230 V 0,1–5000 W), `na230V` boolean, `soucasneKs` celé 1–`ks` (kolik kusů běží naráz; výchozí `ks`), hodiny jako u `bilanceSpotrebicu` (`hodinDenne`, `hodinSezona`, `stridaProc`, `pouzitiDenne` × `minutNaPouziti`, `trvale`) – jsou na jeden kus; jen 12 V: `ubytekProc` 3 / 5 / 10 (výchozí 5), `okruh` (neprázdný řetězec; položky se stejným okruhem sdílí kabel a pojistku ve skříňce, bez něj má položka vlastní okruh s id = id položky), `bezOkruhu` boolean (odběr bez okruhu ve skříňce, např. měnič naprázdno nebo monitor baterie: jen spotřeba, `okruh` ve výsledku null), `vyrobce` (id z doporučení výrobců); jen 230 V: `velky` boolean (velký spotřebič, z velkých běží vždy jen jeden; výchozí false); `rezimy` (výchozí všechny čtyři). Seznam 0–60 položek. Jinak NEPLATNY_VSTUP s polem (`polozky`, `polozky[i].<pole>`); chyby hodin hlásí `bilanceSpotrebicu` se stejným indexem.
+
+**Výstup:**
+- `polozky[i]`: `WhSezony` = `bilanceSpotrebicu` (příkon jednoho kusu, 230 V přes účinnost měniče) × `ks`; `WhDenne` pro zvolenou sezónu (bez sezóny podle `hodinDenne`); `proudA` = `soucasneKs` × `prikonW` ÷ jmenovité napětí (230 V: ÷ účinnost měniče); `okruh` (id okruhu, u 230 V null).
+- `sezony[z]` = součet `WhSezony[z]` všech položek, `WhDenne` = součet `WhDenne`.
+- `okruhy` (jen 12 V, v pořadí prvního výskytu): `id`, `polozky` (id), `prikonW` = Σ `soucasneKs` × `prikonW`, `ubytekProc` = nejpřísnější (nejmenší) z položek, `typ` = společný typ položek, jinak „okruh“, `rezimy` = sjednocení v pořadí den, noc, jízda, kemp, `vyrobce` jen když okruh tvoří jediná položka s `ks` = 1 a výrobcem (tabulka výrobce platí pro jeden přístroj). Tvar odpovídá `SpotrebicZapojeni` (název doplní web).
+- `menic230`: null bez položek 230 V; jinak `navrhMenice` (model „pořád + jeden velký“, `porad` = !`velky`, příkon = `soucasneKs` × `prikonW`), tedy `trvalyVykonW`, `spickaW`, `proudZBaterie`.
+
+**Zapojení:** `navrhZapojeni` s `uplne: true` přijme nejvýš 16 okruhů (`MAX_OKRUHU_UPLNE`), bez `uplne` dál nejvýš 8. Web: krok 3 průvodce je výběr vybavení (kusy, příkon, 12 / 230 V, okruh); 12V okruhy jdou do `spotrebice`, výkon měniče předvyplní `menic230.trvalyVykonW` (uživatel ho může přepsat), průřez a pojistka každého okruhu ze schématu jako dosud. Tlačítko „Promítnout do soběstačnosti“ uloží seznam do cesty (`vybaveni` v sessionStorage) a soběstačnost v režimu „Podle spotřebičů“ ho převezme se stejnými kusy, příkony a hodinami; stejně funguje cesta zpět a kalkulačka spotřebičů.
+
+## P. Nastavení nabíječů a BMS pro LiFePO4 (vlna 1, Radek 29. 11. 2026: „postup nastavení, komprese, podvody, co nepodcenit“; bez návodu na sestavení baterie z článků)
+
+`nastaveniLifepo4({ napeti, kapacitaAh, typ, datasheet?, nabijece, alternatorPrimo, trvalyOdberA? })`. Vstupy: `napeti` 12 / 24, `kapacitaAh` 10–2000, `typ` „hotova“ / „clanky“, `alternatorPrimo` boolean, `nabijece` { `solarA`, `boosterA`, `nabijeckaA`, `menicNabijeckaA` } každý 0–1000 A, `trvalyOdberA` 0–2000; `datasheet` (vše volitelné): `absorpceV` a `floatV` 12–15,5 V × (1 nebo 2), `floatV` ≤ `absorpceV` (když datasheet uvádí jen float, pak ≤ výchozí absorpce 14,2 × k; nález testera 29. 11.), `datasheet` musí být objekt, `maxNabijeciA` a `trvalyProudA` 1–2000, `minTeplotaNabijeniC` −40 až 30. Rozsahy datasheetu jsou jen proti překlepu. Jinak NEPLATNY_VSTUP s polem.
+
+Výpočet (k = 1 pro 12 V, 2 pro 24 V): `clanku` = 4k; `absorpceV` = datasheet, jinak 14,2 × k; `floatV` = datasheet, jinak min(13,5 × k, absorpce) (K-LFP-0001); `bulkV` = absorpce, `storageV` = float; `zdrojNapeti` „datasheet“, když je zadané aspoň jedno napětí; `absorpceHodin` 2 (K-LFP-0002); `kompenzaceMvC` 0 (K-LFP-0003); `minTeplotaNabijeniC` = datasheet, jinak 5 (K-LFP-0004); `nabijeciA` = součet nabíječů, `nabijeciC` = ÷ Ah; `chladnoMaxA` = 0,3 × Ah; `maxOdberA` = min(1 × Ah, datasheet `trvalyProudA`) (K-LFP-0010).
+
+Položky (řazení blok, varování, ok, info; uvnitř v tomto pořadí): ALTERNATOR_PRIMO blok (K-LFP-0012); NAD_MEZ_CLANKU blok, když absorpce > 3,65 V × počet článků (K-LFP-0001; hodnoty `absorpce`, `mez`); TEPLOTA_POD_NULOU blok, když mez z datasheetu < 0 °C (K-LFP-0004); NABIJENI_NAD_DATASHEET varování (`nabijeni`, `max`); ODBER_NAD_BMS varování (`odber`, `bms`); ODBER_NAD_1C varování (`odber`, `max`); NAPETI_DATASHEET ok; BOOSTER_OK ok (booster > 0 a ne přímo); NAPETI_PRIKLAD info (bez datasheetu); NABIJENI_NAD_05C info (bez max. proudu z datasheetu a součet > 0,5C, `doporuceno`); vždy KOMPENZACE_VYPNOUT, MRAZ_BLOKOVAT (`teplota`), CHLADNO_PROUD (`teplota` 15, `max`), VYVAZENI (`hodin` 2, `hodinOd` 4, `hodinDo` 8, K-LFP-0005); ODSTAVENI (hotová, K-LFP-0006) nebo CLANKY_SKLAD a CLANKY_SEVRENI (články, K-LFP-0007 a 0008); vždy KAPACITA_MERIT (K-LFP-0009) a MOMENT (K-LFP-0011). `souhrn` = počty podle druhu.
+
+Web `/cs/nastaveni-lifepo4/`: zadání (napětí, kapacita, hotová / z článků, nabíječe, hodnoty z datasheetu), výsledek „Co nastavit v každém nabíječi“ (absorpce = bulk, float = storage, doba absorpce, kompenzace 0, nízká teplota) a kontrolní seznam; pod tím příručka „LiFePO4: nastavení, komprese a podvody“ (karty K-LFP). Převezme z cesty napětí, kapacitu, solár a booster.

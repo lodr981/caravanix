@@ -62,7 +62,15 @@ export type ColorTokens = {
   heat: string;
   /** voda v technických ilustracích (rozvody, nádrže) */
   water: string;
+  /**
+   * Šrafa „přes měnič 230 V“ (SegmentBar, legenda): výplň, ne barva. Jasná měď 6 px a plocha 3 px pod 45°,
+   * takže ji odliší i tvar, ne jen odstín. Kontrast mědi vůči ploše hlídají páry „Jasná měď …“.
+   */
+  hatch: string;
 };
+
+/** Šrafa z mědi a plochy daného režimu (stejný vzorek v obou režimech). */
+const hatch = (copper: string, surface: string) => `repeating-linear-gradient(45deg, ${copper} 0 6px, ${surface} 6px 9px)`;
 
 export const color: { light: ColorTokens; dark: ColorTokens } = {
   light: {
@@ -101,6 +109,7 @@ export const color: { light: ColorTokens; dark: ColorTokens } = {
     copperDeep: "#6E3414",
     heat: "#C2410C",
     water: "#1F5F8B",
+    hatch: hatch("#B4652F", "#FFFFFF"),
   },
   dark: {
     bg: "#12100E",
@@ -138,6 +147,7 @@ export const color: { light: ColorTokens; dark: ColorTokens } = {
     copperDeep: "#5A3218",
     heat: "#F2884B",
     water: "#6DB2E2",
+    hatch: hatch("#D4864D", "#1C1915"),
   },
 };
 

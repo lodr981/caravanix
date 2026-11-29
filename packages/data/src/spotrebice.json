@@ -1,5 +1,5 @@
 {
-  "verze": "2026-11-17",
+  "verze": "2026-11-29",
   "polozky": [
     {
       "id": "lednice-kompresor",
@@ -14,7 +14,21 @@
       "hodinDenne": 12,
       "spickaW": null,
       "poznamka": "Kompresor běží jen část času. Při 25 °C venku asi 270 Wh/den (6 h), při 32 °C asi 560 Wh/den (12 h). Kalkulačka počítá s letní hodnotou 12 h (32 °C), aby spotřebu nepodhodnotila.",
-      "karta": "K-SPOTR-0001"
+      "karta": "K-SPOTR-0001",
+      "vybava": {
+        "kategorie": "chlazeni",
+        "ikona": "Fridge",
+        "pripojeni": "pevne",
+        "ubytekProc": 3,
+        "vyrobce": "secop-bd35f-bd50f",
+        "navrh": {
+          "hodinSezona": {
+            "leto": 12,
+            "jaroPodzim": 8,
+            "zima": 6
+          }
+        }
+      }
     },
     {
       "id": "lednice-absorpcni-230v",
@@ -29,7 +43,15 @@
       "hodinDenne": 19,
       "spickaW": null,
       "poznamka": "Topné těleso běží většinu dne, asi 3,9–4,5 kWh/den. Bez přípojky jede na plyn.",
-      "karta": "K-SPOTR-0001"
+      "karta": "K-SPOTR-0001",
+      "vybava": {
+        "kategorie": "chlazeni",
+        "ikona": "Fridge",
+        "pripojeni": "pripojka",
+        "navrh": {
+          "hodin": 19
+        }
+      }
     },
     {
       "id": "lednice-absorpcni-12v",
@@ -44,7 +66,16 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Na 12 V jen za jízdy (signál D+). Na stání z baterie nepoužívat, jede na plyn.",
-      "karta": "K-SPOTR-0001"
+      "karta": "K-SPOTR-0001",
+      "vybava": {
+        "kategorie": "chlazeni",
+        "ikona": "Fridge",
+        "pripojeni": "pevne",
+        "ubytekProc": 3,
+        "navrh": {
+          "hodin": 3
+        }
+      }
     },
     {
       "id": "box-kompresor",
@@ -59,7 +90,16 @@
       "hodinDenne": 8,
       "spickaW": null,
       "poznamka": "Kompresor běží jen část času; denní spotřeba podle výrobců 145–490 Wh podle podmínek zkoušky.",
-      "karta": "K-SPOTR-0001"
+      "karta": "K-SPOTR-0001",
+      "vybava": {
+        "kategorie": "chlazeni",
+        "ikona": "CoolBox",
+        "pripojeni": "zasuvka12",
+        "ubytekProc": 3,
+        "navrh": {
+          "hodin": 8
+        }
+      }
     },
     {
       "id": "box-termoelektricky",
@@ -74,7 +114,15 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Peltierův článek běží skoro pořád, v úsporném režimu asi 9 W. Na provoz z baterie nevhodný.",
-      "karta": "K-SPOTR-0001"
+      "karta": "K-SPOTR-0001",
+      "vybava": {
+        "kategorie": "chlazeni",
+        "ikona": "CoolBox",
+        "pripojeni": "zasuvka12",
+        "navrh": {
+          "hodin": 12
+        }
+      }
     },
     {
       "id": "klima-strecha-230v",
@@ -89,7 +137,20 @@
       "hodinDenne": null,
       "spickaW": 6440,
       "poznamka": "Přepočet z proudu × 230 V. Rozběh 28 A na 150 ms; z měniče jen se softstartem.",
-      "karta": "K-SPOTR-0002"
+      "karta": "K-SPOTR-0002",
+      "vybava": {
+        "kategorie": "chlazeni",
+        "ikona": "AirCon",
+        "pripojeni": "pripojka",
+        "velky230": true,
+        "navrh": {
+          "hodinSezona": {
+            "leto": 4,
+            "jaroPodzim": 0,
+            "zima": 0
+          }
+        }
+      }
     },
     {
       "id": "klima-parkovaci-12v",
@@ -104,7 +165,20 @@
       "hodinDenne": null,
       "spickaW": 384,
       "poznamka": "Kompresor s měničem otáček, příkon podle stupně (10–32 A při 12 V). Typická hodnota je úsporný režim.",
-      "karta": "K-SPOTR-0002"
+      "karta": "K-SPOTR-0002",
+      "vybava": {
+        "kategorie": "chlazeni",
+        "ikona": "AirCon",
+        "pripojeni": "pevne",
+        "ubytekProc": 3,
+        "navrh": {
+          "hodinSezona": {
+            "leto": 4,
+            "jaroPodzim": 0,
+            "zima": 0
+          }
+        }
+      }
     },
     {
       "id": "topeni-nafta-beh",
@@ -119,7 +193,20 @@
       "hodinDenne": null,
       "spickaW": 80,
       "poznamka": "Příkon ventilátoru a čerpadla podle stupně výkonu. Hodiny chodu podle venkovní teploty.",
-      "karta": "K-SPOTR-0003"
+      "karta": "K-SPOTR-0003",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterDiesel",
+        "pripojeni": "pevne",
+        "palivo": "nafta",
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 4,
+            "zima": 10
+          }
+        }
+      }
     },
     {
       "id": "topeni-nafta-start",
@@ -134,7 +221,102 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Jen na začátku každého startu (žhavicí svíčka). Délku startu naše zdroje neuvádějí.",
-      "karta": "K-SPOTR-0003"
+      "karta": "K-SPOTR-0003",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterDiesel",
+        "pripojeni": "pevne",
+        "palivo": "nafta",
+        "tip": true,
+        "navrh": {
+          "pouziti": 2,
+          "minut": 2
+        }
+      }
+    },
+    {
+      "id": "topeni-webasto-air-top-2000-stc",
+      "skupina": "topeni",
+      "nazev": "Naftové topení Webasto Air Top 2000 STC (2 kW)",
+      "napajeni": "12/24V",
+      "prikonW": 22,
+      "rozsahW": [
+        14,
+        29
+      ],
+      "hodinDenne": null,
+      "spickaW": 75,
+      "poznamka": "Provoz 14–29 W podle stupně výkonu. Při startu (žhavení) 75 W; délku startu výrobce neuvádí.",
+      "karta": "K-SPOTR-0007",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterDiesel",
+        "pripojeni": "pevne",
+        "palivo": "nafta",
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 4,
+            "zima": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "topeni-autoterm-air-2d",
+      "skupina": "topeni",
+      "nazev": "Naftové topení Autoterm AIR-2D (2 kW)",
+      "napajeni": "12/24V",
+      "prikonW": 20,
+      "rozsahW": [
+        10,
+        29
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Provoz 10–29 W podle stupně. Start: nahřátí svíčky až 120 s, pak až 15 min na plný výkon; příkon svíčky návod neuvádí. Vypnuté bere 30–40 mA.",
+      "karta": "K-SPOTR-0007",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterDiesel",
+        "pripojeni": "pevne",
+        "palivo": "nafta",
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 4,
+            "zima": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "topeni-truma-varioheat",
+      "skupina": "topeni",
+      "nazev": "Plynové topení Truma VarioHeat (12 V část)",
+      "napajeni": "12V",
+      "prikonW": 27,
+      "rozsahW": [
+        10,
+        44
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Topí propanem; z baterie bere jen ventilátor a řízení, 0,85–3,65 A podle stupně. V pohotovosti 0,004 A. Startovní odběr návod zvlášť neuvádí.",
+      "karta": "K-SPOTR-0007",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterGas",
+        "pripojeni": "pevne",
+        "palivo": "plyn",
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 4,
+            "zima": 10
+          }
+        }
+      }
     },
     {
       "id": "truma-combi-12v",
@@ -149,7 +331,20 @@
       "hodinDenne": null,
       "spickaW": 78,
       "poznamka": "Průměr 1,1–1,2 A při topení s ohřevem vody; krátkodobě až 6,5 A.",
-      "karta": "K-SPOTR-0003"
+      "karta": "K-SPOTR-0003",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterGas",
+        "pripojeni": "pevne",
+        "palivo": "plyn",
+        "navrh": {
+          "hodinSezona": {
+            "leto": 1,
+            "jaroPodzim": 4,
+            "zima": 10
+          }
+        }
+      }
     },
     {
       "id": "truma-combi-230v",
@@ -164,7 +359,20 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Dva stupně: 900 W (3,9 A) a 1800 W (7,8 A). Jen na přípojce nebo z velkého měniče.",
-      "karta": "K-SPOTR-0003"
+      "karta": "K-SPOTR-0003",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterElectric",
+        "pripojeni": "pripojka",
+        "velky230": true,
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 3,
+            "zima": 8
+          }
+        }
+      }
     },
     {
       "id": "primotop-230v",
@@ -179,7 +387,20 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Stupně 450/900/1800 W nebo 500/1000/2000 W. Hodiny chodu podle teploty.",
-      "karta": "K-SPOTR-0003"
+      "karta": "K-SPOTR-0003",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "HeaterElectric",
+        "pripojeni": "pripojka",
+        "velky230": true,
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 3,
+            "zima": 8
+          }
+        }
+      }
     },
     {
       "id": "indukce",
@@ -194,7 +415,17 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Plný výkon plotny; při regulaci výkonu méně. Boost až 2300 W.",
-      "karta": "K-SPOTR-0004"
+      "karta": "K-SPOTR-0004",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "Induction",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 2,
+          "minut": 15
+        }
+      }
     },
     {
       "id": "kavovar-kapsle",
@@ -209,7 +440,17 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Plný příkon jen při nahřívání a přípravě, pár minut na šálek.",
-      "karta": "K-SPOTR-0004"
+      "karta": "K-SPOTR-0004",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "Coffee",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 2,
+          "minut": 2
+        }
+      }
     },
     {
       "id": "konvice-nizkoprikonova",
@@ -224,7 +465,17 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Určená pro slabé kempinkové přípojky a menší měniče.",
-      "karta": "K-SPOTR-0004"
+      "karta": "K-SPOTR-0004",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "Kettle",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 2,
+          "minut": 4
+        }
+      }
     },
     {
       "id": "konvice-bezna",
@@ -239,7 +490,17 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Na kempu často shodí jistič; z měniče potřebuje aspoň 2,5–3 kW.",
-      "karta": "K-SPOTR-0004"
+      "karta": "K-SPOTR-0004",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "Kettle",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 2,
+          "minut": 3
+        }
+      }
     },
     {
       "id": "mikrovlnka",
@@ -254,7 +515,17 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Příkon ze sítě je asi o polovinu vyšší než mikrovlnný výkon na štítku.",
-      "karta": "K-SPOTR-0004"
+      "karta": "K-SPOTR-0004",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "Microwave",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 1,
+          "minut": 5
+        }
+      }
     },
     {
       "id": "toustovac",
@@ -269,7 +540,17 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Doložen jen jeden model; rozsah zatím neověřen.",
-      "karta": "K-SPOTR-0004"
+      "karta": "K-SPOTR-0004",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "Pot",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 1,
+          "minut": 3
+        }
+      }
     },
     {
       "id": "cerpadlo",
@@ -284,7 +565,120 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Běží jen při odběru vody, obvykle minuty za den. Proud roste s tlakem.",
-      "karta": "K-SPOTR-0005"
+      "karta": "K-SPOTR-0005",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "Pump",
+        "pripojeni": "pevne",
+        "ubytekProc": 5,
+        "vyrobce": "lilie",
+        "navrh": {
+          "pouziti": 20,
+          "minut": 1
+        }
+      }
+    },
+    {
+      "id": "cerpadlo-shurflo-4008",
+      "skupina": "voda",
+      "nazev": "Tlakové čerpadlo s bypassem (typ Shurflo 4008, 11 l/min)",
+      "napajeni": "12V",
+      "prikonW": 61,
+      "rozsahW": [
+        34,
+        90
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Proud podle tlaku: 2,8 A při 0 bar (11,3 l/min), 5,1 A při 2,1 bar (6,0 l/min), 7,5 A při 3,8 bar (vypnutí). Běží jen při odběru vody.",
+      "karta": "K-SPOTR-0008",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "Pump",
+        "pripojeni": "pevne",
+        "ubytekProc": 5,
+        "vyrobce": "shurflo-4008",
+        "navrh": {
+          "pouziti": 20,
+          "minut": 1
+        }
+      }
+    },
+    {
+      "id": "cerpadlo-lilie-soft",
+      "skupina": "voda",
+      "nazev": "Tlakové čerpadlo 4komorové (typ Lilie Soft, 7,5–11,3 l/min)",
+      "napajeni": "12V",
+      "prikonW": 42,
+      "rozsahW": [
+        42,
+        62
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Výrobce uvádí jen největší proud: 3,5 A (7,5 l/min při 1,4 bar i 11,3 l/min při 2,1 bar), 5,2 A u verze 3,1 bar. Skutečný odběr je nižší.",
+      "karta": "K-SPOTR-0008",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "Pump",
+        "pripojeni": "pevne",
+        "ubytekProc": 5,
+        "vyrobce": "lilie",
+        "navrh": {
+          "pouziti": 20,
+          "minut": 1
+        }
+      }
+    },
+    {
+      "id": "cerpadlo-fiamma-aqua8-7",
+      "skupina": "voda",
+      "nazev": "Tlakové čerpadlo (typ Fiamma Aqua 8, 7 l/min)",
+      "napajeni": "12V",
+      "prikonW": 25,
+      "rozsahW": [
+        17,
+        32
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Proud 1,4–2,7 A, tlakový spínač 1,5 bar, průtok 7 l/min při 0 bar.",
+      "karta": "K-SPOTR-0008",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "Pump",
+        "pripojeni": "pevne",
+        "ubytekProc": 5,
+        "navrh": {
+          "pouziti": 20,
+          "minut": 1
+        }
+      }
+    },
+    {
+      "id": "cerpadlo-fiamma-aqua8-10",
+      "skupina": "voda",
+      "nazev": "Tlakové čerpadlo (typ Fiamma Aqua 8, 10 l/min)",
+      "napajeni": "12V",
+      "prikonW": 51,
+      "rozsahW": [
+        46,
+        56
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Proud 3,8–4,7 A, tlakový spínač 1,5 bar, průtok 10 l/min při 0 bar.",
+      "karta": "K-SPOTR-0008",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "Pump",
+        "pripojeni": "pevne",
+        "ubytekProc": 5,
+        "navrh": {
+          "pouziti": 20,
+          "minut": 1
+        }
+      }
     },
     {
       "id": "bojler-230v",
@@ -299,7 +693,16 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Ohřev jedné náplně 15–70 minut podle objemu a příkonu; pak jen udržuje teplotu.",
-      "karta": "K-SPOTR-0005"
+      "karta": "K-SPOTR-0005",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "WaterHeater",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "hodin": 1
+        }
+      }
     },
     {
       "id": "bojler-12v",
@@ -314,7 +717,16 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Doložen jen jeden model. Z baterie náročný, vhodný hlavně za jízdy.",
-      "karta": "K-SPOTR-0005"
+      "karta": "K-SPOTR-0005",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "WaterHeater",
+        "pripojeni": "pevne",
+        "ubytekProc": 5,
+        "navrh": {
+          "hodin": 1
+        }
+      }
     },
     {
       "id": "vyhrivani-nadrze",
@@ -329,7 +741,20 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Termostat spíná pod asi 5 °C. Hodiny chodu podle mrazu; příkon podle velikosti nádrže.",
-      "karta": "K-SPOTR-0005"
+      "karta": "K-SPOTR-0005",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "TankHeater",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 0,
+            "zima": 8
+          }
+        }
+      }
     },
     {
       "id": "vyhrivani-potrubi",
@@ -344,7 +769,20 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Hodiny chodu podle mrazu. Kabely na 230 V mívají asi 10 W na metr.",
-      "karta": "K-SPOTR-0005"
+      "karta": "K-SPOTR-0005",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "TankHeater",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 0,
+            "zima": 8
+          }
+        }
+      }
     },
     {
       "id": "notebook",
@@ -359,7 +797,15 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Hodnota je výkon adaptéru, tedy horní mez. Z 12 V přes USB-C PD bez ztrát měniče.",
-      "karta": "K-SPOTR-0006"
+      "karta": "K-SPOTR-0006",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Laptop",
+        "pripojeni": "230",
+        "navrh": {
+          "hodin": 4
+        }
+      }
     },
     {
       "id": "satelitni-internet",
@@ -369,12 +815,21 @@
       "prikonW": 35,
       "rozsahW": [
         25,
-        75
+        40
       ],
       "hodinDenne": null,
       "spickaW": 60,
-      "poznamka": "Mini průměrně 25–40 W na 12–48 V DC; Standard 50–75 W na 230 V. Při tání sněhu víc.",
-      "karta": "K-SPOTR-0006"
+      "poznamka": "Průměr 25–40 W na 12–48 V DC; jmenovitý vstup 60 W. Při tání sněhu víc.",
+      "karta": "K-SPOTR-0045",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Satellite",
+        "pripojeni": "pevne",
+        "ubytekProc": 3,
+        "navrh": {
+          "hodin": 6
+        }
+      }
     },
     {
       "id": "televize-12v",
@@ -389,7 +844,15 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Podle energetického štítku (kWh/1000 h).",
-      "karta": "K-SPOTR-0006"
+      "karta": "K-SPOTR-0006",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Tv",
+        "pripojeni": "pevne",
+        "navrh": {
+          "hodin": 2
+        }
+      }
     },
     {
       "id": "led-bodovka",
@@ -404,7 +867,18 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Na jedno světlo; v kalkulačce násobit počtem světel.",
-      "karta": "K-SPOTR-0006"
+      "karta": "K-SPOTR-0006",
+      "vybava": {
+        "kategorie": "svetla",
+        "ikona": "Spotlight",
+        "pripojeni": "pevne",
+        "ubytekProc": 10,
+        "navrhOkruhu": "svetla",
+        "navrh": {
+          "hodin": 4,
+          "ks": 6
+        }
+      }
     },
     {
       "id": "nabijeni-telefonu",
@@ -419,7 +893,16 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Hodnota je výkon nabíječky; ke konci nabíjení odběr klesá.",
-      "karta": "K-SPOTR-0006"
+      "karta": "K-SPOTR-0006",
+      "vybava": {
+        "kategorie": "nabijeni",
+        "ikona": "Phone",
+        "pripojeni": "usb",
+        "navrh": {
+          "hodin": 2,
+          "ks": 2
+        }
+      }
     },
     {
       "id": "nabijeni-elektrokola",
@@ -434,7 +917,15 @@
       "hodinDenne": 4.5,
       "spickaW": null,
       "poznamka": "Výstup 36 V × 4 A; příkon ze sítě o ztráty nabíječky vyšší. 4,5 h je jedno plné nabití 500 Wh.",
-      "karta": "K-SPOTR-0006"
+      "karta": "K-SPOTR-0006",
+      "vybava": {
+        "kategorie": "nabijeni",
+        "ikona": "EBike",
+        "pripojeni": "230",
+        "navrh": {
+          "hodin": 4.5
+        }
+      }
     },
     {
       "id": "ventilator-strecha",
@@ -443,13 +934,26 @@
       "napajeni": "12V",
       "prikonW": 12,
       "rozsahW": [
-        2,
+        4,
         60
       ],
       "hodinDenne": null,
       "spickaW": null,
-      "poznamka": "Silně závisí na stupni otáček; typická hodnota je střední stupeň (asi 1 A).",
-      "karta": "K-SPOTR-0006"
+      "poznamka": "Příkon podle otáček: Fiamma Turbo-Vent 0,3–3 A (4–36 W). Po stupních výrobci příkon neuvádějí; typická hodnota je asi 1 A. MaxxFan chce okruh aspoň 5 A (60 W je horní mez).",
+      "karta": "K-SPOTR-0009",
+      "vybava": {
+        "kategorie": "svetla",
+        "ikona": "Fan",
+        "pripojeni": "pevne",
+        "ubytekProc": 5,
+        "navrh": {
+          "hodinSezona": {
+            "leto": 8,
+            "jaroPodzim": 2,
+            "zima": 0
+          }
+        }
+      }
     },
     {
       "id": "fen",
@@ -464,7 +968,815 @@
       "hodinDenne": null,
       "spickaW": null,
       "poznamka": "Cestovní fény od 1000 W. Používá se minuty, ale potřebuje silný měnič.",
-      "karta": "K-SPOTR-0006"
+      "karta": "K-SPOTR-0006",
+      "vybava": {
+        "kategorie": "hygiena",
+        "ikona": "HairDryer",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 1,
+          "minut": 5
+        }
+      }
+    },
+    {
+      "id": "menic-naprazdno",
+      "skupina": "elektronika",
+      "nazev": "Měnič 230 V zapnutý bez zátěže (spotřeba naprázdno)",
+      "napajeni": "12V",
+      "prikonW": 10,
+      "rozsahW": [
+        4,
+        20
+      ],
+      "hodinDenne": 24,
+      "spickaW": null,
+      "poznamka": "Bere z baterie, i když nic nejede: 250 VA asi 4 W, 1 200 VA 8–10 W, 3 000 VA 20 W; úsporný režim méně. Kdo měnič vypíná, tuto položku nezadává.",
+      "karta": "K-SPOTR-0010"
+    },
+    {
+      "id": "varic-nafta-provoz",
+      "skupina": "vareni",
+      "nazev": "Naftový vařič (provoz)",
+      "napajeni": "12V",
+      "prikonW": 3.6,
+      "rozsahW": [
+        2.4,
+        10.2
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Ventilátor a palivové čerpadlo; teplo dává nafta. Větší dvouplotýnkové modely až asi 10 W.",
+      "karta": "K-SPOTR-0040",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "DieselStove",
+        "pripojeni": "pevne",
+        "palivo": "nafta",
+        "navrh": {
+          "hodin": 1
+        }
+      }
+    },
+    {
+      "id": "varic-nafta-start",
+      "skupina": "vareni",
+      "nazev": "Naftový vařič (start, žhavení)",
+      "napajeni": "12V",
+      "prikonW": 96,
+      "rozsahW": [
+        96,
+        120
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "4–10 minut při každém zapálení, tedy asi 6–20 Wh na jedno vaření.",
+      "karta": "K-SPOTR-0040",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "DieselStove",
+        "pripojeni": "pevne",
+        "palivo": "nafta",
+        "navrh": {
+          "pouziti": 2,
+          "minut": 7
+        }
+      }
+    },
+    {
+      "id": "mixer-tycovy",
+      "skupina": "vareni",
+      "nazev": "Tyčový mixér",
+      "napajeni": "230V",
+      "prikonW": 650,
+      "rozsahW": [
+        250,
+        650
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Běží desítky sekund; rozhoduje hlavně o velikosti měniče.",
+      "karta": "K-SPOTR-0041",
+      "vybava": {
+        "kategorie": "kuchyne",
+        "ikona": "Pot",
+        "pripojeni": "230",
+        "velky230": true,
+        "navrh": {
+          "pouziti": 1,
+          "minut": 1
+        }
+      }
+    },
+    {
+      "id": "wc-separacni-ventilator",
+      "skupina": "hygiena",
+      "nazev": "Separační (kompostovací) WC, ventilátor",
+      "napajeni": "12V",
+      "prikonW": 2.5,
+      "rozsahW": [
+        0.84,
+        2.5
+      ],
+      "hodinDenne": 24,
+      "spickaW": null,
+      "poznamka": "Ventilátor běží nepřetržitě, asi 20–60 Wh denně.",
+      "karta": "K-SPOTR-0042",
+      "vybava": {
+        "kategorie": "hygiena",
+        "ikona": "Toilet",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "trvale": true
+        }
+      }
+    },
+    {
+      "id": "monitor-24",
+      "skupina": "elektronika",
+      "nazev": "Monitor 24″",
+      "napajeni": "230V",
+      "prikonW": 11.7,
+      "rozsahW": [
+        10.9,
+        15.8
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Bez nabíjení notebooku přes USB-C; s ním až 65 W (nabíjení počítejte u notebooku).",
+      "karta": "K-SPOTR-0043",
+      "pohotovostW": 0.3,
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Desktop",
+        "pripojeni": "230",
+        "navrh": {
+          "hodin": 4
+        }
+      }
+    },
+    {
+      "id": "mini-pc",
+      "skupina": "elektronika",
+      "nazev": "Stolní mini PC",
+      "napajeni": "230V",
+      "prikonW": 65,
+      "rozsahW": [
+        4,
+        65
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Hodnota je maximum při plné zátěži; v klidu 4–7 W. Výkonné modely až 140 W.",
+      "karta": "K-SPOTR-0043",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Desktop",
+        "pripojeni": "230",
+        "navrh": {
+          "hodin": 4
+        }
+      }
+    },
+    {
+      "id": "router-lte",
+      "skupina": "elektronika",
+      "nazev": "Mobilní router LTE",
+      "napajeni": "12/24V",
+      "prikonW": 1.9,
+      "rozsahW": [
+        0.88,
+        5.54
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "S datovým spojením a jedním zařízením v síti; při plném přenosu až 5,5 W.",
+      "karta": "K-SPOTR-0044",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Router",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "hodin": 10
+        }
+      }
+    },
+    {
+      "id": "router-5g",
+      "skupina": "elektronika",
+      "nazev": "Mobilní router 5G",
+      "napajeni": "12/24V",
+      "prikonW": 5.45,
+      "rozsahW": [
+        5.18,
+        16.21
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Už v klidu asi 5 W; při plném přenosu 5G až 16 W.",
+      "karta": "K-SPOTR-0044",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Router",
+        "pripojeni": "pevne",
+        "navrh": {
+          "hodin": 10
+        }
+      }
+    },
+    {
+      "id": "satelitni-internet-standard",
+      "skupina": "elektronika",
+      "nazev": "Satelitní internet (typ Starlink Standard)",
+      "napajeni": "230V",
+      "prikonW": 88,
+      "rozsahW": [
+        75,
+        100
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Průměr 75–100 W podle výrobce, přes měnič. Při tání sněhu víc.",
+      "karta": "K-SPOTR-0045",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Satellite",
+        "pripojeni": "230",
+        "navrh": {
+          "hodin": 6
+        }
+      }
+    },
+    {
+      "id": "sat-tv-automat",
+      "skupina": "elektronika",
+      "nazev": "Automatická satelitní TV anténa",
+      "napajeni": "12V",
+      "prikonW": 14.4,
+      "rozsahW": [
+        14.4,
+        36
+      ],
+      "hodinDenne": null,
+      "spickaW": 144,
+      "poznamka": "Při příjmu 1,2 A, při hledání satelitu 3 A (do 2 minut), náběh 12 A na 0,2 s. Televize zvlášť.",
+      "karta": "K-SPOTR-0046",
+      "pohotovostW": 0.36,
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "SatelliteDish",
+        "pripojeni": "pevne",
+        "navrh": {
+          "hodin": 2
+        }
+      }
+    },
+    {
+      "id": "nabijeni-dronu",
+      "skupina": "elektronika",
+      "nazev": "Nabíjení baterie dronu (USB-C 30 W)",
+      "napajeni": "12V",
+      "prikonW": 30,
+      "rozsahW": [
+        20,
+        30
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Jedna baterie malého dronu asi 19 Wh, nabití asi 1 h. Přes USB-C PD přímo z 12 V.",
+      "karta": "K-SPOTR-0047",
+      "vybava": {
+        "kategorie": "nabijeni",
+        "ikona": "Drone",
+        "pripojeni": "usb",
+        "tip": true,
+        "navrh": {
+          "hodin": 1
+        }
+      }
+    },
+    {
+      "id": "nabijecka-naradi",
+      "skupina": "elektronika",
+      "nazev": "Nabíječka aku nářadí 18 V (4 A)",
+      "napajeni": "230V",
+      "prikonW": 72,
+      "rozsahW": [
+        72,
+        72
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Výstup 4 A × 18 V; příkon ze sítě o ztráty vyšší. Doložen jeden model.",
+      "karta": "K-SPOTR-0047",
+      "vybava": {
+        "kategorie": "nabijeni",
+        "ikona": "Tools",
+        "pripojeni": "230",
+        "tip": true,
+        "navrh": {
+          "hodin": 1
+        }
+      }
+    },
+    {
+      "id": "cpap",
+      "skupina": "komfort",
+      "nazev": "CPAP bez zvlhčovače",
+      "napajeni": "12V",
+      "prikonW": 11.2,
+      "rozsahW": [
+        4.4,
+        19.9
+      ],
+      "hodinDenne": 8,
+      "spickaW": null,
+      "poznamka": "Přes DC/DC převodník výrobce; podle předepsaného tlaku. Asi 90 Wh za noc.",
+      "karta": "K-SPOTR-0049",
+      "vybava": {
+        "kategorie": "hygiena",
+        "ikona": "Cpap",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "hodin": 8
+        }
+      }
+    },
+    {
+      "id": "cpap-zvlhcovac",
+      "skupina": "komfort",
+      "nazev": "CPAP se zvlhčovačem a vyhřívanou hadicí",
+      "napajeni": "12V",
+      "prikonW": 45,
+      "rozsahW": [
+        20.8,
+        67.3
+      ],
+      "hodinDenne": 8,
+      "spickaW": 73,
+      "poznamka": "Zvlhčovač a hadice zvýší spotřebu 3–5×, asi 360 Wh za noc.",
+      "karta": "K-SPOTR-0049",
+      "vybava": {
+        "kategorie": "hygiena",
+        "ikona": "Cpap",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "hodin": 8
+        }
+      }
+    },
+    {
+      "id": "vyhrivani-sedadla",
+      "skupina": "komfort",
+      "nazev": "Vyhřívání sedadla (1 sedadlo)",
+      "napajeni": "12V",
+      "prikonW": 70,
+      "rozsahW": [
+        10,
+        70
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Tři stupně 10–70 W na sedadlo; násobte počtem sedadel. Hlavně za jízdy.",
+      "karta": "K-SPOTR-0050",
+      "vybava": {
+        "kategorie": "topeni",
+        "ikona": "Blanket",
+        "pripojeni": "pevne",
+        "navrh": {
+          "hodinSezona": {
+            "leto": 0,
+            "jaroPodzim": 0.5,
+            "zima": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "hlasic-plynu",
+      "skupina": "staly-odber",
+      "nazev": "Hlásič plynu (LPG nebo CO)",
+      "napajeni": "12/24V",
+      "prikonW": 0.31,
+      "rozsahW": [
+        0.11,
+        0.31
+      ],
+      "hodinDenne": 24,
+      "spickaW": null,
+      "poznamka": "Bezpečnostní prvek, běží trvale; asi 7,5 Wh denně.",
+      "karta": "K-SPOTR-0048",
+      "pohotovostW": 0.31,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "AlarmSensor",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "trvale": true
+        }
+      }
+    },
+    {
+      "id": "alarm",
+      "skupina": "staly-odber",
+      "nazev": "Alarm (zapnutý)",
+      "napajeni": "12/24V",
+      "prikonW": 0.13,
+      "rozsahW": [
+        0.13,
+        0.13
+      ],
+      "hodinDenne": 24,
+      "spickaW": null,
+      "poznamka": "Asi 3 Wh denně. Doložen jeden model.",
+      "karta": "K-SPOTR-0048",
+      "pohotovostW": 0.13,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "Shield",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "trvale": true
+        }
+      }
+    },
+    {
+      "id": "gps-lokator",
+      "skupina": "staly-odber",
+      "nazev": "GPS lokátor",
+      "napajeni": "12/24V",
+      "prikonW": 0.25,
+      "rozsahW": [
+        0.19,
+        0.44
+      ],
+      "hodinDenne": 24,
+      "spickaW": null,
+      "poznamka": "Při odesílání zprávy krátce 0,44 W; asi 6 Wh denně.",
+      "karta": "K-SPOTR-0048",
+      "pohotovostW": 0.25,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "Shield",
+        "pripojeni": "pevne",
+        "tip": true,
+        "navrh": {
+          "trvale": true
+        }
+      }
+    },
+    {
+      "id": "menic-maly-naprazdno",
+      "skupina": "staly-odber",
+      "nazev": "Měnič do 1600 VA, zapnutý bez zátěže",
+      "napajeni": "12V",
+      "prikonW": 8,
+      "rozsahW": [
+        4.2,
+        12
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Celý den zapnutý asi 190 Wh. V úsporném režimu asi 1 W, malé zátěže pak nemusí poznat.",
+      "karta": "K-SPOTR-0051",
+      "pohotovostW": 1,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "Inverter",
+        "pripojeni": "primo",
+        "tip": true,
+        "navrh": {
+          "hodin": 24
+        }
+      }
+    },
+    {
+      "id": "menic-velky-naprazdno",
+      "skupina": "staly-odber",
+      "nazev": "Měnič nebo měnič-nabíječka 2–3 kVA, zapnutý bez zátěže",
+      "napajeni": "12V",
+      "prikonW": 20,
+      "rozsahW": [
+        8,
+        20
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Celý den zapnutý asi 480 Wh. V úsporném režimu 1,5–8 W.",
+      "karta": "K-SPOTR-0051",
+      "pohotovostW": 8,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "Inverter",
+        "pripojeni": "primo",
+        "tip": true,
+        "navrh": {
+          "hodin": 24
+        }
+      }
+    },
+    {
+      "id": "monitor-baterie",
+      "skupina": "staly-odber",
+      "nazev": "Monitor baterie (bočník)",
+      "napajeni": "12V",
+      "prikonW": 0.012,
+      "rozsahW": [
+        0.012,
+        0.012
+      ],
+      "hodinDenne": 24,
+      "spickaW": null,
+      "poznamka": "Zanedbatelné, pod 0,3 Wh denně.",
+      "karta": "K-SPOTR-0052",
+      "pohotovostW": 0.012,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "Battery",
+        "pripojeni": "primo",
+        "tip": true,
+        "navrh": {
+          "trvale": true
+        }
+      }
+    },
+    {
+      "id": "mppt-noc",
+      "skupina": "staly-odber",
+      "nazev": "Solární regulátor bez slunce",
+      "napajeni": "12V",
+      "prikonW": 0.12,
+      "rozsahW": [
+        0.12,
+        0.23
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Jen v noci; asi 1–3 Wh denně.",
+      "karta": "K-SPOTR-0052",
+      "pohotovostW": 0.12,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "Mppt",
+        "pripojeni": "primo",
+        "tip": true,
+        "navrh": {
+          "hodin": 12
+        }
+      }
+    },
+    {
+      "id": "zasuvka-12v",
+      "skupina": "elektronika",
+      "nazev": "Zásuvka 12 V (zapalovač)",
+      "napajeni": "12V",
+      "prikonW": 192,
+      "rozsahW": [
+        192,
+        240
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Jen pro návrh okruhu. Zásuvky snesou 16–20 A; okruh jistěte nejvýš na proud zásuvky. Zástrčky spotřebičů bývají 8–16 A.",
+      "karta": "K-SPOTR-0053",
+      "vybava": {
+        "kategorie": "zasuvky",
+        "ikona": "Socket12",
+        "pripojeni": "zasuvka",
+        "navrhOkruhu": "zasuvky",
+        "navrh": {
+          "hodin": 0
+        }
+      }
+    },
+    {
+      "id": "zasuvka-usb-c-60",
+      "skupina": "elektronika",
+      "nazev": "Zásuvka USB-C 60 W",
+      "napajeni": "12V",
+      "prikonW": 60,
+      "rozsahW": [
+        60,
+        60
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "20 V × 3 A. Z 12 V jen se zvyšujícím měničem; bez něj nejvýš 36 W. Vstup je o ztráty vyšší.",
+      "karta": "K-SPOTR-0054",
+      "pohotovostW": 0.06,
+      "vybava": {
+        "kategorie": "zasuvky",
+        "ikona": "UsbSocket",
+        "pripojeni": "zasuvka",
+        "navrhOkruhu": "zasuvky",
+        "navrh": {
+          "hodin": 0
+        }
+      }
+    },
+    {
+      "id": "zasuvka-usb-c-100",
+      "skupina": "elektronika",
+      "nazev": "Zásuvka USB-C 100 W",
+      "napajeni": "12V",
+      "prikonW": 100,
+      "rozsahW": [
+        100,
+        100
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "20 V × 5 A, jen s kabelem 5 A (e-marker); jinak 60 W. Plný výkon od 11,8 V (8,5 A). Doložen jeden model.",
+      "karta": "K-SPOTR-0054",
+      "pohotovostW": 0.13,
+      "vybava": {
+        "kategorie": "zasuvky",
+        "ikona": "UsbSocket",
+        "pripojeni": "zasuvka",
+        "navrhOkruhu": "zasuvky",
+        "navrh": {
+          "hodin": 0
+        }
+      }
+    },
+    {
+      "id": "zasuvka-usb-a-dvojita",
+      "skupina": "elektronika",
+      "nazev": "Dvojitá zásuvka USB-A",
+      "napajeni": "12V",
+      "prikonW": 25,
+      "rozsahW": [
+        15,
+        25
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "2 × 2,5 A při 5 V, trvale 2 × 2,2 A (22 W). Slabší typy 2 × 1,5 A (15 W).",
+      "karta": "K-SPOTR-0055",
+      "pohotovostW": 0.036,
+      "vybava": {
+        "kategorie": "zasuvky",
+        "ikona": "UsbSocket",
+        "pripojeni": "zasuvka",
+        "navrhOkruhu": "zasuvky",
+        "navrh": {
+          "hodin": 0
+        }
+      }
+    },
+    {
+      "id": "usb-zasuvka-klid",
+      "skupina": "staly-odber",
+      "nazev": "USB zásuvka bez zátěže (klidový odběr)",
+      "napajeni": "12V",
+      "prikonW": 0.06,
+      "rozsahW": [
+        0.01,
+        0.24
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Na jednu trvale zapojenou zásuvku, asi 1,4 Wh denně (nejvýš 5,8 Wh). Zásuvka za vypínačem nebere nic.",
+      "karta": "K-SPOTR-0055",
+      "pohotovostW": 0.06,
+      "vybava": {
+        "kategorie": "stale",
+        "ikona": "UsbSocket",
+        "pripojeni": "primo",
+        "tip": true,
+        "navrh": {
+          "trvale": true
+        }
+      }
+    },
+    {
+      "id": "lampicka-cteci",
+      "skupina": "elektronika",
+      "nazev": "LED lampička na čtení 12 V",
+      "napajeni": "12V",
+      "prikonW": 2.2,
+      "rozsahW": [
+        1,
+        2.2
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Na jednu lampičku.",
+      "karta": "K-SPOTR-0056",
+      "vybava": {
+        "kategorie": "svetla",
+        "ikona": "ReadingLamp",
+        "pripojeni": "pevne",
+        "ubytekProc": 10,
+        "navrhOkruhu": "svetla",
+        "navrh": {
+          "hodin": 2,
+          "ks": 2
+        }
+      }
+    },
+    {
+      "id": "led-pasek",
+      "skupina": "elektronika",
+      "nazev": "LED pásek 12 V (1 m)",
+      "napajeni": "12V",
+      "prikonW": 4.8,
+      "rozsahW": [
+        4.8,
+        9.6
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Na metr: 60 LED/m 4,8 W, 120 LED/m 9,6 W; násobte délkou. Plný jas.",
+      "karta": "K-SPOTR-0057",
+      "vybava": {
+        "kategorie": "svetla",
+        "ikona": "LedStrip",
+        "pripojeni": "pevne",
+        "ubytekProc": 10,
+        "navrhOkruhu": "svetla",
+        "navrh": {
+          "hodin": 3,
+          "ks": 3
+        }
+      }
+    },
+    {
+      "id": "nabijeni-tabletu",
+      "skupina": "elektronika",
+      "nazev": "Nabíjení tabletu (USB-C)",
+      "napajeni": "12V",
+      "prikonW": 20,
+      "rozsahW": [
+        20,
+        20
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Výkon adaptéru, ke konci nabíjení méně. Baterie asi 29 Wh, plné nabití aspoň 1,5 h. Doložen jeden výrobce.",
+      "karta": "K-SPOTR-0058",
+      "vybava": {
+        "kategorie": "nabijeni",
+        "ikona": "Tablet",
+        "pripojeni": "usb",
+        "navrh": {
+          "hodin": 1.5
+        }
+      }
+    },
+    {
+      "id": "notebook-usb-c-65",
+      "skupina": "elektronika",
+      "nazev": "Notebook s nabíjením USB-C 65 W",
+      "napajeni": "12V",
+      "prikonW": 65,
+      "rozsahW": [
+        65,
+        65
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Ze zásuvky USB-C 100 W (20 V, víc než 3 A); zásuvka 60 W dá nejvýš 60 W. Přes měnič a adaptér 230 V navíc ztráty měniče. Doložen jeden výrobce.",
+      "karta": "K-SPOTR-0058",
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Laptop",
+        "pripojeni": "usb",
+        "navrh": {
+          "hodin": 4
+        }
+      }
+    },
+    {
+      "id": "televize-230v",
+      "skupina": "elektronika",
+      "nazev": "Televize 230 V (32″)",
+      "napajeni": "230V",
+      "prikonW": 27,
+      "rozsahW": [
+        26,
+        27
+      ],
+      "hodinDenne": null,
+      "spickaW": null,
+      "poznamka": "Podle energetického štítku EU (EPREL). Se síťovou pohotovostí 1,5–2 W. Přes měnič.",
+      "karta": "K-SPOTR-0059",
+      "pohotovostW": 0.5,
+      "vybava": {
+        "kategorie": "prace",
+        "ikona": "Tv",
+        "pripojeni": "230",
+        "navrh": {
+          "hodin": 2
+        }
+      }
     }
   ]
 }

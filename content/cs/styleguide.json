@@ -104,7 +104,7 @@
   "nav.signature": "Podpisový prvek",
   "tokens.title": "Mezery, rádiusy a pohyb",
   "icons.title": "Ikony",
-  "icons.lead": "Základ je Phosphor Icons v řezu Bold (licence MIT). Ikony oboru jsou vlastní, kreslené stejným tahem 2,25 px na mřížce 24 px. Ikona se nikdy nepoužívá bez textu.",
+  "icons.lead": "Základ je Phosphor Icons v řezu Bold (licence MIT). Ikony oboru jsou vlastní, kreslené stejným tahem 2,25 px na mřížce 24 px. Ikona se nikdy nepoužívá bez textu. Každá je ukázaná ve velikosti 32 a 24 px.",
   "icons.phosphor": "Phosphor",
   "icons.own": "vlastní",
   "sig.title": "Podpisový prvek 1: řez kabelem a zatížení",

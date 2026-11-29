@@ -66,6 +66,8 @@ const ZDROJE_DO = new Set(["baterie", "sbernice", "startovaci"]);
 const PORADI: Record<DruhKontroly, number> = { blok: 0, varovani: 1, ok: 2, info: 3 };
 
 export function kontrolaZapojeni(vstup: VstupKontroly) {
+  if (vstup && vstup.pocetBaterii !== undefined && vstup.pocetBaterii !== 1 && vstup.pocetBaterii !== 2)
+    return { stav: "chyba" as const, hlasky: ["NEPLATNY_VSTUP"] as ["NEPLATNY_VSTUP"], pole: "pocetBaterii" };
   const z = navrhZapojeni(vstup);
   if (z.stav !== "ok") return z;
   const kabely = navrhSchematu(z.projekt);
@@ -107,7 +109,9 @@ export function kontrolaZapojeni(vstup: VstupKontroly) {
   if (booster && booster.pojistkaU === "obe") pridej({ kod: "BOOSTER_OBE_STRANY", druh: "ok", kabely: [booster.id] });
 
   // 4. Pojistka vs. kabel (u tabulek výrobců může pojistka kabel přesahovat).
-  const nadKabel = dc.filter((k) => k.vysledek?.stav === "ok" && k.pojistkaU !== "zadna" && k.vysledek.pojistka > k.vysledek.maxPojistka + 1e-9).map((k) => k.id);
+  const nadKabel = dc
+    .filter((k) => k.vysledek?.stav === "ok" && k.pojistkaU !== "zadna" && (k.pojistkaNadKabel === true || k.vysledek.pojistka > k.vysledek.maxPojistka + 1e-9))
+    .map((k) => k.id);
   if (nadKabel.length > 0) pridej({ kod: "POJISTKA_NAD_KABEL", druh: "varovani", kabely: nadKabel });
   else if (dc.some((k) => k.vysledek?.stav === "ok")) pridej({ kod: "POJISTKY_V_MEZI", druh: "ok" });
 

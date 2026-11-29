@@ -1,0 +1,41 @@
+---
+// Nastavení nabíječů a BMS pro LiFePO4 (docs/KALKULACKY_ALFA.md, kapitola P; vlna 1).
+import KalkStranka from "../../layouts/KalkStranka.astro";
+import { KalkLifepo4 } from "../../components/kalk/KalkLifepo4.tsx";
+import t from "../../../../../content/cs/kalkulacky-alfa.json";
+---
+
+<KalkStranka prefix="lf">
+  <KalkLifepo4 client:load t={t} />
+</KalkStranka>
+
+<style is:global>
+  .lf-tabulka {
+    overflow-x: auto;
+    margin-top: var(--cx-space-4);
+  }
+  .lf-nabijec {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cx-space-2);
+  }
+  .lf-det {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--cx-space-2) var(--cx-space-4);
+    margin: var(--cx-space-4) 0 0;
+  }
+  .lf-det dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 600;
+  }
+  @media (max-width: 20rem) {
+    .lf-det {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lf-det dd {
+      text-align: left;
+    }
+  }
+</style>

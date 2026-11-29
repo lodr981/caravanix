@@ -39,6 +39,12 @@
       "tlacitko": "Spočítat baterii"
     },
     {
+      "href": "/cs/nastaveni-lifepo4/",
+      "nazev": "Nastavení LiFePO4",
+      "text": "Jaké napětí nastavit v nabíječích, mráz, vyvažování a na co nezapomenout.",
+      "tlacitko": "Nastavit nabíjení"
+    },
+    {
       "href": "/cs/kalkulacka-solaru/",
       "nazev": "Zapojení soláru",
       "text": "Do série, nebo paralelně? A vydrží regulátor napětí panelů v mrazu?",
