@@ -11,6 +11,7 @@ Caravanix je **statický web** (Astro, bez databáze, bez přihlašování, bez 
 | `deploy/Caddyfile` | Varianta A: doména z `.env` s automatickým HTTPS, `www.` přesměruje na hlavní doménu. |
 | `deploy/Caddyfile.za-proxy` | Varianta B: jen HTTP uvnitř serveru, HTTPS řeší přední Caddy. |
 | `docker-compose.yml` | Varianta A: porty 80 a 443, svazky na certifikáty. |
+| `docker-compose.ip.yml` | Varianta C: jen IP a port (HTTP), bez domény. |
 | `docker-compose.za-proxy.yml` | Varianta B: připojí se do docker sítě předního Caddy pod jménem `caravanix`, lokálně port 8081 na kontrolu. |
 | `deploy/install.sh` | První instalace na čisté Ubuntu/Debian: Docker, `.env`, sestavení a spuštění. |
 | `deploy/nasadit.sh` | Další verze z počítače: jen commit z `origin/main`, nevrátí novější verzi ze serveru, místní testy a build, nahrání archivu, sestavení, kontrola `https://<doména>/verze.txt`. |
@@ -47,6 +48,14 @@ Rozvadix na svém serveru drží porty 80/443 svým Caddy, proto Caravanix běž
 5. Další verze stejně jako ve variantě A, bod 5.
 
 Výhoda B: žádný další server. Nevýhoda: oba weby závisí na jednom serveru a změně v rozvadixu.
+
+## Varianta C – jen IP a port, bez domény (zvoleno 29. 11. 2026 na vyzkoušení)
+
+Na serveru rozvadixu vedle něj, bez zásahu do rozvadixu: `http://<ip-serveru>:8081/cs/` (HTTP, bez certifikátu).
+
+- První instalace: `CARAVANIX_HOST=root@<ip-serveru> CARAVANIX_KEY=~/.ssh/rozvadix_vps CARAVANIX_URL=http://<ip-serveru>:8081 NASADIT_PRVNI=1 bash deploy/nasadit.sh`, pak na serveru `cd /opt/caravanix && JEN_IP=1 SITE_URL=http://<ip-serveru>:8081 ./deploy/install.sh`.
+- Další verze: totéž bez `NASADIT_PRVNI=1`.
+- Přechod na doménu později: v `/opt/caravanix/.env` přepnout na variantu A nebo B a `docker compose up -d --build`.
 
 ## Co je potřeba před spuštěním pro veřejnost (ne teď)
 
