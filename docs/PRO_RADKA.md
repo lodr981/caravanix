@@ -4,7 +4,8 @@ Nejvýš 5 položek. Odpovídejte krátce (ano / ne / lepší / není / jinak: �
 
 | # | Rozhodnutí | Doporučení | Výchozí volba | Radek |
 | --- | --- | --- | --- | --- |
-| 1 | **Hosting (připraveno, `docs/NASAZENI.md`):** varianta A vlastní malý VPS v EU, nebo B na serveru rozvadixu za jeho Caddy (vyžaduje malou změnu v rozvadixu)? | A (oddělené, žádný zásah do rozvadixu); VPS je placený – rozhoduje Radek. | Nenasazeno. | |
-| 2 | **Doména** pro zkušební provoz: caravanix.cz, .eu, nebo subdoména (např. caravanix.rozvadix.cz)? DNS záznam A nastavuje Radek. | caravanix.cz, pokud je registrovaná. | Nenasazeno. | |
-| 3 | **Souhlas s nasazením** zkušební verze (bez indexace vyhledávači, štítek „zkušební verze“ zůstává). | Ano, po výběru hostingu a domény. | Jen lokálně. | |
-| 4 | **Push** commitů od 29. 11. (soběstačnost se spotřebiči, příprava nasazení, rešerše). | Ano. | Jen lokálně. | |
+| 1 | **Rozšířit Caravanix z elektra na celou stavbu** (izolace, voda, topení, plyn, hmotnost, česká legislativa) podle `docs/obsah/NAVRHY_ROZSIRENI.md`? Mění rozsah v `docs/ZADANI.md`. | Ano, po vlnách. | Jen elektro (a voda v řezu). | |
+| 2 | **Vlna 1 softwarových doplňků:** schéma ke kontrole (PDF s automatickými kontrolami), dvě kritéria průřezu vedle sebe, katalog topení a čerpadel, nastavení nabíječe a BMS pro LiFePO4. Začít? | Ano. | Nic se nestaví. | |
+| 3 | **Dílny a stavitelé:** teď jen článek „Jak si vybrat dílnu“ (bez seznamu firem), neutrální katalog s fakty až později? | Ano. | Žádný seznam firem. | |
+| 4 | **LiFePO4 z článků (DIY):** dávat postup sestavení, nebo jen „co hlídat a kdy k odborníkovi“? Výchozí nabíjecí napětí 4S: 14,0 / 14,2 / 14,6 V? | Jen „co hlídat“; 14,2 V (Victron) s odkazem na datasheet. | Bez DIY postupu. | |
+| 5 | **Plyn:** kdo ověří, zda a jak se v ČR vyžaduje revize LPG v soukromém obytňáku (revizní technik / ministerstvo)? Do té doby web píše jen „instalace a revize oprávněná osoba“. | Dotaz na revizního technika plynu. | Jen obecné upozornění. | |

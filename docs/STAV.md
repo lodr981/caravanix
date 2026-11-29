@@ -26,3 +26,4 @@
    - Rešerše 70 otázek (`docs/obsah/OTAZKY_LIDI.md`), stránka Časté otázky s vyhledáváním, 10 nových příruček (18–27), 15 karet ověřeno.
    - Designer: projde; laik: nálezy zapracované.
 15. **Radek 18. 11.: dle doporučení** – karty 18–27, úplné zapojení a sezónní spotřeba schváleny, push hotový. **Čeká na Radka:** `.claude/settings.json`.
+16. **29. 11.:** soběstačnost provázaná se spotřebiči (režim „Podle spotřebičů“, žrouti, kap. M, 21 testů). **Nasazeno** na server rozvadixu jako zkušební verze na IP a portu 8081 (HTTP, noindex, `docs/NASAZENI.md` varianta C); další verze `deploy/nasadit.sh`. Rešerše camper-bauen.de, české scény a postupů (`docs/obsah/RESERSE_*.md`), souhrnné návrhy `docs/obsah/NAVRHY_ROZSIRENI.md`. **Čeká na Radka:** `docs/PRO_RADKA.md` (5 bodů), doména, `.claude/settings.json`.
