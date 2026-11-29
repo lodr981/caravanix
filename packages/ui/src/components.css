@@ -1021,11 +1021,38 @@
   .cx-input {
     display: flex;
   }
+  /* užší vnitřní okraje pole a jednotky, ať se čtyřmístné číslo (2000 W) vejde celé */
+  .cx-input input {
+    padding-inline: 0.5rem;
+  }
+  .cx-input__unit {
+    padding-inline: 0.5rem;
+  }
+  /* počítadlo: pole přes celou šířku, tlačítka − a + pod ním na krajích (jako posuvník) */
+  .cx-stepper__row {
+    flex-wrap: wrap;
+  }
+  .cx-stepper__row > .cx-input {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .cx-stepper__row > .cx-stepper__btn:last-child {
+    margin-left: auto;
+  }
+  /* typický příklad: text pod ikonu, ať se delší slovo popisu vejde */
+  .cx-example {
+    flex-wrap: wrap;
+    padding-inline: 0.75rem;
+  }
+  .cx-example__text {
+    flex: 1 1 6rem;
+  }
 }
 
 /* ---------------------------------------------------------------- typické příklady */
 .cx-examples {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 .cx-examples__head > * {
@@ -1224,6 +1251,12 @@
   gap: 0.5rem;
   min-width: 0;
 }
+/* dlouhé slovo názvu (např. „Kompresorová“) se ve velmi úzkém sloupci (200 %) rozdělí, nepřeteče */
+.cx-bars__label > :last-child {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
 .cx-bars__icon {
   flex: none;
   display: inline-grid;
@@ -1235,6 +1268,7 @@
   height: 1.25em;
 }
 .cx-bars__value {
+  margin-left: auto;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1585,6 +1619,16 @@
     flex-grow var(--cx-motion-base) var(--cx-ease),
     margin var(--cx-motion-base) var(--cx-ease);
 }
+/* Úzká část (pod 5 rem) částku vůbec nekreslí, je celá v legendě. Delší částku v širší části dál
+   odsune zalomení na neviditelný druhý řádek. */
+.cx-segbar__part {
+  container-type: inline-size;
+}
+@container (max-width: 5rem) {
+  .cx-segbar__value {
+    display: none;
+  }
+}
 .cx-segbar__part::before {
   content: "";
   flex: none;
@@ -1605,7 +1649,8 @@
   background: var(--cx-hatch);
   color: var(--cx-text);
 }
-/* velký tučný text (≥ 18,7 px): na jasné mědi stačí 3 : 1 (světlý 4,3 : 1, tmavý 6,5 : 1) */
+/* Částka sedí v obou částech na ploše `surface` (text 7 : 1 a víc). Bílá na jasné mědi měla jen 4,3 : 1
+   a pravidlo webu nepřipouští výjimku pro velký text (kontrola designéra 29. 11. 2026). */
 .cx-segbar__value {
   flex: none;
   margin-inline: 0.35rem;
@@ -1614,10 +1659,11 @@
   line-height: 1.2;
   white-space: nowrap;
 }
-.cx-segbar__part--hatch .cx-segbar__value {
+.cx-segbar__part .cx-segbar__value {
   padding: 0 0.3rem;
   border-radius: 3px;
   background: var(--cx-surface);
+  color: var(--cx-text);
 }
 .cx-segbar__legend {
   display: flex;
@@ -1959,8 +2005,10 @@ button.cx-slot:focus-visible {
   .cx-slot {
     padding-inline: 0.05rem;
   }
+  /* drobnější název nesmí pod 15 px (pravidlo webu); delší název se rozdělí na víc řádků */
   .cx-slot__title {
-    font-size: var(--cx-fs-foot);
+    font-size: var(--cx-fs-small);
+    line-height: 1.15;
   }
 }
 @keyframes cx-slot-in {

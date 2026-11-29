@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0046
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina elektronika: odběr automatické satelitní TV antény na střechu z 12 V při příjmu, hledání satelitu, náběhu a v pohotovosti podle tabulky v těle karty."
 hodnota: null
@@ -18,7 +18,7 @@ vypocet: "Příjem 1,2 A × 12 V = 14,4 W; hledání 3 A × 12 V = 36 W; náběh
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0046-2026-11-29.md
 schvalil: null
 ---
 

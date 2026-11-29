@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0059
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina elektronika: televize 230 V s úhlopříčkou 32″ (HD) má v zapnutém stavu příkon typicky 27 W (26–27 W) a v pohotovosti 0,5 W."
 hodnota: 27
@@ -23,7 +23,7 @@ vypocet: "Přímo z informačních listů: 27,0 W a 26,0 W; typická 27 W (vyš�
 pouzito-v: [katalog-spotrebicu, vyber-vybaveni, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0059-2026-11-29.md
 schvalil: null
 ---
 

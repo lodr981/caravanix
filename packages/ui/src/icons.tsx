@@ -233,12 +233,12 @@ export const IconMppt = (p: IconProps) =>
     <path key="k" d="M6 17.5c2-5.5 3.8-7 6-7s4 1.5 6 7" />,
     <circle key="v" cx="12" cy="10.5" r="0.9" fill="currentColor" />,
   ]);
-/** Pojistka: válcové tělo s vývody a tavným drátkem. */
+/** Pojistka: značka podle IEC 60617 (obdélník, kterým prochází rovný vodič), stejně jako pojistka na kabelu
+ *  ve schématu. Klikatý tavný drátek se v 16 px slil do skvrny (designér 29. 11. 2026). */
 export const IconFuse = (p: IconProps) =>
   base(p, [
     <rect key="t" x="5" y="7.5" width="14" height="9" rx="2" />,
-    <path key="v" d="M1.5 12H5M19 12h3.5" />,
-    <path key="d" d="M8 12h2l1-2 2 4 1-2h2" />,
+    <path key="v" d="M1.5 12h21" />,
   ]);
 /** Měnič: skříňka se sinusovkou. */
 export const IconInverter = (p: IconProps) =>

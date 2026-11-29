@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0048
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina stálé odběry: trvalý odběr hlásiče plynu (LPG/narkotické plyny nebo CO), alarmu a GPS lokátoru na 12 V podle tabulky v těle karty."
 hodnota: null
@@ -28,7 +28,7 @@ vypocet: "Hlásič LPG: 0,026 A × 12 V = 0,31 W, × 24 h = 7,5 Wh/den; CO: 0,00
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0048-2026-11-29.md
 schvalil: null
 ---
 

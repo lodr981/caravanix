@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0054
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina zásuvky: vestavná USB-C zásuvka dá 60 W (20 V × 3 A) nebo 100 W (20 V × 5 A). Ze 12 V proto bere aspoň 5,0 A, resp. 8,3 A. V klidu bere 0,01–0,13 W."
 hodnota: null
@@ -48,7 +48,7 @@ vypocet: "60 W = 20 V × 3 A; 60 W / 12 V = 5,0 A. 100 W = 20 V × 5 A; 100 W / 
 pouzito-v: [katalog-spotrebicu, vyber-vybaveni]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0054-2026-11-29.md
 schvalil: null
 ---
 

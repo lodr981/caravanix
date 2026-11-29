@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0045
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina elektronika: průměrný příkon satelitního internetu Starlink Mini (12–48 V DC) a Starlink Standard (230 V) podle aktuálních specifikací výrobce."
 hodnota: null
@@ -23,7 +23,7 @@ vypocet: "Mini: typická 32,5 W = střed 25–40 W (v katalogu dnes 35 W, rozdí
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0045-2026-11-29.md
 schvalil: null
 ---
 

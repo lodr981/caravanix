@@ -39,7 +39,8 @@
         "dve-baterie-paralelne"
       ],
       "stranky": [
-        "/cs/kalkulacka-baterie/"
+        "/cs/kalkulacka-baterie/",
+        "/cs/nastaveni-lifepo4/"
       ]
     },
     {

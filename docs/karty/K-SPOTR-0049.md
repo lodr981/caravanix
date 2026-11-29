@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0049
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina komfort a zdraví: odběr přístroje CPAP z 12 V (přes DC/DC převodník výrobce) bez zvlhčovače a se zvlhčovačem a vyhřívanou hadicí podle tabulky v těle karty."
 hodnota: null
@@ -23,7 +23,7 @@ vypocet: "Bez zvlhčovače (AirSense 10, 10 cm H2O): 0,93 A × 12 V = 11,2 W; ro
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0049-2026-11-29.md
 schvalil: null
 ---
 

@@ -4,6 +4,20 @@
   gap: var(--cx-space-6);
   min-width: 0;
 }
+/* Jeden sloupec, který smí být užší než obsah: bez toho se sloupec `auto` roztáhl podle nejširší sestavy
+   a při 200 % přetekla stránka do strany (kontrola designéra 29. 11. 2026). */
+.vy,
+.vy-schemata,
+.vy-schemata__mrizka,
+.vy-telo,
+.vy-telo__hlavni,
+.vy-seznam,
+.vy-skupina,
+.vy-pridat,
+.vy-souhrn,
+.vy-radek__uprava {
+  grid-template-columns: minmax(0, 1fr);
+}
 .vy h3,
 .vy h4 {
   margin: 0;
@@ -34,18 +48,7 @@
   gap: var(--cx-space-5);
   min-width: 0;
 }
-@media (min-width: 64rem) {
-  .vy--sobestacnost .vy-telo,
-  .vy--spotrebice .vy-telo {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-    align-items: start;
-  }
-  .vy--sobestacnost .vy-souhrn,
-  .vy--spotrebice .vy-souhrn {
-    position: sticky;
-    top: var(--cx-space-5);
-  }
-}
+/* Souhrn pod seznamem: kalkulačky jsou úzké (52 rem), dva sloupce by se překrývaly (laik 29. 11.). */
 .vy-skupina {
   display: grid;
   gap: var(--cx-space-2);
@@ -85,15 +88,29 @@
 .vy--zapojeni .vy-radek__hlava {
   grid-template-columns: auto minmax(0, 1fr);
 }
+/* zaškrtávátko „Počítat“: viditelné 1,25 rem, dotykový cíl celý popisek 48 × 48 px (záporný okraj drží řádek nízký) */
 .vy-radek__on {
+  display: inline-grid;
+  place-items: center;
+  width: var(--cx-tap);
+  height: var(--cx-tap);
+  margin: calc((1.25rem - var(--cx-tap)) / 2);
+  cursor: pointer;
+}
+.vy-radek__on > input {
   width: 1.25rem;
   height: 1.25rem;
+  margin: 0;
+  accent-color: var(--cx-accent);
+  cursor: pointer;
 }
 .vy-radek__ikona {
+  min-width: 1.25em;
   color: var(--cx-accent-text);
 }
 .vy-radek__text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   min-width: 0;
 }
@@ -104,6 +121,8 @@
 .vy-radek__popis {
   color: var(--cx-muted);
   font-size: var(--cx-fs-small);
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 .vy-radek__stitky {
   display: flex;
@@ -144,6 +163,10 @@
 .vy-radek__uprava > p {
   margin: 0;
 }
+/* vysvětlení u „Velký spotřebič“ na vlastním řádku, ne v jedné větě s popiskem */
+.vy-radek__uprava .kalk-check .cx-hint {
+  display: block;
+}
 .vy-radek__pole {
   display: flex;
   flex-wrap: wrap;
@@ -169,11 +192,15 @@
 }
 .vy-tip {
   display: inline-flex;
+  max-width: 100%;
+  text-align: left;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: var(--cx-space-1);
-  min-height: 44px;
+  min-height: var(--cx-tap);
   padding: var(--cx-space-1) var(--cx-space-3);
-  border: 1px dashed var(--cx-line);
+  border: 1px dashed var(--cx-border);
   border-radius: 999px;
   background: transparent;
   color: inherit;
@@ -213,4 +240,36 @@
 .vy-souhrn__sezony li.is-zvolena {
   border-color: var(--cx-accent);
   font-weight: 700;
+}
+/* Velmi úzký řádek (360 px při 200 %): Wh pod název, ať se název nezmáčkne na pár písmen. */
+.vy-radek {
+  container-type: inline-size;
+}
+@container (max-width: 13rem) {
+  .vy-radek__hlava {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    /* vlevo nechat místo pro dotykový cíl zaškrtávátka (záporný okraj) */
+    padding-inline: var(--cx-space-3) var(--cx-space-2);
+    column-gap: var(--cx-space-2);
+  }
+  .vy--zapojeni .vy-radek__hlava {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  /* text řádku pod zaškrtávátko a ikonu přes celou šířku, Wh pod ním */
+  .vy-radek__text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .vy-radek__wh {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .vy-radek__uprava {
+    padding-inline: var(--cx-space-2);
+  }
+}
+@media (max-width: 20rem) {
+  .vy-souhrn {
+    padding: var(--cx-space-2);
+  }
 }

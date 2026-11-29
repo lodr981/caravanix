@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0050
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina komfort: příkon dodatečného vyhřívání sedadla 12 V na jedno sedadlo podle tabulky v těle karty."
 hodnota: null
@@ -18,7 +18,7 @@ vypocet: "Typická 70 W = nejvyšší stupeň na jedno sedadlo (vyhřívání se
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0050-2026-11-29.md
 schvalil: null
 ---
 

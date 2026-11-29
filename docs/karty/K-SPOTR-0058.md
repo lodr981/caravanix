@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0058
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina nabíjení: nabíjení tabletu 20 W (adaptér výrobce, baterie asi 29 Wh) a notebooku přes USB-C 65 W (20 V × 3,25 A)."
 hodnota: null
@@ -28,7 +28,7 @@ vypocet: "Tablet: 20 W (adaptér); jedno plné nabití aspoň 28,93 Wh plus ztr�
 pouzito-v: [katalog-spotrebicu, vyber-vybaveni, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0058-2026-11-29.md
 schvalil: null
 ---
 

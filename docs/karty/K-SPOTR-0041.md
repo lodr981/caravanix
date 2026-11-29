@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0041
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina vaření: příkon tyčového mixéru 230 V podle tabulky v těle karty."
 hodnota: null
@@ -23,7 +23,7 @@ vypocet: "Bez přepočtu, hodnoty ze štítku. Typická 650 W (běžný tyčový
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0041-2026-11-29.md
 schvalil: null
 ---
 

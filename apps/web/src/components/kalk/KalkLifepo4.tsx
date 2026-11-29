@@ -1,7 +1,10 @@
 // Nastavení nabíječů a BMS pro LiFePO4 (kapitola P v docs/KALKULACKY_ALFA.md). Počítá engine nastaveniLifepo4;
 // komponenta jen skládá vstupy, tabulku nastavení pro každý nabíječ a kontrolní seznam.
 import { nastaveniLifepo4, type PolozkaLifepo4, type Soustava } from "@caravanix/engine";
-import { IconBattery, IconBooster, IconMppt, IconPlug, IconInverter, ResultCard, SegmentedControl } from "@caravanix/ui";
+import { IconBattery, IconBlock, IconBooster, IconInfo, IconMppt, IconOk, IconPlug, IconInverter, IconWarn, ResultCard, SegmentedControl } from "@caravanix/ui";
+
+// Stav vždy barvou, ikonou a slovem (zadání designu, kap. 2).
+const IKONA_DRUHU = { blok: IconBlock, varovani: IconWarn, ok: IconOk, info: IconInfo } as const;
 import type { ReactNode } from "react";
 import { ChybaVstupu, Cislo, CisloPosuvnik, NBSP, Prevzato, Sdileni, cislo, fill, fmt, useStavVUrl, type Texts } from "./spolecne.tsx";
 import "../Kontroly.css";
@@ -35,6 +38,8 @@ export function KalkLifepo4({ t }: { t: Texts }) {
     u: c.u,
     ah: cele(c.ahMam ?? c.ahPotreba),
     ...(c.ba ? { boo: cele(c.ba) } : {}),
+    ...(c.regA ? { sol: cele(c.regA) } : {}),
+    ...(c.nabA ? { nab: cele(c.nabA) } : {}),
   }));
   const napeti = (s.u === 24 ? 24 : 12) as Soustava;
   const datasheet = Object.fromEntries(
@@ -190,7 +195,13 @@ export function KalkLifepo4({ t }: { t: Texts }) {
             <ul className="kontroly">
               {v.polozky.map((p, i) => (
                 <li key={`${p.kod}-${i}`} className={`kontrola kontrola--${p.druh}`}>
-                  <span className="kontrola__druh">{t[`lf.druh.${p.druh}`]}</span>
+                  <span className="kontrola__druh">
+                    {(() => {
+                      const Ikona = IKONA_DRUHU[p.druh];
+                      return <Ikona className="cx-icon" />;
+                    })()}
+                    {t[`lf.druh.${p.druh}`]}
+                  </span>
                   <span className="kontrola__text">{text(p)}</span>
                 </li>
               ))}

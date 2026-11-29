@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0053
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina zásuvky: zásuvka 12 V do zapalovače má pro návrh okruhu jmenovitý proud 16 A (192 W). Zásuvky v našich zdrojích snesou 16–20 A (192–240 W)."
 hodnota: 192
@@ -33,7 +33,7 @@ vypocet: "16 A × 12 V = 192 W (Pro Car, Philippi ESD); 20 A × 12 V = 240 W (Na
 pouzito-v: [katalog-spotrebicu, vyber-vybaveni]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0053-2026-11-29.md
 schvalil: null
 ---
 

@@ -60,6 +60,9 @@ export interface HodnotyCesty {
   wp?: number;
   /** Proud boosteru [A]. */
   ba?: number;
+  /** Výstupní proud solárního regulátoru a nabíječky 230 V z průvodce zapojením [A]. */
+  regA?: number;
+  nabA?: number;
   /** Zátěž na 230 V, kterou měnič musí trvale utáhnout [W] (kalkulačka měniče). */
   zatez230?: number;
   /** Proud z baterie, když běží všechno najednou [A] (kalkulačka spotřebičů). */

@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0051
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina stálé odběry: vlastní spotřeba měniče 12 V / 230 V naprázdno (bez zátěže) a v úsporném režimu (ECO, AES, Search) podle tabulky v těle karty."
 hodnota: null
@@ -28,7 +28,7 @@ vypocet: "Malý měnič (do 1600 VA): typická 8 W = medián hodnot tříd 800�
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0051-2026-11-29.md
 schvalil: null
 ---
 

@@ -85,7 +85,6 @@ const SESTAVY: { id: string; ikona: string; sch: Record<Oblast, string>; navic: 
       ["nabijeni-telefonu", 4],
       ["nabijeni-tabletu", 2],
       ["televize-12v"],
-      ["fen"],
       ["cerpadlo"],
       ["ventilator-strecha"],
       ["hlasic-plynu"],
@@ -113,7 +112,9 @@ function sestavaNaVybavu(id: string): Vybava {
   return v;
 }
 
-const N = (x: string) => x.replace(/ /g, NBSP);
+// Nezlomitelná mezera jen mezi číslem a tím, co za ním následuje (jednotka, „×“); celé věty se zalamovat musí,
+// jinak delší popis nebo nápověda roztáhne stránku na 360 px do strany (kontrola designéra 29. 11. 2026).
+const N = (x: string) => x.replace(/(\d) (?=\S)/g, `$1${NBSP}`);
 
 export interface VybavaVozuProps {
   t: Texts;
@@ -137,6 +138,9 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
   const [odebrany, setOdebrany] = useState<{ r: PolozkaVybavy; i: number } | null>(null);
   const [ohlaseni, setOhlaseni] = useState("");
   const vratitRef = useRef<HTMLButtonElement>(null);
+  const seznamRef = useRef<HTMLHeadingElement>(null);
+  /** Ohlášení přidání čte TilePicker; vlastní živá oblast jen pro ostatní změny (jinak by se četlo dvakrát). */
+  const [ohlaseniPridani, setOhlaseniPridani] = useState("");
   const zapojeni = kontext === "zapojeni";
   const nazev = (r: PolozkaVybavy) => nazevRadku(t, r);
 
@@ -170,6 +174,8 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
     p.splice(Math.min(odebrany.i, p.length), 0, odebrany.r);
     onChange({ ...vybava, p });
     setOdebrany(null);
+    // Tlačítko Vrátit zmizí: fokus na nadpis seznamu, ne na body (designer 29. 11.).
+    requestAnimationFrame(() => seznamRef.current?.focus());
   };
   const pridej = (k: string) => {
     const kat = zKatalogu(k);
@@ -177,7 +183,7 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
     const existuje = vybava.p.find((r) => r.k === k && !r.z);
     if (existuje) zmenRadek(existuje.id, { ks: String(Math.min(50, (Number(existuje.ks) || 1) + 1)) });
     else if (vybava.p.length < MAX_POLOZEK) onChange({ ...vybava, p: [...vybava.p, novyRadek(kat)] });
-    setOhlaseni(fill(t["vy.pridano"], { n: t[`pol.${k}.kratky`] ?? kat.nazev }));
+    setOhlaseniPridani(fill(t["vy.pridano"], { n: t[`pol.${k}.kratky`] ?? kat.nazev }));
   };
   const pridejVlastni = () => {
     if (vybava.p.length >= MAX_POLOZEK) return;
@@ -202,6 +208,16 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
               name={`vy-${o}`}
               legend={t[`vy.oblast.${o}`]}
               value={vybava.sch?.[o] || null}
+              // Věta k volbě patří pod její oblast, ne pod všechna schémata (kontrola designéra 29. 11.).
+              hint={
+                o === "vo" && vybava.sch?.vo === "plyn"
+                  ? t["vy.vyplnteVodu"]
+                  : o === "ch" && vybava.sch?.ch === "absorpce"
+                    ? t["vy.absorpcePlyn"]
+                    : o === "to" && vybava.sch?.to === "elektrina"
+                      ? t["vy.elektrinaJenPripojka"]
+                      : undefined
+              }
               onChange={(volba) => {
                 onChange(nastavVolbu(vybava, o, volba));
                 setOhlaseni(`${t[`vy.oblast.${o}`]}: ${t[`vy.volba.${o}.${volba}`]}`);
@@ -234,9 +250,6 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
           );
         })}
       </div>
-      {vybava.sch?.vo === "plyn" ? <p className="cx-hint">{t["vy.vyplnteVodu"]}</p> : null}
-      {vybava.sch?.ch === "absorpce" ? <p className="cx-hint">{t["vy.absorpcePlyn"]}</p> : null}
-      {vybava.sch?.to === "elektrina" ? <p className="cx-hint">{t["vy.elektrinaJenPripojka"]}</p> : null}
     </section>
   );
 
@@ -266,13 +279,15 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
       <li key={r.id} className={`vy-radek${r.on || zapojeni ? "" : " vy-radek--vyp"}${chyba ? " vy-radek--chyba" : ""}`}>
         <div className="vy-radek__hlava">
           {!zapojeni && !r.pr ? (
-            <input
-              type="checkbox"
-              className="vy-radek__on"
-              checked={r.on}
-              aria-label={fill(t["vy.pocitat"], { n: nazev(r) })}
-              onChange={(e) => zmenRadek(r.id, { on: e.target.checked })}
-            />
+            // Popisek obaluje zaškrtávátko jen kvůli dotykovému cíli 48 × 48 px (název nese aria-label).
+            <label className="vy-radek__on">
+              <input
+                type="checkbox"
+                checked={r.on}
+                aria-label={fill(t["vy.pocitat"], { n: nazev(r) })}
+                onChange={(e) => zmenRadek(r.id, { on: e.target.checked })}
+              />
+            </label>
           ) : null}
           <I className="cx-icon vy-radek__ikona" />
           <div className="vy-radek__text">
@@ -406,7 +421,9 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
   // ---------- seznam po skupinách ----------
   const seznam = (
     <section className="vy-seznam" aria-labelledby="vy-sez-h">
-      <h3 id="vy-sez-h">{t["vy.seznam"]}</h3>
+      <h3 id="vy-sez-h" ref={seznamRef} tabIndex={-1}>
+        {t["vy.seznam"]}
+      </h3>
       {vybava.p.length === 0 ? <p className="cx-hint">{t["vy.prazdno"]}</p> : null}
       {SOUHRN.map((sk) => {
         const radky = vybava.p.filter((r) => souhrnRadku(r) === sk);
@@ -453,7 +470,7 @@ export function VybavaVozu({ t, kontext, napeti, sezona, vybava, onChange, okruh
           filter={filtr}
           onFilter={setFiltr}
           resultsText={fill(t["vy.nalezeno"], { n: String(nalezene.length + 1) })}
-          announce={ohlaseni}
+          announce={ohlaseniPridani}
           tiles={[
             ...nalezene.map((k) => {
               const I = ikonaPodleKlice(k.vybava!.ikona);

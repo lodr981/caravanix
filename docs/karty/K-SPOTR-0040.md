@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0040
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina vaření: odběr naftového vařiče z 12 V za provozu a při zapalování podle tabulky v těle karty."
 hodnota: null
@@ -28,7 +28,7 @@ vypocet: "Provoz: X100 0,3 A × 12 V = 3,6 W; 85 Dt 0,2–0,35 A × 12 V = 2,4�
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0040-2026-11-29.md
 schvalil: null
 ---
 

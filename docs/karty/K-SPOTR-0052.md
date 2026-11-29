@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0052
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina stálé odběry: vlastní spotřeba monitoru baterie (bočníku) a solárního regulátoru MPPT bez slunce podle tabulky v těle karty."
 hodnota: null
@@ -23,7 +23,7 @@ vypocet: "Monitor baterie: < 0,001 A × 12 V = < 0,012 W, × 24 h = < 0,3 Wh/den
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0052-2026-11-29.md
 schvalil: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0043
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina elektronika: příkon monitoru 22–27″ (v provozu a v pohotovosti) a stolního mini PC (v klidu a při plném zatížení) podle tabulky v těle karty."
 hodnota: null
@@ -23,7 +23,7 @@ vypocet: "Monitor: typická 11,7 W (24″ P2425H), rozsah 10,9–15,8 W (22″ a
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0043-2026-11-29.md
 schvalil: null
 ---
 

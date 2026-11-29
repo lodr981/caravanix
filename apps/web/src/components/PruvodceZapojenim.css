@@ -9,7 +9,31 @@
   display: flex;
   align-items: center;
   gap: var(--cx-space-3);
+  /* při 200 % se dlouhé slovo nadpisu rozdělí, nepřeteče kartu kroku */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
+/* Zaškrtávátka v průvodci (stránka nemá rámec KalkStranka): dotykovým cílem je celý popisek, aspoň 48 px. */
+.zap .kalk-check {
+  display: flex;
+  gap: var(--cx-space-3);
+  align-items: center;
+  min-height: var(--cx-tap);
+  cursor: pointer;
+}
+.zap .kalk-check > span {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.zap .kalk-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--cx-accent);
+}
+
 .zap-cislo {
   display: inline-grid;
   place-items: center;
@@ -29,18 +53,29 @@
 }
 @media (min-width: 1000px) {
   .zap-kroky {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
+  }
+  /* Krok 3 (vybavení) potřebuje celou šířku: dlaždice, řádky a okruhy (laik 29. 11.: úzký sloupec lámal slova). */
+  .zap-kroky > .zap-krok:nth-child(3) {
+    grid-column: 1 / -1;
   }
 }
 .zap-krok {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cx-space-4);
   min-width: 0;
   padding: var(--cx-space-5);
   border: 1px solid var(--cx-line);
   border-radius: var(--cx-radius-md);
   background: var(--cx-surface);
+}
+/* 360 px při 200 %: menší vnitřní okraj karty kroku, ať se pole a posuvníky vejdou */
+@media (max-width: 20rem) {
+  .zap-krok {
+    padding: var(--cx-space-3);
+  }
 }
 .zap-krok > *,
 .zap-spotrebice > * {
@@ -60,6 +95,7 @@
 .zap-seznam,
 .zap-dal {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cx-space-4);
   min-width: 0;
 }
@@ -147,6 +183,7 @@
   margin: 0 0 var(--cx-space-2);
   padding-left: 1.2em;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cx-space-1);
 }
 .zap-odkazy {
@@ -229,6 +266,29 @@
     color: var(--cx-muted);
     font-size: var(--cx-fs-small);
     font-weight: 600;
+  }
+}
+/* 360 px při 200 %: hodnoty pod sebou, delší text se zalomí (jinak přetékal do strany) */
+@media (max-width: 20rem) {
+  .zap-seznam {
+    padding: var(--cx-space-3);
+  }
+  .zap-seznam li,
+  .zap-odkaz span {
+    min-width: 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .zap-odkaz {
+    padding-inline: var(--cx-space-3);
+  }
+  .zap-tab tr {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--cx-space-2);
+  }
+  .zap-tabulka .zap-tab td {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 @media print {

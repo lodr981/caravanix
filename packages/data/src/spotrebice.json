@@ -1007,7 +1007,7 @@
       ],
       "hodinDenne": null,
       "spickaW": null,
-      "poznamka": "Ventilátor a palivové čerpadlo; teplo dává nafta. Větší dvouplotýnkové modely až asi 10 W.",
+      "poznamka": "Ventilátor a palivové čerpadlo; teplo dává nafta. Větší model až asi 10 W.",
       "karta": "K-SPOTR-0040",
       "vybava": {
         "kategorie": "kuchyne",
@@ -1105,7 +1105,7 @@
       ],
       "hodinDenne": null,
       "spickaW": null,
-      "poznamka": "Bez nabíjení notebooku přes USB-C; s ním až 65 W (nabíjení počítejte u notebooku).",
+      "poznamka": "Při běžném jasu. Maximum asi 65 W jen při plném jasu a plně zatížených USB portech (USB-C dá notebooku jen 15 W).",
       "karta": "K-SPOTR-0043",
       "pohotovostW": 0.3,
       "vybava": {

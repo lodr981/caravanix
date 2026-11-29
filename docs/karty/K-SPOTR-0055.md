@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0055
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina zásuvky a stálý odběr: dvojitá USB-A zásuvka 12 V dá 15–25 W (typicky 2 × 2,5 A při 5 V = 25 W). Vestavná USB zásuvka bez zátěže bere typicky 0,06 W, v našich zdrojích 0,01–0,24 W."
 hodnota: null
@@ -38,7 +38,7 @@ vypocet: "USB-A: 2 × 2,5 A × 5 V = 25 W (Pro Car, Philippi USD 5D), trvale 2 �
 pouzito-v: [katalog-spotrebicu, vyber-vybaveni, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0055-2026-11-29.md
 schvalil: null
 ---
 

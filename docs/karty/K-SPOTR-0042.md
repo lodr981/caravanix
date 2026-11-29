@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0042
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina hygiena: trvalý odběr ventilátoru separační (kompostovací) toalety 12 V podle tabulky v těle karty."
 hodnota: null
@@ -23,7 +23,7 @@ vypocet: "Nature's Head 0,07 A × 12 V = 0,84 W. Separett 2,5 W × 24 h = 60 Wh 
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0042-2026-11-29.md
 schvalil: null
 ---
 

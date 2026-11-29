@@ -263,6 +263,8 @@ const radky = referencniTabulka().map((r) => ({
   }
   .kp-vyrobce__srovnani div {
     display: grid;
+    /* hodnoty ve sloupcích začínají ve stejné výšce, i když se vedlejší zalomí na dva řádky */
+    align-content: start;
     gap: var(--cx-space-1);
   }
   .kp-vyrobce__srovnani dt {

@@ -1,15 +1,15 @@
 // Průvodce zapojením (docs/KALKULACKY_ALFA.md, kapitola H): uživatel naklikne baterii, nabíjení a spotřebiče,
 // engine (navrhZapojeni + navrhSchematu) sestaví schéma s průřezy a pojistkami. Komponenta nic nepočítá,
 // jen sčítá metry a kusy z výsledků enginu do nákupního seznamu a skládá odkazy do kalkulaček.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { kontrolaZapojeni, navrhSchematu, navrhZapojeni, vybaveni, VYCHOZI_DELKA_SPOTREBICE, VYCHOZI_DELKY, type DruhKontroly, type PolozkaKontroly, type SpotrebicZapojeni } from "@caravanix/engine";
-import { Button, ExamplePicker, FuseBox, IconArrowRight, IconBattery, IconBolt, IconFridge, IconInverter, IconSnow, IconSun, IconVan, Notice, SegmentedControl } from "@caravanix/ui";
+import { Button, ExamplePicker, FuseBox, IconArrowRight, IconBattery, IconBlock, IconBolt, IconFridge, IconInfo, IconInverter, IconOk, IconSnow, IconSun, IconVan, IconWarn, Notice, SegmentedControl } from "@caravanix/ui";
 import { VybavaVozu, ikonaPodleKlice, nazevRadku, typRadku } from "./vybava/VybavaVozu.tsx";
-import { BEZ_OKRUHU, MAX_OKRUHU, OKRUH_ZASUVKY, PRAZDNA, doZapojeni, novyRadek, nastavVolbu, platnaVybava, zKatalogu, type PolozkaVybavy, type Vybava } from "./vybava/stav.ts";
+import { BEZ_OKRUHU, MAX_OKRUHU, OKRUH_ZASUVKY, PRAZDNA, ctiVybavu, doZapojeni, novyRadek, nastavVolbu, platnaVybava, ulozVybavu, zKatalogu, type PolozkaVybavy, type Vybava } from "./vybava/stav.ts";
 import { ZiveSchema } from "./ZiveSchema.tsx";
 import { BlokoveSchema } from "./BlokoveSchema.tsx";
 import { doporuceniVyrobcu, spotrebice } from "@caravanix/data";
-import { Cislo, CisloPosuvnik, NBSP, Prevzato, Sdileni, cislo, fill, fmt, useStavVUrl, type Texts } from "./kalk/spolecne.tsx";
+import { Cislo, CisloPosuvnik, NBSP, Prevzato, Sdileni, cislo, fill, fmt, useStavVUrl, useUlozDoCesty, type Texts } from "./kalk/spolecne.tsx";
 import "./PruvodceZapojenim.css";
 import "./Kontroly.css";
 
@@ -98,12 +98,13 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
   const [pohled, setPohled] = useState<"obrazek" | "blok">("obrazek");
   const [tisk, setTisk] = useState(0);
   // Bez odkazu se zadáním převezme výsledky předchozích kroků cesty (baterie, panely, měnič).
-  const [s, set, prevzato, , zdroj] = useStavVUrl<Stav>(VYCHOZI, (c) => ({
+  const [s, set, prevzato, aktivni, zdroj] = useStavVUrl<Stav>(VYCHOZI, (c) => ({
     u: c.u,
     ah: cele(c.ahMam ?? c.ahPotreba),
     ...(c.wp ? { sol: true, wp: cele(c.wp) } : {}),
     ...(c.ba ? { boo: true, ba: cele(c.ba) } : {}),
     ...(c.zatez230 ? { men: true, mw: cele(c.zatez230) } : {}),
+    ...(ctiVybavu()?.v.p.length ? { vb: ctiVybavu()!.v } : {}),
   }));
   const napeti = s.u === 24 ? 24 : 12;
   // Starý odkaz s pevnou nabídkou (sp) → společné vybavení; jinak platí vb.
@@ -112,6 +113,10 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.sp]);
   const vb = platnaVybava(s.vb);
+  useEffect(() => {
+    if (JSON.stringify(s.vb) !== JSON.stringify(VYCHOZI.vb)) ulozVybavu(vb, { u: s.u, ah: cislo(s.ah), wp: s.sol ? cislo(s.wp) : 0, ba: s.boo ? cislo(s.ba) : 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(vb)]);
   const nazevR = (r: PolozkaVybavy) => nazevRadku(t, r);
   const vyb = useMemo(() => {
     const { polozky, indexy } = doZapojeni(vb, typRadku, nazevR);
@@ -143,6 +148,13 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
   const chybaVybavy = vyb.vysl.stav === "chyba" ? vyb.vysl : null;
   const radekChyby = chybaVybavy ? vb.p[vyb.indexy[Number(/\[(\d+)\]/.exec(chybaVybavy.pole)?.[1] ?? -1)] ?? -1] : undefined;
   const menicAuto = !s.men && menic230 !== null;
+  // První spotřebič 230 V: měnič se zapne s navrženým výkonem (zaškrtávátko odpovídá schématu).
+  const bylMenic230 = useRef(menic230 !== null);
+  useEffect(() => {
+    if (menic230 && !bylMenic230.current && !s.men) set({ men: true, mw: String(Math.ceil(menic230.trvalyVykonW)) });
+    bylMenic230.current = menic230 !== null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menic230 !== null]);
   const delky: Record<string, number> = {};
   for (const [id, raw] of Object.entries(s.d ?? {})) {
     const n = cislo(raw);
@@ -186,6 +198,18 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(vstup), t, s.nb, s.zdroj230]);
   const kabely = useMemo(() => (z.stav === "ok" ? navrhSchematu(z.projekt) : []), [z]);
+  // Nabíječe pro nastavení LiFePO4 a další kroky cesty (jen když uživatel něco zadal).
+  useUlozDoCesty(
+    {
+      u: napeti,
+      ahMam: cislo(s.ah),
+      ...(s.sol ? { wp: cislo(s.wp) } : {}),
+      ...(s.boo ? { ba: cislo(s.ba) } : {}),
+      ...(z.stav === "ok" && z.regulatorA !== null ? { regA: z.regulatorA } : {}),
+      ...(s.nab ? { nabA: cislo(s.na) } : {}),
+    },
+    aktivni,
+  );
   // Schéma ke kontrole: automatický kontrolní seznam z enginu (vlna 1, KALKULACKY_ALFA.md kap. N).
   const kontrola = useMemo(
     () => kontrolaZapojeni({ ...vstup, pocetBaterii: s.nb === 2 ? 2 : 1 }),
@@ -252,7 +276,6 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
   const kalkOdkazy = [
     { href: `/cs/kalkulacka-sobestacnosti/?s=${kod({ sr: "s", u: napeti, ah: s.ah, wp: s.sol ? s.wp : "0", ...(s.boo ? { ja: s.ba, jh: "1" } : {}), vb })}&z=zapojeni`, text: t["vy.promitnout"], ikona: IconSun },
     { href: `/cs/kalkulacka-baterie/?s=${kod({ u: napeti, ah: s.ah })}`, text: t["kalk.baterie"], ikona: IconBattery },
-    ...(s.sol ? [{ href: `/cs/kalkulacka-sobestacnosti/?s=${kod({ u: napeti, ah: s.ah, wp: s.wp })}`, text: t["kalk.sobestacnost"], ikona: IconSun }] : []),
     ...(s.boo ? [{ href: `/cs/kalkulacka-boosteru/?s=${kod({ u: napeti, a: s.ba, ah: s.ah, zn: true })}`, text: t["kalk.booster"], ikona: IconBolt }] : []),
     ...(s.men ? [{ href: `/cs/kalkulacka-menice/?s=${kod({ u: napeti, r: [{ n: t["kalk.menicRadek"], w: s.mw, r: "1", sou: true }] })}`, text: t["kalk.menic"], ikona: IconInverter }] : []),
   ];
@@ -271,15 +294,23 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
     return fill(t[`kontrola.${p.kod}.${p.druh}`] ?? t[`kontrola.${p.kod}`], vars);
   };
   const DRUHY: DruhKontroly[] = ["blok", "varovani", "ok", "info"];
+  // Stav vždy barvou, ikonou a slovem (zadání designu, kap. 2).
+  const IKONA_DRUHU = { blok: IconBlock, varovani: IconWarn, ok: IconOk, info: IconInfo } as const;
   const seznamKontrol =
     kontrola.stav === "ok" ? (
       <ul className="kontroly">
-        {kontrola.polozky.map((p, i) => (
+        {kontrola.polozky.map((p, i) => {
+          const Ikona = IKONA_DRUHU[p.druh];
+          return (
           <li key={`${p.kod}-${i}`} className={`kontrola kontrola--${p.druh}`}>
-            <span className="kontrola__druh">{t[`kontrola.druh.${p.druh}`]}</span>
+            <span className="kontrola__druh">
+              <Ikona className="cx-icon" />
+              {t[`kontrola.druh.${p.druh}`]}
+            </span>
             <span className="kontrola__text">{textKontroly(p)}</span>
           </li>
-        ))}
+          );
+        })}
       </ul>
     ) : null;
 
@@ -416,7 +447,7 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
               <h3>{t["vy.menicH"]}</h3>
               <p>
                 {fill(t["vy.menicNavrh"], { w: fmt(menic230.trvalyVykonW, 0), spicka: fmt(menic230.spickaW, 0) })}
-                {menicAuto ? ` ${t["vy.menicAuto"]}` : ""}
+                {` ${t[menicAuto ? "vy.menicAuto" : "vy.menicKoupit"]}`}
               </p>
               {s.men && Math.abs(cislo(s.mw) - Math.ceil(menic230.trvalyVykonW)) > 0.5 ? (
                 <Button variant="secondary" onClick={() => set({ men: true, mw: String(Math.ceil(menic230.trvalyVykonW)) })}>

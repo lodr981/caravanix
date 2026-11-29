@@ -6,7 +6,7 @@ import { solarMesta } from "@caravanix/data";
 import { BarList, IconBattery, IconBolt, IconPlug, IconSolarPanel, IconSun, ResultCard, SegmentedControl, TankGauge } from "@caravanix/ui";
 import { ChybaVstupu, Cislo, CisloPosuvnik, Hlaska, NBSP, Predpoklady, Priklady, Sdileni, cislo, dnu, fill, fmt, useStavVUrl, useUlozDoCesty, Prevzato, OdkazNaSpotrebice, ctiCestu, type HodnotyCesty, type Texts } from "./spolecne.tsx";
 import { VybavaVozu, nazevRadku, typRadku } from "../vybava/VybavaVozu.tsx";
-import { PRAZDNA, platnaVybava, spotrebaVybavy, zPrevzatych, type PolozkaVybavy, type Vybava } from "../vybava/stav.ts";
+import { PRAZDNA, ctiVybavu, platnaVybava, spotrebaVybavy, ulozVybavu, zPrevzatych, type PolozkaVybavy, type Vybava } from "../vybava/stav.ts";
 
 const cele = (n: number | undefined) => (n === undefined ? undefined : String(Math.round(n)));
 
@@ -91,6 +91,7 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
     wj: cele(c.whJaroPodzim),
     wz: cele(c.whZima),
     ...(c.seznam?.length ? { sr: "s", vb: zeSeznamu(c) } : {}),
+    ...(ctiVybavu()?.v.p.length ? { sr: "s", vb: ctiVybavu()!.v } : {}),
   }));
   // Návrat z kalkulačky spotřebičů: převzít i seznam spotřebičů (uložený v cestě).
   useEffect(() => {
@@ -109,6 +110,11 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
   const napeti = (s.u === 24 ? 24 : 12) as Soustava;
   const sezona: Sezona = sezonaMesice(s.mes);
   const vb = platnaVybava(s.vb);
+  // Vybavení si pamatuje relace (návrat přes menu bez odkazu).
+  useEffect(() => {
+    if (aktivni && vb.p.length) ulozVybavu(vb, { u: s.u, ah: cislo(s.ah), wp: cislo(s.wp) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(vb), aktivni]);
   const rezimSp = s.sr === "s";
   // Spotřeba vybavení: Wh každého řádku z enginu, součty a pořadí žroutů ze spotrebaVybranych (stav.ts).
   const nazevR = (x: PolozkaVybavy) => nazevRadku(t, x);
@@ -281,7 +287,7 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
                   </>
                 }
               />
-              <BilanceDne t={t} vyroba={v.vyrobaWhDen} jizda={v.boosterWhDen} spotreba={cislo(s.wh)} />
+              <BilanceDne t={t} vyroba={v.vyrobaWhDen} jizda={v.boosterWhDen} spotreba={rezimSp && spotrebaZeSeznamu ? spotrebaZeSeznamu[sezona] : poSezonach ? poSezonach[sezona] : cislo(s.wh)} />
             </div>
             <div className="cx-notices">
               {v.hlasky.includes("BILANCE_KLADNA") ? (

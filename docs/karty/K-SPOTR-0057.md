@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0057
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina světla: LED pásek 12 V má příkon 4,8 W na metr (60 LED/m) nebo 9,6 W na metr (120 LED/m)."
 hodnota: 4.8
@@ -28,7 +28,7 @@ vypocet: "Přímo z listů: 4,8 W/m (60 LED/m), 9,6 W/m (120 LED/m). Proud na me
 pouzito-v: [katalog-spotrebicu, vyber-vybaveni, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0057-2026-11-29.md
 schvalil: null
 ---
 

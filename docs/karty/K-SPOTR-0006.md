@@ -72,7 +72,7 @@ Poznámky rešeršéra:
 | Položka (id) | Typ. W | Rozsah W | h/den | Modely → hodnota |
 | --- | --- | --- | --- | --- |
 | notebook | 30 | 30–70 | null | MacBook Air M2: adaptér 30 W, rychlé 70 W, baterie 52,6 Wh |
-| satelitni-internet | 30 | 25–75 | null | Starlink Mini 25–40 W (vstup 60 W); Standard 50–75 W |
+| satelitni-internet | 30 | 25–75 | null | Starlink Mini 25–40 W (vstup 60 W); Standard 50–75 W (nahrazeno: položka satelitni-internet teď podle K-SPOTR-0045 jen Mini 25–40 W, Standard samostatně 75–100 W) |
 | televize-12v | 15 | 12–20 | null | Avtex AV19TS 12 W; Alphatronics SL-22 15 W; T-Line 22" 20 W |
 | led-bodovka | 1,7 | 1–3 | null | Reimo spot 1,7 W; Carbest 1 W; stropní 3 W |
 | nabijeni-telefonu | 20 | 20–30 | null | Apple 20W; 30W adaptér pro rychlé nabíjení |

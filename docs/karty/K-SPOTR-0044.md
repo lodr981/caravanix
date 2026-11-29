@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0044
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina elektronika: příkon mobilního routeru LTE a 5G na 12 V podle tabulky v těle karty."
 hodnota: null
@@ -28,7 +28,7 @@ vypocet: "Bez přepočtu, výrobce uvádí W i mA. LTE: typická 1,9 W (RUT950 s
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0044-2026-11-29.md
 schvalil: null
 ---
 

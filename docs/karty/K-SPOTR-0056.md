@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0056
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina světla: LED lampička na čtení 12 V má příkon typicky 2,2 W, v našich zdrojích 1–2,2 W na kus."
 hodnota: 2.2
@@ -28,7 +28,7 @@ vypocet: "Přímo z listů: 2,2 W (= 2,2 kWh/1000 h), 1 W (= 1 kWh/1000 h), 1,3 
 pouzito-v: [katalog-spotrebicu, vyber-vybaveni, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0056-2026-11-29.md
 schvalil: null
 ---
 

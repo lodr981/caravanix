@@ -44,7 +44,7 @@
 }
 .kontrola {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: 9rem minmax(0, 1fr);
   gap: var(--cx-space-3);
   align-items: baseline;
   padding: var(--cx-space-2) var(--cx-space-3);
@@ -52,10 +52,20 @@
   border-radius: var(--cx-radius-sm, 4px);
 }
 .kontrola__druh {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 700;
   font-size: var(--cx-fs-small);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+/* ikona stavu (blok, varování, v pořádku, na zapamatování) vedle slova: stav nikdy jen barvou */
+.kontrola__druh .cx-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
 }
 .kontrola--blok {
   border-left-color: var(--cx-block-fg);
@@ -80,6 +90,13 @@
   .kontrola {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--cx-space-1);
+  }
+}
+/* 360 px při 200 %: slovo stavu bez verzálek a prostrkání, ať se „Nezapomeňte“ vejde */
+@media (max-width: 20rem) {
+  .kontrola__druh {
+    text-transform: none;
+    letter-spacing: 0;
   }
 }
 .kontroly-priloha {

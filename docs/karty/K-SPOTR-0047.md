@@ -1,7 +1,7 @@
 ---
 id: K-SPOTR-0047
 trida: B
-stav: navrh
+stav: overeno
 plati-pro-zeme: [vse]
 tvrzeni: "Katalog spotřebičů, skupina elektronika: příkon nabíjení baterie malého dronu (USB-C PD 30 W) a nabíječky aku nářadí 18 V (4 A) podle tabulky v těle karty."
 hodnota: null
@@ -23,7 +23,7 @@ vypocet: "Dron: 30 W (max. nabíjecí výkon). Jedna baterie 18,96 Wh za 58 min:
 pouzito-v: [katalog-spotrebicu, kalkulacka-sobestacnost]
 obrazky: []
 autor: reserser
-overil: null
+overil: docs/karty/nalezy/K-SPOTR-0047-2026-11-29.md
 schvalil: null
 ---
 
