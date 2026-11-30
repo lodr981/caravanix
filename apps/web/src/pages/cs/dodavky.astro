@@ -1,0 +1,413 @@
+---
+// Katalog dodávek 2006–2026 (Radek 30. 11. 2026: „motorizace, co rozhodně nedoporučit, servisní intervaly, oleje,
+// rozvody, na co bacha, vyvrátit mýty“). Data: packages/data/src/dodavky.json (rešerše + ověření, docs/obsah/dodavky/).
+// Statická stránka: rozbalovací karty motorů bez JavaScriptu, filtr značek je malý skript nad hotovým HTML.
+import Zaklad from "../../layouts/Zaklad.astro";
+import Cesta from "../../components/cesta/Cesta.astro";
+import { Notice } from "@caravanix/ui";
+import { dodavky, type MotorDodavky, type ZdrojDodavky } from "@caravanix/data";
+import t from "../../../../../content/cs/dodavky.json";
+
+const NBSP = " ";
+const cislo = (n: number) => n.toLocaleString("cs-CZ").replace(/\s/g, NBSP);
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+const roky = (od: number, d: number | null) => (d ? fill(t.rocniky, { od, do: d }) : fill(t.rocnikyDosud, { od }));
+const motorPodleId = new Map(dodavky.motory.map((m) => [m.id, m]));
+// Značky pro filtr (první slovo názvu značky; dvojznačky jako „Citroën / Peugeot“ patří do obou).
+const znacky = [...new Set(dodavky.modely.flatMap((m) => m.znacka.split("/").map((z) => z.trim())))];
+const znackyModelu = (z: string) => z.split("/").map((x) => x.trim()).join("|");
+// Motor patří ke značkám všech modelů, ve kterých je.
+const znackyMotoru = (id: string) => [...new Set(dodavky.modely.filter((m) => m.motory.includes(id)).flatMap((m) => m.znacka.split("/").map((z) => z.trim())))].join("|");
+const rozvod = (m: MotorDodavky) => {
+  const r = m.rozvod;
+  if (r.vymenaKm && r.vymenaLet) return fill(t["rozvod.vymena"], { km: cislo(r.vymenaKm), let: r.vymenaLet });
+  if (r.vymenaKm) return fill(t["rozvod.vymenaKm"], { km: cislo(r.vymenaKm) });
+  if (r.vymenaLet) return fill(t["rozvod.vymenaLet"], { let: r.vymenaLet });
+  return t["rozvod.bez"];
+};
+const typRozvodu = (typ: string) => (t as Record<string, string>)[`rozvod.${typ}`] ?? typ;
+const vsechnyZdroje = (m: MotorDodavky): ZdrojDodavky[] => {
+  const z = [...m.rozvod.zdroje, ...m.olej.zdroje, ...m.pozor.flatMap((p) => p.zdroje), ...(m.nedoporucit?.zdroje ?? []), ...m.myty.flatMap((x) => x.zdroje)];
+  const videno = new Set<string>();
+  return z.filter((x) => x.url && !videno.has(x.url) && videno.add(x.url));
+};
+const sila = (s: string) => (t as Record<string, string>)[`sila.${s}`] ?? s;
+const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g, NBSP);
+---
+
+<Zaklad title={t.title} description={t.description} noindex>
+  <div class="cx-wrap dod">
+    <Cesta pozice="nahore" cesta="stavba" />
+    <h1>{t.h1}</h1>
+    <p class="cx-lead cx-muted">{t.lead}</p>
+    <Notice kind="warn" word={t.upozorneniSlovo}>{t.upozorneni}</Notice>
+
+    <details class="dod-legenda">
+      <summary>{t["legenda.h"]}</summary>
+      <ul>
+        {(["dolozeno", "caste-potize", "nedolozeno"] as const).map((s) => (
+          <li><span class={`dod-sila dod-sila--${s}`}>{sila(s)}</span> {(t as Record<string, string>)[`sila.${s}.popis`]}</li>
+        ))}
+      </ul>
+      <p class="cx-muted">{t.jakCist} {fill(t.datum, { datum })}</p>
+    </details>
+
+    <div class="dod-filtr" role="group" aria-label={t.filtr} hidden data-filtr>
+      <button type="button" class="dod-filtr__btn" aria-pressed="true" data-znacka="">{t.filtrVse}</button>
+      {znacky.map((z) => <button type="button" class="dod-filtr__btn" aria-pressed="false" data-znacka={z}>{z}</button>)}
+    </div>
+
+    <h2>{t["modely.h"]}</h2>
+    <ul class="dod-modely">
+      {dodavky.modely.map((m) => (
+        <li class="dod-model" data-znacky={znackyModelu(m.znacka)} id={`model-${m.id}`}>
+          <p class="dod-model__znacka">{m.znacka}</p>
+          <h3 class="dod-model__nazev">{m.model} <span class="dod-model__gen">{m.generace}</span></h3>
+          <p class="dod-model__roky">{roky(m.od, m.do)}</p>
+          {m.dvojcata.length > 0 && <p class="dod-model__dvojcata"><span class="cx-muted">{t.dvojcata}:</span> {m.dvojcata.join(", ")}</p>}
+          {m.poznamka && <p class="dod-model__pozn">{m.poznamka}</p>}
+          {m.motory.length > 0 && (
+            <p class="dod-model__motory">
+              <span class="cx-muted">{t.motoryModelu}:</span>{" "}
+              {m.motory.map((id, i) => (
+                <>{i > 0 && ", "}<a href={`#motor-${id}`}>{motorPodleId.get(id)?.nazev.split(" (")[0] ?? id}</a></>
+              ))}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <h2>{t["motory.h"]}</h2>
+    <div class="dod-motory">
+      {dodavky.motory.map((m) => (
+        <details class="dod-motor" id={`motor-${m.id}`} data-znacky={znackyMotoru(m.id)}>
+          <summary class="dod-motor__souhrn">
+            <span class="dod-motor__nazev">{m.nazev}</span>
+            <span class="dod-motor__meta">
+              {roky(m.od, m.do)} · {m.palivo} · {t["rozvod.h"].toLowerCase()} {typRozvodu(m.rozvod.typ)}
+              {m.nedoporucit && <span class="dod-sila dod-sila--blok">{t["nedoporucit.h"]}</span>}
+            </span>
+          </summary>
+          <div class="dod-motor__obsah">
+            <dl class="dod-udaje">
+              <div><dt>{t.kod}</dt><dd>{m.kod || t.nic}</dd></div>
+              <div><dt>{t.objem}</dt><dd>{m.objemCm3 ? `${cislo(m.objemCm3)}${NBSP}cm³` : t.nic}</dd></div>
+              <div><dt>{t.vykony}</dt><dd>{m.vykonyKw.length ? m.vykonyKw.map((k) => `${cislo(k)}${NBSP}kW`).join(", ") : t.nic}</dd></div>
+              <div><dt>{t.euro}</dt><dd>{m.euro.length ? m.euro.map((e) => `Euro${NBSP}${e}`).join(", ") : t.nic}</dd></div>
+            </dl>
+
+            {m.nedoporucit && (
+              <section class="dod-blok dod-blok--nedoporucit">
+                <h4>{t["nedoporucit.h"]}</h4>
+                <p>{m.nedoporucit.text}</p>
+              </section>
+            )}
+
+            <section class="dod-blok">
+              <h4>{t["rozvod.h"]}: {typRozvodu(m.rozvod.typ)}</h4>
+              <p>{rozvod(m)}</p>
+              {m.rozvod.poznamka && <p class="cx-muted">{m.rozvod.poznamka}</p>}
+            </section>
+
+            <section class="dod-blok">
+              <h4>{t["olej.h"]}</h4>
+              <dl class="dod-udaje">
+                <div><dt>{t["olej.spec"]}</dt><dd>{m.olej.specifikace.length ? m.olej.specifikace.join(", ") : t["olej.nezjisteno"]}</dd></div>
+                <div><dt>{t["olej.viskozita"]}</dt><dd>{m.olej.viskozita || t["olej.nezjisteno"]}</dd></div>
+                <div><dt>{t["olej.objem"]}</dt><dd>{m.olej.objemL ? `${String(m.olej.objemL).replace(".", ",")}${NBSP}l` : t["olej.nezjisteno"]}</dd></div>
+                <div><dt>{t["olej.interval"]}</dt><dd>{m.olej.intervalKm ? fill(t["olej.intervalHodnota"], { km: cislo(m.olej.intervalKm), mes: m.olej.intervalMesicu || "?" }) : t["olej.nezjisteno"]}</dd></div>
+              </dl>
+              {m.olej.poznamka && <p class="cx-muted">{m.olej.poznamka}</p>}
+            </section>
+
+            {m.pozor.length > 0 && (
+              <section class="dod-blok">
+                <h4>{t["pozor.h"]}</h4>
+                <ul class="dod-pozor">
+                  {m.pozor.map((p) => (
+                    <li><span class={`dod-sila dod-sila--${p.sila}`}>{sila(p.sila)}</span> {p.text}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {m.myty.length > 0 && (
+              <section class="dod-blok">
+                <h4>{t["myty.h"]}</h4>
+                <ul class="dod-myty">
+                  {m.myty.map((x) => (
+                    <li>
+                      <p class="dod-myty__tvrzeni"><span class="cx-muted">{t["myty.tvrzeni"]}:</span> „{x.tvrzeni}“</p>
+                      <p class="dod-myty__pravda"><span class="cx-muted">{t["myty.pravda"]}:</span> {x.pravda}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section class="dod-blok dod-blok--zdroje">
+              <h4>{t["zdroje.h"]}</h4>
+              <ul>
+                {vsechnyZdroje(m).map((z) => (
+                  <li><a href={z.url} rel="noopener nofollow" target="_blank">{z.nazev}</a> <span class="cx-muted">({(t as Record<string, string>)[`stav.${z.stav}`] ?? z.stav})</span></li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <Cesta pozice="dole" cesta="stavba" />
+</Zaklad>
+
+<script>
+  // Filtr značek: skryje modely a motory jiných značek; bez JavaScriptu je vidět vše.
+  const filtr = document.querySelector<HTMLElement>("[data-filtr]");
+  if (filtr) {
+    filtr.hidden = false;
+    const polozky = [...document.querySelectorAll<HTMLElement>("[data-znacky]")];
+    filtr.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-znacka]");
+      if (!b) return;
+      const z = b.dataset.znacka ?? "";
+      for (const x of filtr.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+      for (const p of polozky) p.hidden = z !== "" && !(p.dataset.znacky ?? "").split("|").includes(z);
+    });
+  }
+  // Odkaz na motor (#motor-…) kartu rovnou otevře.
+  const otevri = () => {
+    const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  window.addEventListener("hashchange", otevri);
+  otevri();
+</script>
+
+<style>
+  .dod {
+    padding-block: 1.5rem 4rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .dod h2 {
+    margin-top: 1.5rem;
+  }
+  .dod-legenda {
+    border: 1px solid var(--cx-line);
+    border-radius: 1rem;
+    padding: 0.25rem 1rem;
+    background: var(--cx-surface);
+  }
+  .dod-legenda summary {
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dod-legenda ul {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .dod-filtr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .dod-filtr[hidden] {
+    display: none;
+  }
+  .dod-filtr__btn {
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--cx-border);
+    border-radius: 999px;
+    background: var(--cx-surface);
+    color: var(--cx-text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .dod-filtr__btn[aria-pressed="true"] {
+    background: var(--cx-accent);
+    border-color: var(--cx-accent);
+    color: var(--cx-on-accent);
+  }
+  .dod-filtr__btn:focus-visible,
+  .dod-motor__souhrn:focus-visible,
+  .dod-legenda summary:focus-visible {
+    outline: 3px solid var(--cx-focus);
+    outline-offset: 2px;
+  }
+  .dod-modely {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .dod-model {
+    padding: 1rem;
+    border: 1px solid var(--cx-line);
+    border-radius: 1rem;
+    background: var(--cx-surface);
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+  .dod-model[hidden],
+  .dod-motor[hidden] {
+    display: none;
+  }
+  .dod-model p {
+    margin: 0;
+  }
+  .dod-model__znacka {
+    color: var(--cx-accent-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .dod-model__nazev {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .dod-model__gen {
+    color: var(--cx-muted);
+    font-weight: 500;
+  }
+  .dod-model__roky {
+    font-variant-numeric: tabular-nums;
+  }
+  .dod-model__pozn {
+    color: var(--cx-muted);
+    font-size: 0.95rem;
+  }
+  .dod-motory {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .dod-motor {
+    border: 1px solid var(--cx-line);
+    border-radius: 1rem;
+    background: var(--cx-surface);
+    scroll-margin-top: 5rem;
+  }
+  .dod-motor[open] {
+    border-color: var(--cx-border);
+  }
+  .dod-motor__souhrn {
+    display: grid;
+    gap: 0.2rem;
+    min-height: 3.5rem;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .dod-motor__souhrn::-webkit-details-marker {
+    display: none;
+  }
+  .dod-motor__souhrn::after {
+    content: "＋";
+    justify-self: end;
+    margin-top: -1.6rem;
+    color: var(--cx-muted);
+  }
+  .dod-motor[open] > .dod-motor__souhrn::after {
+    content: "－";
+  }
+  .dod-motor__nazev {
+    font-weight: 600;
+    padding-right: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .dod-motor__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    color: var(--cx-muted);
+    font-size: 0.92rem;
+  }
+  .dod-motor__obsah {
+    display: grid;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+  }
+  .dod-udaje {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: 0.5rem 1rem;
+    margin: 0;
+  }
+  .dod-udaje dt {
+    color: var(--cx-muted);
+    font-size: 0.85rem;
+  }
+  .dod-udaje dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .dod-blok h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+  }
+  .dod-blok p {
+    margin: 0.25rem 0;
+  }
+  .dod-blok--nedoporucit {
+    padding: 0.75rem 0.9rem;
+    border-left: 4px solid var(--cx-block-fg);
+    border-radius: 0.5rem;
+    background: var(--cx-block-bg);
+    color: var(--cx-block-fg);
+  }
+  .dod-pozor,
+  .dod-myty,
+  .dod-blok--zdroje ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dod-myty li {
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--cx-line);
+  }
+  .dod-myty p {
+    margin: 0.15rem 0;
+  }
+  .dod-blok--zdroje a {
+    overflow-wrap: anywhere;
+  }
+  .dod-sila {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dod-sila--dolozeno {
+    background: var(--cx-ok-bg);
+    color: var(--cx-ok-fg);
+  }
+  .dod-sila--caste-potize {
+    background: var(--cx-warn-bg);
+    color: var(--cx-warn-fg);
+  }
+  .dod-sila--nedolozeno {
+    background: var(--cx-surface2);
+    color: var(--cx-muted);
+  }
+  .dod-sila--blok {
+    background: var(--cx-block-bg);
+    color: var(--cx-block-fg);
+  }
+</style>

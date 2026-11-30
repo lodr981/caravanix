@@ -1,7 +1,7 @@
 ---
 titulek: "Dvě baterie vedle sebe"
-seoTitulek: "Dvě baterie paralelně v obytňáku: jak je správně zapojit – Caravanix"
-popis: "Jak v obytné dodávce zapojit dvě baterie paralelně: stejný typ a stáří, nabití před spojením, křížové zapojení, stejné kabely a pojistka u každé baterie. Proč nekombinovat starou s novou a olovo s lithiem."
+seoTitulek: "Dvě baterie paralelně v obytňáku: zapojení – Caravanix"
+popis: "Jak v obytné dodávce zapojit dvě baterie paralelně: stejný typ a stáří, nabití před spojením, křížové zapojení, stejné kabely a pojistka u každé baterie."
 mytus: "„Starou baterii přidám k nové, kapacita se sečte.“"
 zasada: "Paralelně spojujte jen stejné baterie stejného stáří, před spojením je nabijte na stejné napětí, kabely do systému připojte křížem a každá baterie má na plusu vlastní pojistku."
 karty: [K-LEKCE-0010, K-LEKCE-0034, K-LEKCE-0035, K-LEKCE-0005, K-VODIC-0013, K-LEKCE-0022, K-LEKCE-0019]

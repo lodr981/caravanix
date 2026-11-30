@@ -1,7 +1,7 @@
 ---
 titulek: "Zásuvky z kempu i z měniče?"
 seoTitulek: "Zásuvky 230 V v obytňáku z přípojky i z měniče – Caravanix"
-popis: "Jak mají zásuvky 230 V v obytné dodávce fungovat z přípojky v kempu i z měniče: automatický přepínač, měnič s přednostním zapojením sítě, chránič za měničem a co patří elektrikáři."
+popis: "Jak mají zásuvky 230 V v obytné dodávce fungovat z přípojky v kempu i z měniče: automatický přepínač, měnič s přednostním zapojením sítě."
 mytus: "„Měnič zapojím do stejných zásuvek jako přípojku. Stejně je nepustím najednou.“"
 zasada: "Měnič a přípojka se nesmějí potkat ve stejném rozvodu. Mezi nimi musí být přepínání, které zdroje vždy oddělí, za měničem chránič, který opravdu funguje, a zapojení 230 V patří elektrotechnikovi."
 karty: [K-LEKCE-0044, K-LEKCE-0045, K-LEKCE-0025, K-LEKCE-0024, K-LEKCE-0016, K-LEKCE-0015]

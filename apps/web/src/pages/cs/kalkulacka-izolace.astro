@@ -1,0 +1,42 @@
+---
+// Izolace a kondenzace v dodávce (docs/KALKULACKY_ALFA.md, kapitola S; docs/design/STAVBA.md, oddíly 2 a 4.2).
+// Cesta Stavby, krok Izolace. Pod nástrojem komiks „Proč mi kape ze stropu?“, když jsou hotové všechny obrázky.
+import { getCollection } from "astro:content";
+import { Comic } from "@caravanix/ui";
+import KalkStranka from "../../layouts/KalkStranka.astro";
+import { KalkIzolace } from "../../components/kalk/KalkIzolace.tsx";
+import { komiks } from "../../lib/obrazky.ts";
+import iz from "../../../../../content/cs/izolace.json";
+import alfa from "../../../../../content/cs/kalkulacky-alfa.json";
+
+// Společné texty (sdílení, rozsah polí) z kalkulaček alfy, vlastní texty nástroje z izolace.json.
+const t: Record<string, string> = { ...Object.fromEntries(Object.entries(alfa).filter(([k]) => k.startsWith("spol."))), ...iz.t };
+
+// Příručky k nástroji jen ty, které už existují (žádný mrtvý odkaz).
+const lekce = (await getCollection("lekceCs"))
+  .filter((l) => ["izolace-dodavky", "kondenzace-a-rosny-bod"].includes(l.id))
+  .map((l) => ({ href: `/cs/lekce/${l.id}/`, titulek: l.data.titulek }));
+
+// Bubliny a popisy obrázků: nezlomitelná mezera po jednopísmenných předložkách a spojkách.
+const nb = (s: string) => s.replace(/(?<=^|[\s„(–])([vkszouaiVKSZOUAI]) /g, "$1 ");
+const k = komiks("kondenzace");
+const panely = (k?.panels ?? []).map((p) => ({
+  ...p,
+  width: 1200,
+  height: 800,
+  alt: nb(p.alt),
+  bubbles: p.bubbles.map((b) => ({ ...b, text: nb(b.text) })),
+}));
+---
+
+<KalkStranka prefix="iz" cesta="stavba" texty={iz.t}>
+  <KalkIzolace client:load t={t} priklady={iz.priklady} lekce={lekce} />
+  {
+    k && panely.length > 0 && (
+      <section class="iz-komiks" aria-labelledby="iz-h-komiks">
+        <h2 id="iz-h-komiks">{iz.t["iz.h.komiks"]}</h2>
+        <Comic title={nb(k.title)} label={nb(k.label)} panels={panely} />
+      </section>
+    )
+  }
+</KalkStranka>

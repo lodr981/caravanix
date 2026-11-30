@@ -1,0 +1,16 @@
+{
+  "nazev": "scena-voda",
+  "prompt": "Flat warm illustration in a cozy workshop style, muted earthy palette (sand, olive, dark slate) with copper accent, soft grain texture, simple shapes, plain light warm background, generous empty space, wide landscape format. The same mascot character as always: a small round friendly camper van with a kind face (big round headlights as eyes, gentle smile, rosy cheeks), cream-yellow body, a copper-colored box on its roof, plain grille without any emblem, invented design not resembling any real vehicle; the van is shown in three-quarter side view facing left so that its face and its whole side with the front and rear wheels are visible, medium size about two fifths of the image width, centered, standing on a simple straight horizontal ground line in the lower quarter of the image; the top fifth of the image is calm and empty. The van fills about half of the image width and keeps the classic small van shape: a windshield on top of the front, round headlights as eyes below it, a one-colour cream-yellow body. Scene: a fresh sunny morning at the edge of a calm forest with simple rounded trees and ferns and a pale warm sky; beside the van there is a small forest spring: clear water runs from a short simple spout in a low mossy stone wall into a little stone basin, and a plain water canister stands under the stream being filled; the van smiles happily. No text, no numbers, no people.",
+  "model": "mistral-medium-latest + image_generation (FLUX1.1 [pro] Ultra podle Mistralu)",
+  "datum": "2026-11-30",
+  "vybrana": "v1",
+  "vyrez": "3 : 2, z originálu 1184 × 896 výřez 1184 × 789 od x 0, y 79 (maskot a linie země srovnané mezi políčky), export webp 1200 × 800 a 600 × 400",
+  "original": "docs/design/obrazky-originaly/scena-voda/v1.png",
+  "varianty": [
+    {
+      "soubor": "v1",
+      "zdroj": "odkaz z výsledku image_generation",
+      "vybrana": true
+    }
+  ]
+}

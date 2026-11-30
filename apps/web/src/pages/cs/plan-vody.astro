@@ -1,0 +1,47 @@
+---
+// Plánovač vody (docs/KALKULACKY_ALFA.md, kapitola R; docs/design/STAVBA.md, oddíly 2 a 4.1). Krok Voda cesty Stavba.
+// Komiks „Kam s vodou?“ (content/cs/komiksy.json, klíč voda) přes apps/web/src/lib/obrazky.ts.
+import { existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { getCollection } from "astro:content";
+import { Comic } from "@caravanix/ui";
+import KalkStranka from "../../layouts/KalkStranka.astro";
+import { komiks } from "../../lib/obrazky.ts";
+import { KalkVoda } from "../../components/kalk/KalkVoda.tsx";
+import type { Priklad } from "../../components/kalk/spolecne.tsx";
+import alfa from "../../../../../content/cs/kalkulacky-alfa.json";
+import voda from "../../../../../content/cs/voda.json";
+
+const { priklady, ...texty } = voda as unknown as Record<string, string> & { priklady: Priklad[] };
+// Společné texty kalkulaček (sdílení, posuvníky, jednotky dní) a texty plánovače.
+const t: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(alfa as Record<string, string>).filter(([k]) => k.startsWith("spol.") || k.startsWith("jedn."))),
+  ...texty,
+};
+
+// Komiks jen s obrázky, které při sestavení existují (vybraná varianta z meta.json), jinak se vynechá.
+const komiksVoda = komiks("voda");
+
+// Příručky kroku Voda, které už jsou hotové (píší se souběžně).
+const LEKCE = ["voda-v-dodavce", "cisteni-a-dezinfekce-vody", "zazimovani-vody"];
+const lekce = (await getCollection("lekceCs"))
+  .filter((l) => LEKCE.includes(l.id))
+  .sort((a, b) => LEKCE.indexOf(a.id) - LEKCE.indexOf(b.id))
+  .map((l) => ({ id: l.id, titulek: l.data.titulek }));
+
+// „Do hmotnosti“ jen tehdy, když kalkulačka hmotnosti a náprav existuje (žádný mrtvý odkaz).
+const stranky = [resolve(process.cwd(), "src/pages/cs"), resolve(process.cwd(), "apps/web/src/pages/cs")];
+const hmotnost = stranky.some((d) => existsSync(join(d, "hmotnost-a-napravy.astro")) || existsSync(join(d, "hmotnost-a-napravy", "index.astro")));
+---
+
+<KalkStranka prefix="vd" cesta="stavba" texty={texty}>
+  <KalkVoda client:load t={t} priklady={priklady} lekce={lekce} hmotnost={hmotnost} />
+  {
+    komiksVoda && (
+      <section class="vd-komiks" aria-labelledby="vd-h-komiks">
+        <h2 id="vd-h-komiks">{t["vd.komiks"]}</h2>
+        <Comic title={komiksVoda.title} label={komiksVoda.label} panels={komiksVoda.panels} />
+      </section>
+    )
+  }
+</KalkStranka>

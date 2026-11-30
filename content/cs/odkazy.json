@@ -1,0 +1,16 @@
+[
+  { "vzor": "kalkulačk\\p{L}* průřezu", "url": "/cs/kalkulacka-prurezu/" },
+  { "vzor": "kalkulačk\\p{L}* soběstačnosti", "url": "/cs/kalkulacka-sobestacnosti/" },
+  { "vzor": "kalkulačk\\p{L}* spotřebičů", "url": "/cs/kalkulacka-spotrebicu/" },
+  { "vzor": "kalkulačk\\p{L}* baterie", "url": "/cs/kalkulacka-baterie/" },
+  { "vzor": "kalkulačk\\p{L}* (?:soláru|solárních panelů)", "url": "/cs/kalkulacka-solaru/" },
+  { "vzor": "kalkulačk\\p{L}* boosteru", "url": "/cs/kalkulacka-boosteru/" },
+  { "vzor": "kalkulačk\\p{L}* měniče", "url": "/cs/kalkulacka-menice/" },
+  { "vzor": "kalkulačk\\p{L}* izolace", "url": "/cs/kalkulacka-izolace/" },
+  { "vzor": "kalkulačk\\p{L}* hmotnosti", "url": "/cs/hmotnost-a-napravy/" },
+  { "vzor": "plánovač\\p{L}* vody", "url": "/cs/plan-vody/" },
+  { "vzor": "průvodc\\p{L}* zapojením", "url": "/cs/zapojeni/" },
+  { "vzor": "katalog\\p{L}* dodávek", "url": "/cs/dodavky/" },
+  { "vzor": "katalog\\p{L}* spotřebičů", "url": "/cs/spotrebice/" },
+  { "vzor": "časté otázky|častých otázkách|častých otázek", "url": "/cs/otazky/" }
+]

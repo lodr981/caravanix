@@ -7,6 +7,7 @@ import { projektR1 } from "@caravanix/data";
 import { ZiveSchema } from "../../components/ZiveSchema.tsx";
 import t from "../../../../../content/cs/schema.json";
 import ka from "../../../../../content/cs/kalkulacky-alfa.json";
+import { odkazyHtml } from "../../lib/odkazy.ts";
 ---
 
 <Zaklad title={t.title} description={t.description} noindex>
@@ -24,8 +25,8 @@ import ka from "../../../../../content/cs/kalkulacky-alfa.json";
   </section>
   <section class="cx-wrap sch-dole">
     <h2>{t["dole.h2"]}</h2>
-    <p>{t["dole.text"]}</p>
-    <p class="cx-muted">{projektR1.poznamka}</p>
+    <p set:html={odkazyHtml(t["dole.text"], Astro.url.pathname)} />
+    <p class="cx-muted" set:html={odkazyHtml(projektR1.poznamka, Astro.url.pathname)} />
     <a class="cx-btn cx-btn--secondary" href="/cs/kalkulacka-prurezu/">
       <span>{t["dole.odkaz"]}</span>
       <IconArrowRight className="cx-icon" />

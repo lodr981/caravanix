@@ -1,7 +1,7 @@
 ---
 titulek: "Mínus přes kostru, nebo kabelem?"
-seoTitulek: "Mínus přes kostru, nebo vlastním kabelem? 12 V v obytňáku – Caravanix"
-popis: "Kdy smí mínus v obytné dodávce vést přes kovovou karoserii a kdy patří vlastní kabel. Proč má mínus stejný průřez jako plus, kam s hlavním mínusem baterie a co znamená volba „přes kostru“ v kalkulačce průřezu."
+seoTitulek: "Mínus přes kostru, nebo vlastním kabelem? – Caravanix"
+popis: "Kdy smí mínus v obytné dodávce vést přes kovovou karoserii a kdy patří vlastní kabel."
 mytus: "„Mínus dám na nejbližší šroub v karoserii, kostra je všude.“"
 zasada: "Mínusem teče stejný proud jako plusem, proto musí být stejně silný; přes kostru veďte jen tam, kde je dobrý kostřicí bod, a hlavní mínus baterie spojte s kostrou jedním kabelem blízko baterie."
 karty: [K-LEKCE-0022, K-LEKCE-0023, K-VODIC-0023, K-VODIC-0013]

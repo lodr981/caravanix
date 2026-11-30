@@ -6,6 +6,7 @@ import { solarMesta } from "@caravanix/data";
 import { BarList, IconBattery, IconBolt, IconPlug, IconSolarPanel, IconSun, ResultCard, SegmentedControl, TankGauge } from "@caravanix/ui";
 import { ChybaVstupu, Cislo, CisloPosuvnik, Hlaska, NBSP, Predpoklady, Priklady, Sdileni, cislo, dnu, fill, fmt, useStavVUrl, useUlozDoCesty, Prevzato, OdkazNaSpotrebice, ctiCestu, type HodnotyCesty, type Texts } from "./spolecne.tsx";
 import { VybavaVozu, nazevRadku, typRadku } from "../vybava/VybavaVozu.tsx";
+import { Odkazy } from "../../lib/odkazy.ts";
 import { PRAZDNA, ctiVybavu, platnaVybava, spotrebaVybavy, ulozVybavu, zPrevzatych, type PolozkaVybavy, type Vybava } from "../vybava/stav.ts";
 
 const cele = (n: number | undefined) => (n === undefined ? undefined : String(Math.round(n)));
@@ -35,7 +36,8 @@ const zeStarehoSeznamu = (sp: RadekSob[]): Vybava => ({
     return { id, k: "vlastni", n: x.n, ks: "1", w: x.w, ac: x.ac, f: "h", h: x.h, hl: x.h, hj: x.h, hz: x.h, po: "1", mi: "10", on: x.on, okr: id };
   }),
 });
-const zeSeznamu = (c: HodnotyCesty): Vybava => ({ sch: null, ok: [], p: zPrevzatych(c.seznam ?? []) });
+const STRANKA = "/cs/kalkulacka-sobestacnosti/";
+const zeSeznamu = (c: HodnotyCesty): Vybava =>({ sch: null, ok: [], p: zPrevzatych(c.seznam ?? []) });
 const VYCHOZI = {
   m: "praha",
   mes: 7 as number,
@@ -168,7 +170,7 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
   useUlozDoCesty({ u: s.u, wh: rezimSp ? spotrebaZeSeznamu?.[sezona] : cislo(s.wh), ahMam: cislo(s.ah), wp: cislo(s.wp) }, aktivni);
   return (
     <div className="kalk">
-      <Prevzato t={t} ukaz={prevzato} text={zdroj === "spotrebice" ? fill(t["sp.prevzatoZeSpotrebicu"], { wh: fmt(cislo(s.wh), 0) }) : undefined} />
+      <Prevzato t={t} ukaz={prevzato} text={zdroj === "spotrebice" ? <Odkazy text={fill(t["sp.prevzatoZeSpotrebicu"], { wh: fmt(cislo(s.wh), 0) })} aktualni={STRANKA} /> : undefined} />
       <Priklady t={t} kalkulacka="sobestacnost" vychozi={VYCHOZI} stav={s} nastav={set} />
       <section className="kalk-blok">
         <h2>{t["sb.h2kde"]}</h2>
@@ -228,7 +230,9 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
           {rezimSp ? null : poSezonach ? (
             <div className="cx-field">
               <p className="cx-label">{t["sb.wh"]}</p>
-              <p>{fill(t["sb.whSezony"], { l: fmt(poSezonach.leto, 0), j: fmt(poSezonach.jaroPodzim, 0), z: fmt(poSezonach.zima, 0) })}</p>
+              <p>
+                <Odkazy text={fill(t["sb.whSezony"], { l: fmt(poSezonach.leto, 0), j: fmt(poSezonach.jaroPodzim, 0), z: fmt(poSezonach.zima, 0) })} aktualni={STRANKA} />
+              </p>
               <button type="button" className="cx-btn cx-btn--quiet" onClick={() => set({ wl: "", wj: "", wz: "" })}>
                 <span>{t["sb.whJedna"]}</span>
               </button>
@@ -397,7 +401,9 @@ export function KalkSobestacnost({ t }: { t: Texts }) {
       ) : (
         <ChybaVstupu t={t} pole={v.pole} />
       )}
-      <p className="cx-hint">{fill(t["sb.predpoklad"], { ztraty: fmt(cislo(s.ztr), 0), vy: fmt(cislo(s.vy), 0) })}</p>
+      <p className="cx-hint">
+        <Odkazy text={fill(t["sb.predpoklad"], { ztraty: fmt(cislo(s.ztr), 0), vy: fmt(cislo(s.vy), 0) })} aktualni={STRANKA} />
+      </p>
       <Sdileni
         t={t}
         karta={

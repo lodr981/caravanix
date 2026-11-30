@@ -1,0 +1,128 @@
+/* Hmotnost a nápravy (docs/design/STAVBA.md, oddíly 2 a 3). Mobil napřed: příklady → výsledek → zadání → kontroly.
+   Od 64 rem dva sloupce: zadání vlevo, výsledek vpravo (lepivý jen při výšce okna od 50 rem), kontroly pod ním. */
+.hm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-6);
+  min-width: 0;
+}
+.hm__priklady,
+.hm__zadani,
+.hm__dal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--cx-space-4);
+  min-width: 0;
+}
+.hm__priklady > p,
+.hm__dal > p {
+  margin: 0;
+}
+.hm__vysledek {
+  min-width: 0;
+}
+.hm__dal h2 {
+  margin: 0;
+}
+.hm__predat {
+  display: grid;
+  gap: var(--cx-space-3);
+}
+.hm__seznam {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cx-space-2);
+}
+.hm__zadani .cx-fold__body > p {
+  margin: 0;
+}
+/* pole řádku věci: hmotnost a počet kusů vedle sebe, když je místo */
+.hm-vec__pole {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--cx-space-4);
+  align-items: start;
+}
+.hm-vec__bylo {
+  display: block;
+  margin-top: 0.15rem;
+}
+.hm .kalk-check {
+  align-items: flex-start;
+}
+.hm .kalk-check input {
+  margin-top: 0.15rem;
+}
+/* stálá výzva k vážení (bez vážení nápravy nespočítáme): ikona + slovo + věta, ne jen barva */
+.hm-vyzva {
+  display: flex;
+  gap: var(--cx-space-3);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--cx-space-3) var(--cx-space-4);
+  border-left: 4px solid var(--cx-border);
+  border-radius: var(--cx-radius-sm);
+  background: var(--cx-surface2);
+}
+.hm-vyzva .cx-icon {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.15rem;
+  color: var(--cx-accent-text);
+}
+.hm-komiks {
+  display: grid;
+  gap: var(--cx-space-4);
+  margin-top: var(--cx-space-8);
+}
+.hm-komiks h2 {
+  margin: 0;
+}
+
+@media (min-width: 64rem) {
+  .hm {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "priklady priklady"
+      "zadani vysledek"
+      "zadani dal";
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--cx-space-7);
+    align-items: start;
+  }
+  .hm__priklady {
+    grid-area: priklady;
+  }
+  .hm__zadani {
+    grid-area: zadani;
+  }
+  .hm__vysledek {
+    grid-area: vysledek;
+  }
+  .hm__dal {
+    grid-area: dal;
+  }
+}
+/* Lepivý výsledek jen na vysokém okně a jen když se celý vejde (data-lepivy nastaví komponenta podle výšky);
+   kontroly pak sedí na konci sloupce, ať je výsledek při posunu nepřekryje. */
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .hm[data-lepivy] {
+    grid-template-rows: auto 1fr auto;
+  }
+  .hm[data-lepivy] .hm__vysledek {
+    position: sticky;
+    top: var(--cx-space-4);
+  }
+  .hm[data-lepivy] .hm__dal {
+    align-self: end;
+  }
+}
+@media print {
+  .hm__vysledek {
+    position: static;
+  }
+}

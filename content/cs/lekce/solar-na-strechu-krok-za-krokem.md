@@ -1,7 +1,7 @@
 ---
 titulek: "Solár na střechu hotového vozu"
 seoTitulek: "Solár na střechu obytňáku krok za krokem – Caravanix"
-popis: "Jak dát solární panel na střechu hotového obytňáku nebo karavanu: výběr panelů a regulátoru MPPT, průchodka střechou, kabely, pojistky, odpojovač a proč regulátor patří k baterii."
+popis: "Jak dát solární panel na střechu hotového obytňáku nebo karavanu: výběr panelů a regulátoru MPPT, průchodka střechou, kabely, pojistky."
 mytus: "„Regulátor dám pod střechu hned k panelům, ať jsou kabely krátké.“"
 zasada: "Regulátor patří k baterii, ne k panelům. Kabel ze střechy vede těsnou průchodkou, mezi panely a regulátorem je odpojovač, mezi regulátorem a baterií pojistka u baterie. Zapojuje se nejdřív baterie, potom panely."
 karty: [K-LEKCE-0048, K-LEKCE-0006, K-LEKCE-0007, K-LEKCE-0008, K-LEKCE-0009, K-LEKCE-0019, K-LEKCE-0042, K-VODIC-0013, K-VODIC-0024, K-VODIC-0021]

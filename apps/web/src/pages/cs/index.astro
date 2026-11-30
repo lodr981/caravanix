@@ -9,6 +9,7 @@ import t from "../../../../../content/cs/web.json";
 import ts from "../../../../../content/cs/schema.json";
 import tr from "../../../../../content/cs/rez-dodavkou.json";
 import tc from "../../../../../content/cs/cesta.json";
+import tcs from "../../../../../content/cs/cesta-stavba.json";
 import tz from "../../../../../content/cs/zapojeni.json";
 import to from "../../../../../content/cs/obytnak.json";
 import { RezDodavkou } from "../../components/RezDodavkou.tsx";
@@ -41,7 +42,7 @@ const HlavniIkona = IKONY[hlavni.href] ?? IconVan;
 const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | undefined;
 ---
 
-<Zaklad title={t["home.title"]} description={t["home.lead"]} noindex>
+<Zaklad title={t["home.seoTitle"]} description={t["home.lead"]} noindex jsonLd={[{ "@context": "https://schema.org", "@type": "Organization", name: t["site.name"], url: Astro.site?.href }, { "@context": "https://schema.org", "@type": "WebSite", name: t["site.name"], url: Astro.site?.href, inLanguage: "cs" }]}>
   <section class="cx-wrap uvod">
     <Notice kind="warn" word={t["home.draftWord"]}>
       <p>{t["home.draftText"]}</p>
@@ -99,8 +100,29 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
       }
     </ol>
   </section>
+  <section class="cx-wrap postup postup--stavba" id="stavba" aria-labelledby="stavba-h">
+    <h2 id="stavba-h">{t["home.stavba.h2"]}</h2>
+    <p class="cx-lead cx-muted">{t["home.stavba.lead"]}</p>
+    <ol class="postup__kroky">
+      {
+        tcs.kroky.map((k, i) => (
+          <li>
+            <a class="postup__krok" href={k.href}>
+              <span class="postup__cislo">{i + 1}</span>
+              <span class="postup__text">
+                <strong>{k.nazev}</strong>
+                <span class="cx-muted">{k.otazka}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p><a class="cx-btn cx-btn--secondary" href="/cs/stavba/"><span>{t["home.stavba.tlacitko"]}</span><IconArrowRight className="cx-icon" /></a></p>
+  </section>
   <section class="cx-wrap kalkulacky" id="kalkulacky">
     <h2>{t["home.calcH2"]}</h2>
+    <h3 class="kalkulacky__skupina">{t["home.kalkElektrina"]}</h3>
     <article class="hlavni">
       <div class="hlavni__text">
         {stitek && <p class="hlavni__stitek">{stitek}</p>}
@@ -169,23 +191,56 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
         </a>
       </article>
     </div>
+    <h3 class="kalkulacky__skupina">{t["home.kalkStavbaH"]}</h3>
+    <div class="karty">
+      {
+        (t["home.kalkStavba"] as { href: string; nazev: string; text: string; tlacitko: string }[]).map((k) => (
+          <article class="karta">
+            <h3 class="karta__nazev">
+              <span class="ikona">
+                <IconVan className="cx-icon" />
+              </span>
+              <span>{k.nazev}</span>
+            </h3>
+            <p>{k.text}</p>
+            <a class="cx-btn cx-btn--secondary" href={k.href}>
+              <span>{k.tlacitko}</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
   </section>
   <section class="cx-wrap prirucka" id="prirucka">
     <h2>{t["home.lekceH2"]}</h2>
-    <ul class="cx-linklist">
-      {
-        lekce.map((l) => (
-          <li>
-            <a class="cx-linklist__link" href={`/cs/lekce/${l.id}/`}>{l.data.titulek}</a>
-            <p class="cx-linklist__text">{l.data.zasada}</p>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      (["elektrina", "stavba"] as const).map((tema) => (
+        <>
+          <h3 class="kalkulacky__skupina">{t[tema === "elektrina" ? "home.lekceElektrina" : "home.lekceStavba"]}</h3>
+          <ul class="cx-linklist">
+            {lekce
+              .filter((l) => l.data.tema === tema)
+              .map((l) => (
+                <li>
+                  <a class="cx-linklist__link" href={`/cs/lekce/${l.id}/`}>{l.data.titulek}</a>
+                  <p class="cx-linklist__text">{l.data.zasada}</p>
+                </li>
+              ))}
+          </ul>
+        </>
+      ))
+    }
   </section>
 </Zaklad>
 
 <style>
+  .kalkulacky__skupina {
+    margin: var(--cx-space-6) 0 var(--cx-space-3);
+    font-size: 1.25rem;
+  }
+  .postup--stavba {
+    border-top: 1px solid var(--cx-line);
+  }
   .postup {
     padding-block: var(--cx-space-7);
     display: grid;

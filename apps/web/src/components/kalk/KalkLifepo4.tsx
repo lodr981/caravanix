@@ -8,6 +8,7 @@ const IKONA_DRUHU = { blok: IconBlock, varovani: IconWarn, ok: IconOk, info: Ico
 import type { ReactNode } from "react";
 import { ChybaVstupu, Cislo, CisloPosuvnik, NBSP, Prevzato, Sdileni, cislo, fill, fmt, useStavVUrl, type Texts } from "./spolecne.tsx";
 import "../Kontroly.css";
+import { Odkazy } from "../../lib/odkazy.ts";
 
 const cele = (n: number | undefined) => (n === undefined ? undefined : String(Math.round(n)));
 const VYCHOZI = {
@@ -120,7 +121,7 @@ export function KalkLifepo4({ t }: { t: Texts }) {
           <Cislo label={t["lf.dn"]} unit="A" value={s.dn} onChange={(dn) => set({ dn })} min={1} max={2000} chyba={t["spol.rozsah"]!} />
           <Cislo label={t["lf.dt"]} unit="A" value={s.dt} onChange={(dt) => set({ dt })} min={1} max={2000} chyba={t["spol.rozsah"]!} />
           <Cislo label={t["lf.dm"]} unit="°C" value={s.dm} onChange={(dm) => set({ dm })} min={-40} max={30} chyba={t["spol.rozsah"]!} />
-          <Cislo label={t["lf.od"]} unit="A" value={s.od} onChange={(od) => set({ od })} min={0} max={2000} chyba={t["spol.rozsah"]!} hint={t["lf.odHint"]} />
+          <Cislo label={t["lf.od"]} unit="A" value={s.od} onChange={(od) => set({ od })} min={0} max={2000} chyba={t["spol.rozsah"]!} hint={<Odkazy text={t["lf.odHint"]} aktualni="/cs/nastaveni-lifepo4/" />} />
         </div>
       </section>
 

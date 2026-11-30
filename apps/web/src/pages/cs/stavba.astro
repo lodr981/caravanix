@@ -1,0 +1,114 @@
+---
+// Rozcestník Stavba vozu (docs/design/STAVBA.md, oddíl 1): kroky cesty Stavby jako velké karty, příručky Stavby,
+// odkaz zpět na Elektřinu. Scéna dílny, jakmile ji ilustrátor dodá (apps/web/public/obrazky/scena-dilna/).
+import Zaklad from "../../layouts/Zaklad.astro";
+import { IconArrowRight } from "@caravanix/ui";
+import { getCollection } from "astro:content";
+import t from "../../../../../content/cs/stavba.json";
+import c from "../../../../../content/cs/cesta-stavba.json";
+import { obrazek } from "../../lib/obrazky.ts";
+
+const lekce = (await getCollection("lekceCs")).filter((l) => l.data.tema === "stavba").sort((a, b) => a.data.poradi - b.data.poradi);
+const scena = obrazek("scena-dilna");
+---
+
+<Zaklad title={t.title} description={t.description} noindex>
+  <section class="cx-wrap stavba">
+    {scena && (
+      <picture class="stavba__scena">
+        <img src={scena.src} srcset={`${scena.srcSmall} 600w, ${scena.src} 1200w`} sizes="(min-width: 64rem) 60rem, 100vw" alt={t.scenaAlt} width={scena.width} height={scena.height} loading="eager" />
+      </picture>
+    )}
+    <h1>{t.h1}</h1>
+    <p class="cx-lead cx-muted">{t.lead}</p>
+
+    <h2>{t["kroky.h2"]}</h2>
+    <ol class="stavba__kroky">
+      {c.kroky.map((k, i) => (
+        <li>
+          <a class="stavba__krok" href={k.href}>
+            <span class="stavba__cislo" aria-hidden="true">{i + 1}</span>
+            <span class="stavba__text">
+              <strong>{k.nazev}</strong>
+              <span class="cx-muted">{k.otazka}</span>
+            </span>
+            <IconArrowRight className="cx-icon stavba__sipka" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    {lekce.length > 0 && (
+      <>
+        <h2>{t["lekce.h2"]}</h2>
+        <ul class="cx-linklist">
+          {lekce.map((l) => (
+            <li><a class="cx-linklist__link" href={`/cs/lekce/${l.id}/`}>{l.data.titulek}</a></li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    <p class="stavba__elektrina"><a href="/cs/#postup">{t.elektrina}</a></p>
+  </section>
+</Zaklad>
+
+<style>
+  .stavba {
+    padding-block: 1.5rem 4rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .stavba__scena img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.25rem;
+    display: block;
+  }
+  .stavba__kroky {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stavba__krok {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    min-height: 5rem;
+    padding: 1rem;
+    border: 1px solid var(--cx-line);
+    border-radius: 1rem;
+    background: var(--cx-surface);
+    color: var(--cx-text);
+    text-decoration: none;
+    box-shadow: var(--cx-shadow-sm);
+  }
+  .stavba__krok:hover {
+    border-color: var(--cx-border);
+  }
+  .stavba__krok:focus-visible {
+    outline: 3px solid var(--cx-focus);
+    outline-offset: 2px;
+  }
+  .stavba__cislo {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--cx-copper-soft);
+    color: var(--cx-accent-text);
+    font-weight: 700;
+  }
+  .stavba__text {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .stavba__sipka {
+    color: var(--cx-accent-text);
+  }
+</style>

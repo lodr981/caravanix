@@ -1,7 +1,7 @@
 ---
 titulek: "LiFePO4: nastavení nabíjení, komprese článků a podvody"
-seoTitulek: "Nastavení nabíjení LiFePO4, komprese článků a falešná kapacita – Caravanix"
-popis: "Jaké napětí absorpce a floatu nastavit v nabíječích lithiové baterie, proč vypnout teplotní kompenzaci, jak hlídat mráz a vyvažování, co říká výrobce článků o kompresi a jak poznat baterii s menší kapacitou, než slibuje štítek."
+seoTitulek: "Nastavení LiFePO4: nabíjení, komprese, kapacita – Caravanix"
+popis: "Jaké napětí absorpce a floatu nastavit v nabíječích lithiové baterie, proč vypnout teplotní kompenzaci, jak hlídat mráz a vyvažování."
 mytus: "„Lithium je lithium. Nabiju ho čímkoli a štítek nelže.“"
 zasada: "Každý nabíječ nastavte podle návodu baterie a teplotní kompenzaci vypněte, nabíjení v chladu blokuje BMS, jednou za měsíc nechte baterii dojet do plna, z alternátoru nabíjejte jen přes booster a kapacitu ověřte měřením."
 karty: [K-LFP-0001, K-LFP-0002, K-LFP-0003, K-LFP-0004, K-LFP-0005, K-LFP-0006, K-LFP-0007, K-LFP-0008, K-LFP-0009, K-LFP-0010, K-LFP-0011, K-LFP-0012, K-LEKCE-0002, K-LEKCE-0003]

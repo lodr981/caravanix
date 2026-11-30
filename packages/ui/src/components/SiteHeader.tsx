@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { IconMoon, IconSun, Logo } from "../icons.tsx";
+import { IconMoon, IconSun } from "../icons.tsx";
 import { THEME_TOGGLE_ATTR } from "../theme.ts";
+import { Logo } from "./Logo.tsx";
 
 export type ThemeToggleProps = {
   /** Text tlačítka ve světlém režimu (přepne na tmavý), např. „Tmavý režim“. */
@@ -32,7 +33,7 @@ export function ThemeToggle({ toDark, toLight }: ThemeToggleProps) {
 export type NavItem = { href: string; label: ReactNode; current?: boolean };
 
 export type SiteHeaderProps = {
-  /** Název webu (slovní značka). */
+  /** Název webu. Viditelně ho nese logo (značka se slovem), text zůstává pro čtečky, když chybí `brandLabel`. */
   brand: ReactNode;
   brandHref: string;
   /** Přístupný název odkazu na úvod, např. „Caravanix, úvodní stránka“. */
@@ -57,8 +58,8 @@ export function SiteHeader({ brand, brandHref, brandLabel, nav, navLabel, theme,
       ) : null}
       <div className="cx-wrap cx-header__inner">
         <a className="cx-brand" href={brandHref} aria-label={brandLabel}>
-          <Logo className="cx-brand__mark" />
-          <span className="cx-brand__name">{brand}</span>
+          <Logo variant="full" className="cx-brand__logo" />
+          <span className="cx-visually-hidden">{brand}</span>
         </a>
         {nav?.length ? (
           <nav className="cx-nav" aria-label={navLabel}>

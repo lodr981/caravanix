@@ -4,6 +4,7 @@
 import { nabitiZJizdy, type Soustava } from "@caravanix/engine";
 import { BarList, IconBattery, IconBolt, ResultCard, SegmentedControl, TankGauge } from "@caravanix/ui";
 import { ChybaVstupu, Cislo, CisloPosuvnik, Hlaska, Priklady, NBSP, Sdileni, cislo, fill, fmt, useStavVUrl, useUlozDoCesty, Prevzato, type Texts } from "./spolecne.tsx";
+import { Odkazy } from "../../lib/odkazy.ts";
 
 /** Průměrný podíl jmenovitého proudu do 90 % nabití podle stylu jízdy (rozsah karty K-BOOST-0001: 0,5–0,9). */
 const KOEFICIENT = { dalnice: 0.85, smisene: 0.7, mesto: 0.5 } as const;
@@ -74,7 +75,7 @@ export function KalkBooster({ t }: { t: Texts }) {
         />
         <Cislo label={t["bo.alt"]} unit="A" value={s.alt} onChange={(alt) => set({ alt })} min={20} max={500} chyba={t["spol.rozsah"]!} hint={t["bo.altHint"]} />
         <Cislo label={t["bo.mx"]} unit="A" value={s.mx} onChange={(mx) => set({ mx })} min={1} max={1000} chyba={t["spol.rozsah"]!} hint={t["bo.mxHint"]} />
-        <Cislo label={t["bo.wh"]} unit="Wh" value={s.wh} onChange={(wh) => set({ wh })} min={1} max={50000} chyba={t["spol.rozsah"]!} hint={t["bo.whHint"]} />
+        <Cislo label={t["bo.wh"]} unit="Wh" value={s.wh} onChange={(wh) => set({ wh })} min={1} max={50000} chyba={t["spol.rozsah"]!} hint={<Odkazy text={t["bo.whHint"]} aktualni="/cs/kalkulacka-boosteru/" />} />
         <label className="kalk-check">
           <input type="checkbox" checked={s.zn} onChange={(e) => set({ zn: e.target.checked })} />
           <span>{t["bo.znamStav"]}</span>

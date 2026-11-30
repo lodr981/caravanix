@@ -79,3 +79,10 @@ Tento soubor mění jen Radek. Agenti ho čtou a řídí se jím.
 | 2026-11-29 | Dílny a stavitelé: zatím nic (ani článek, ani seznam firem). |
 | 2026-11-29 | LiFePO4: žádný návod na sestavení baterie z článků; místo něj postup nastavení nabíječů a BMS, komprese článků, podvody a falešné parametry, na co nezapomenout. Výchozí absorpce 4S 14,2 V (Victron) s odkazem na datasheet (Radek bez námitky k doporučení). |
 | 2026-11-29 | Plyn: zatím nic; web píše jen „instalaci a revizi dělá oprávněná osoba“. |
+| 2026-11-30 | Radek: „pokračovat vlnou 2 a vše schvaluji“ – schválených 6 karet K-LFP třídy A (0001, 0003, 0004, 0010, 0011, 0012). |
+| 2026-11-30 | Radek: vlna 2 navíc s izolací a kondenzací (přesunuto z vlny 3) „z mnoha zdrojů co a jak“ a s vodou: čistá a odpadní voda, čištění okruhu, co správně přidávat. Pořadí vlny 2 (mistr): A) izolace a kondenzace, voda, hmotnost a nápravy; B) pořadí stavby a „Než zavřete stěnu“, složka pro zkušebnu. Výdrž plynu do zásobníku (plyn zatím nic, 29. 11.). |
+| 2026-11-30 | Radek: „vyhledávač s našeptávačem nad obsahem, hodně chytře, a nezapomenout na SEO“ – součást vlny 2. |
+| 2026-11-30 | Radek: katalog dodávek 2006–2026 (Citroën, Fiat, Peugeot, VW, Mercedes, Renault): motorizace, co nedoporučit, servisní intervaly, oleje, rozvody, na co pozor, mýty z fór – součást vlny 2. |
+| 2026-11-30 | Radek: „až bude vše připravené, vše, co doporučíš, bude OK a můžeš vše publikovat; v designu se zaměř na mobily a oživ to víc obrázky, ilustracemi a třeba komiksem“. Platí jako souhlas s doporučeními vlny 2 a s pushem a nasazením po dokončení a kontrolách. Karty třídy A schvaluje Radek výslovně v `docs/karty/KE_SCHVALENI.md` (oddíl Vlna 2). |
+| 2026-11-30 | Radek: „rozpočet asi je“ (obrázky Mistral). Mistr: pro vlnu 2 nejvýš 20 vygenerovaných obrázků (scény, ilustrace, políčka komiksu bez textu; bubliny přes HTML z `content/cs`). |
+| 2026-11-30 | Radek: „po dokončení pusť revizi projektu očima starého stavitele, soustřeď se na UI, obsahovou správnost a použitelnost, závady následně oprav a publikuj“. |

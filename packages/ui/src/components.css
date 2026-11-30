@@ -723,17 +723,29 @@
 .cx-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
   min-height: var(--cx-tap);
   color: var(--cx-text);
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: -0.01em;
 }
-.cx-brand__mark {
-  width: 1.7rem;
-  height: 1.7rem;
+/* logo (značka se slovem): na 360 px se vejde vedle přepínače režimu, od 416 px větší */
+.cx-brand__logo {
+  display: block;
+  height: 1rem;
+  width: auto;
+}
+@media (min-width: 26rem) {
+  .cx-brand__logo {
+    height: 1.3rem;
+  }
+}
+/* na jedné řádce s navigací: účaří slova na účaří odkazů a víc vzduchu před navigací */
+@media (min-width: 56rem) {
+  .cx-brand {
+    margin-inline-end: var(--cx-space-4);
+  }
+  .cx-brand__logo {
+    margin-bottom: 0.25rem;
+  }
 }
 .cx-header__tools {
   margin-left: auto;
@@ -908,9 +920,11 @@
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.cx-share__mark {
-  width: 1.5rem;
-  height: 1.5rem;
+.cx-share__logo {
+  --cx-logo-accent: var(--cx-display-accent);
+  display: block;
+  height: 1.15rem;
+  width: auto;
 }
 .cx-share__title {
   margin: 0.25rem 0 0;
@@ -2019,5 +2033,1279 @@ button.cx-slot:focus-visible {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- boční pohled: hmotnost a nápravy */
+/* Podpisový prvek stránky Hmotnost a nápravy (docs/design/STAVBA.md). V SVG není text; hodnoty nad kresbou
+   a značky položek pod ní jsou HTML, takže písmo nikdy neklesne pod 15 px. Tahy mají pevnou šířku v px. */
+.cx-axv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-3);
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+.cx-axv p {
+  margin: 0;
+}
+.cx-axv__readouts {
+  display: grid;
+}
+.cx-axv__readout {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.1rem;
+  width: var(--cx-axv-w);
+  margin-inline-start: var(--cx-axv-m);
+  text-align: center;
+}
+.cx-axv .cx-axv__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--cx-radius-pill);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.cx-axv__state .cx-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.cx-axv__readout--ok .cx-axv__state {
+  background: var(--cx-ok-bg);
+  color: var(--cx-ok-fg);
+}
+.cx-axv__readout--warn .cx-axv__state {
+  background: var(--cx-warn-bg);
+  color: var(--cx-warn-fg);
+}
+.cx-axv__readout--block .cx-axv__state {
+  background: var(--cx-block-bg);
+  color: var(--cx-block-fg);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.cx-axv__readout--info .cx-axv__state {
+  background: var(--cx-surface2);
+  color: var(--cx-text);
+}
+.cx-axv__axlename {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cx-axv__value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+/* 360 px: dvě hodnoty vedle sebe nad nápravami, číslo o stupeň menší, ať se vejde do 40 % šířky. */
+@container (max-width: 24rem) {
+  .cx-axv__value {
+    font-size: 1.2rem;
+  }
+}
+.cx-axv__detail {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+  line-height: 1.35;
+}
+/* Nápravy blízko u sebe, úzký rámeček nebo zvětšení 200 %: hodnoty pod sebou. */
+.cx-axv__readouts--stack {
+  gap: var(--cx-space-3);
+}
+.cx-axv__readouts--stack .cx-axv__readout {
+  grid-area: auto;
+  width: auto;
+  margin: 0;
+  justify-items: start;
+  text-align: start;
+}
+@container (max-width: 15rem) {
+  /* Při 200 % se značky do šířky nevejdou: zůstanou špendlíky v kresbě a seznam pod ní. */
+  .cx-axv__track {
+    display: none;
+  }
+  .cx-axv__readouts {
+    gap: var(--cx-space-3);
+  }
+  .cx-axv__readouts .cx-axv__readout {
+    grid-area: auto;
+    width: auto;
+    margin: 0;
+    justify-items: start;
+    text-align: start;
+  }
+}
+
+.cx-axv__frame {
+  min-width: 0;
+}
+.cx-axv__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cx-axv__svg * {
+  vector-effect: non-scaling-stroke;
+}
+.cx-axv__ground {
+  stroke: var(--cx-border);
+  stroke-width: 2px;
+}
+.cx-axv__body {
+  fill: var(--cx-surface);
+  stroke: var(--cx-text);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+.cx-axv__glass {
+  fill: var(--cx-surface2);
+  stroke: var(--cx-border);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+.cx-axv__floor {
+  stroke: var(--cx-border);
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+}
+/* Pneumatika tmavá v obou režimech (plocha displeje), obrys barvou textu. */
+.cx-axv__wheel circle {
+  fill: var(--cx-display-bg);
+  stroke: var(--cx-text);
+  stroke-width: 2px;
+}
+.cx-axv__wheel .cx-axv__hub {
+  fill: var(--cx-border);
+  stroke-width: 1.5px;
+}
+.cx-axv__axle {
+  stroke: var(--cx-border);
+  stroke-width: 1.5px;
+  stroke-dasharray: 2 4;
+}
+.cx-axv__room {
+  fill: none;
+  stroke: var(--cx-border);
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+}
+.cx-axv__base {
+  fill: var(--cx-muted);
+}
+/* Měděný díl odděluje od šedého mezera barvou plochy (tvar, ne jen barva). */
+.cx-axv__added {
+  fill: var(--cx-copper);
+  stroke: var(--cx-surface);
+  stroke-width: 2px;
+}
+.cx-axv__relief {
+  fill: none;
+  stroke: var(--cx-copper);
+  stroke-width: 2px;
+  stroke-dasharray: 4 3;
+}
+.cx-axv__over {
+  stroke: var(--cx-block-fg);
+  stroke-width: 2px;
+}
+.cx-axv__over-bg {
+  fill: var(--cx-block-bg);
+}
+.cx-axv__over-fg {
+  fill: var(--cx-block-fg);
+}
+.cx-axv__break {
+  fill: none;
+  stroke: var(--cx-surface);
+  stroke-width: 3px;
+}
+.cx-axv__limit {
+  stroke: var(--cx-text);
+  stroke-width: 3px;
+  stroke-linecap: round;
+}
+.cx-axv__limit--over {
+  stroke: var(--cx-block-fg);
+}
+.cx-axv__colbase {
+  stroke: var(--cx-border);
+  stroke-width: 2px;
+}
+.cx-axv__col rect {
+  transition:
+    y var(--cx-motion-base) var(--cx-ease),
+    height var(--cx-motion-base) var(--cx-ease);
+}
+.cx-axv__pin {
+  transition: transform var(--cx-motion-base) var(--cx-ease);
+}
+.cx-axv__stem {
+  stroke: var(--cx-copper);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+}
+.cx-axv__lead {
+  stroke: var(--cx-copper);
+  stroke-width: 1.5px;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+.cx-axv__head {
+  fill: var(--cx-copper);
+  stroke: var(--cx-surface);
+  stroke-width: 1.5px;
+}
+.cx-axv__pin--active .cx-axv__stem {
+  stroke: var(--cx-accent);
+  stroke-width: 4px;
+}
+.cx-axv__pin--active .cx-axv__head {
+  fill: var(--cx-accent);
+}
+
+/* Značky položek pod kresbou: kolečko s ikonou nebo číslem v místě polohy, bližší položky v další řadě. */
+.cx-axv__track {
+  position: relative;
+  height: calc(var(--cx-axv-lanes, 1) * 2.6rem + 0.4rem);
+}
+.cx-axv__mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--cx-copper);
+  border-radius: 50%;
+  background: var(--cx-copper-soft);
+  color: var(--cx-text);
+  font-size: var(--cx-fs-small);
+  font-weight: 700;
+  line-height: 1;
+}
+.cx-axv__mark svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.cx-axv__track .cx-axv__mark {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1.1rem, var(--cx-axv-x), calc(100% - 1.1rem));
+  top: calc(var(--cx-axv-lane, 0) * 2.6rem + 0.4rem);
+  transform: translateX(-50%);
+  transition: left var(--cx-motion-base) var(--cx-ease);
+}
+.cx-axv__track .cx-axv__mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 100%;
+  left: calc(50% - 1px);
+  height: calc(var(--cx-axv-lane, 0) * 2.6rem + 0.4rem);
+  border-left: 2px dotted var(--cx-copper);
+}
+.cx-axv__mark--active {
+  border-color: var(--cx-accent);
+  background: var(--cx-accent);
+  color: var(--cx-on-accent);
+  box-shadow: 0 0 0 3px var(--cx-surface);
+}
+
+.cx-axv__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+}
+.cx-axv__keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.cx-axv__key {
+  flex: none;
+  width: 1.1rem;
+  height: 0.8rem;
+  border-radius: 2px;
+}
+.cx-axv__key--base {
+  background: var(--cx-muted);
+}
+.cx-axv__key--added {
+  background: var(--cx-copper);
+}
+.cx-axv__key--over {
+  background: repeating-linear-gradient(45deg, var(--cx-block-fg) 0 3px, var(--cx-block-bg) 3px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--cx-block-fg);
+}
+.cx-axv__key--limit {
+  height: 3px;
+  background: var(--cx-text);
+}
+
+.cx-axv__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  gap: var(--cx-space-2) var(--cx-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cx-axv__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.cx-axv__itemtext {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.cx-axv__itemtext b {
+  white-space: nowrap;
+}
+.cx-axv__item--active .cx-axv__itemtext {
+  font-weight: 700;
+}
+.cx-axv__caption {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+}
+
+@media print {
+  .cx-axv {
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cx-axv__track .cx-axv__mark,
+  .cx-axv__pin,
+  .cx-axv__col rect {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- odznak stavu (Stavba: voda, izolace) */
+.cx-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--cx-radius-pill);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.cx-state .cx-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.cx-state--ok {
+  background: var(--cx-ok-bg);
+  color: var(--cx-ok-fg);
+}
+.cx-state--warn {
+  background: var(--cx-warn-bg);
+  color: var(--cx-warn-fg);
+}
+.cx-state--block {
+  background: var(--cx-block-bg);
+  color: var(--cx-block-fg);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.cx-state--info {
+  background: var(--cx-surface2);
+  color: var(--cx-text);
+}
+
+/* ---------------------------------------------------------------- lišta výsledku (mobil) */
+/* Jen na úzkém okně s dost vysokým displejem; od 64 rem a při 200 % (výška pod 34 rem) se nekreslí vůbec. */
+.cx-dock__spacer,
+.cx-dock {
+  display: none;
+}
+@media (max-width: 63.99rem) and (min-height: 34rem) {
+  .cx-dock__spacer {
+    display: block;
+    height: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+  .cx-dock {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.4rem var(--cx-gutter) calc(0.4rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--cx-line);
+    border-left: 6px solid currentColor;
+    background: var(--cx-surface);
+    box-shadow: var(--cx-shadow-md);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform var(--cx-motion-base) var(--cx-ease),
+      visibility 0s linear var(--cx-motion-base);
+  }
+  .cx-dock--shown {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform var(--cx-motion-base) var(--cx-ease),
+      visibility 0s;
+  }
+}
+.cx-dock--ok {
+  color: var(--cx-ok-fg);
+}
+.cx-dock--warn {
+  color: var(--cx-warn-fg);
+}
+.cx-dock--block {
+  color: var(--cx-block-fg);
+}
+.cx-dock--info {
+  color: var(--cx-border);
+}
+.cx-dock__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.5rem;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.3;
+}
+.cx-dock__state .cx-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.cx-dock__word {
+  font-weight: 700;
+}
+.cx-dock__value {
+  color: var(--cx-text);
+  white-space: nowrap;
+}
+.cx-dock__btn {
+  flex: none;
+  padding-inline: 1rem;
+}
+@media print {
+  .cx-dock,
+  .cx-dock__spacer {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- sbalitelný oddíl zadání */
+.cx-fold {
+  min-width: 0;
+  container-type: inline-size;
+  border: 1px solid var(--cx-line);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface);
+}
+.cx-fold__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--cx-tap);
+  padding: 0.75rem 1rem;
+  border-radius: var(--cx-radius-md);
+  list-style: none;
+  cursor: pointer;
+}
+.cx-fold__summary::-webkit-details-marker {
+  display: none;
+}
+.cx-fold__summary:focus-visible {
+  outline: 3px solid var(--cx-focus);
+  outline-offset: 2px;
+}
+.cx-fold__summary:hover .cx-fold__title {
+  color: var(--cx-accent-text);
+}
+.cx-fold__text {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.cx-fold__title {
+  margin: 0;
+  font-size: var(--cx-fs-h3);
+  line-height: 1.25;
+}
+.cx-fold__sum {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+  line-height: 1.4;
+}
+.cx-fold__chevron {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.3rem 0.35rem 0;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--cx-motion-fast) var(--cx-ease);
+}
+.cx-fold[open] > .cx-fold__summary {
+  border-bottom: 1px solid var(--cx-line);
+  border-radius: var(--cx-radius-md) var(--cx-radius-md) 0 0;
+}
+.cx-fold[open] > .cx-fold__summary .cx-fold__chevron {
+  margin-top: 0.3rem;
+  transform: rotate(-135deg);
+}
+.cx-fold__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-4);
+  min-width: 0;
+  padding: 1rem;
+}
+/* Při 200 % má každý pixel cenu: řádky uvnitř oddílu jdou až k okraji, mají vlastní rámeček. */
+@container (max-width: 16rem) {
+  .cx-fold__summary,
+  .cx-fold__body {
+    padding-inline: 0.5rem;
+  }
+  .cx-fold__body {
+    padding-inline: 0;
+  }
+  .cx-fold .cx-row {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------- řádek seznamu */
+.cx-row {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--cx-line);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface);
+  container-type: inline-size;
+}
+.cx-row p {
+  margin: 0;
+}
+.cx-row--open {
+  border-color: var(--cx-border);
+}
+/* Už zvážené: jiná plocha a čárkovaný okraj + slovo stavu (ne jen barva). */
+.cx-row--muted {
+  border-style: dashed;
+  border-color: var(--cx-border);
+  background: var(--cx-surface2);
+}
+.cx-row--muted .cx-row__value {
+  color: var(--cx-muted);
+}
+.cx-row__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.cx-row__leading {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+.cx-row__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--cx-surface2);
+  color: var(--cx-accent-text);
+}
+.cx-row--muted .cx-row__icon {
+  background: var(--cx-surface);
+}
+.cx-row__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.cx-row__text {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.cx-row__title {
+  font-weight: 600;
+  line-height: 1.3;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.cx-row__meta {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+  line-height: 1.4;
+}
+.cx-row__muted {
+  font-size: var(--cx-fs-small);
+  font-weight: 700;
+}
+.cx-row__value {
+  flex: none;
+  max-width: 45%;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: end;
+}
+.cx-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--cx-tap-gap);
+}
+.cx-row__actions .cx-btn {
+  padding-inline: 0.6rem;
+}
+.cx-row__up {
+  transform: rotate(-90deg);
+}
+.cx-row__down {
+  transform: rotate(90deg);
+}
+.cx-row__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-4);
+  min-width: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cx-line);
+}
+@container (max-width: 11rem) {
+  .cx-row__actions .cx-btn {
+    flex: 1 1 100%;
+  }
+}
+@container (max-width: 22rem) {
+  .cx-row__main {
+    flex-wrap: wrap;
+  }
+  .cx-row__value {
+    flex-basis: 100%;
+    max-width: none;
+    padding-inline-start: 3.25rem;
+    text-align: start;
+  }
+  .cx-row__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------------------------------------------------------------- odebráno, vrátit */
+.cx-undo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: 1px dashed var(--cx-border);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface2);
+}
+.cx-undo__text {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- příklady jako čipy (mobil) */
+.cx-examples--compact .cx-examples__list {
+  display: flex;
+  flex-wrap: wrap;
+}
+.cx-examples--compact .cx-example {
+  align-items: center;
+  width: auto;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--cx-radius-pill);
+}
+.cx-examples--compact .cx-example--active {
+  padding: calc(0.55rem - 1px) calc(1.05rem - 1px);
+}
+.cx-examples--compact .cx-example__icon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+.cx-examples--compact .cx-example__icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.cx-examples__desc {
+  margin: 0;
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+}
+
+/* ---------------------------------------------------------------- komiks */
+.cx-comic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-4);
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+.cx-comic__title {
+  font-size: var(--cx-fs-h3);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.cx-comic__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 30rem) {
+  .cx-comic__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cx-space-5) var(--cx-space-4);
+  }
+}
+@container (min-width: 54rem) {
+  .cx-comic__panels {
+    grid-template-columns: repeat(var(--cx-comic-n, 4), minmax(0, 1fr));
+  }
+}
+.cx-comic__panel {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.cx-comic__art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: 2px solid var(--cx-text);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface2);
+}
+.cx-comic__art img,
+.cx-comic__art > [role="img"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cx-comic__num {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  border: 2px solid var(--cx-text);
+  border-radius: 50%;
+  background: var(--cx-surface);
+  color: var(--cx-text);
+  font-size: var(--cx-fs-small);
+  font-weight: 700;
+}
+.cx-comic__bubble {
+  position: relative;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--cx-text);
+  border-radius: 1.1rem;
+  background: var(--cx-surface);
+  color: var(--cx-text);
+  line-height: 1.45;
+}
+/* Ocásek bubliny míří nahoru do obrázku (obrys a výplň dvěma trojúhelníky). */
+.cx-comic__bubble--speech::before,
+.cx-comic__bubble--speech::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  border-style: solid;
+  border-color: transparent;
+}
+.cx-comic__bubble--speech::before {
+  left: 1.5rem;
+  border-width: 0 0.6rem 0.7rem;
+  border-bottom-color: var(--cx-text);
+}
+.cx-comic__bubble--speech::after {
+  left: calc(1.5rem + 3px);
+  margin-bottom: -3px;
+  border-width: 0 calc(0.6rem - 3px) calc(0.7rem - 3px);
+  border-bottom-color: var(--cx-surface);
+}
+.cx-comic__bubble--caption {
+  border-color: var(--cx-line);
+  border-radius: var(--cx-radius-sm);
+  background: var(--cx-surface2);
+}
+.cx-comic__who {
+  display: block;
+  color: var(--cx-accent-text);
+  font-size: var(--cx-fs-small);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- plánovač vody: nádrže a dny */
+.cx-wd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-4);
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+.cx-wd p {
+  margin: 0;
+}
+.cx-wd__tanks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: var(--cx-space-4);
+}
+.cx-wd__tank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.cx-wd__vessel {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 3.4rem;
+  height: 5.6rem;
+  border: 2.5px solid var(--cx-text);
+  border-radius: 0.55rem 0.55rem 0.8rem 0.8rem;
+  background: var(--cx-surface);
+}
+.cx-wd__fill {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--cx-wd-l, 0) * 100%);
+  transition: height var(--cx-motion-base) var(--cx-ease);
+}
+.cx-wd__tank--clean .cx-wd__fill {
+  background: var(--cx-water);
+}
+.cx-wd__tank--grey .cx-wd__fill,
+.cx-wd__bar--grey,
+.cx-wd__key--grey {
+  background: repeating-linear-gradient(45deg, var(--cx-muted) 0 3px, var(--cx-surface2) 3px 7px);
+  box-shadow: inset 0 0 0 1.5px var(--cx-muted);
+}
+.cx-wd__tanktext {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.cx-wd__tanktext .cx-state {
+  margin-bottom: 0.2rem;
+}
+.cx-wd__tankname {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cx-wd__value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.cx-wd__detail,
+.cx-wd__eventstext,
+.cx-wd__caption {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+  line-height: 1.4;
+}
+.cx-wd__eventstext {
+  color: var(--cx-text);
+}
+.cx-wd__daystitle {
+  font-weight: 600;
+}
+/* Pás dnů: 7 sloupců, takže řádek je týden; při 200 % 4 sloupce, ať se značky vejdou. */
+.cx-wd__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.75rem 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (max-width: 12rem) {
+  .cx-wd__days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.cx-wd__day {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.cx-wd__events {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2px;
+  height: calc(2.5rem + 2px);
+}
+.cx-wd__ev {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+}
+.cx-wd__ev .cx-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.cx-wd__ev--refill {
+  background: var(--cx-water);
+  color: var(--cx-surface);
+}
+.cx-wd__ev--empty {
+  border: 1.5px solid var(--cx-muted);
+  background: var(--cx-surface2);
+  color: var(--cx-text);
+}
+.cx-wd__ev--empty .cx-icon {
+  transform: rotate(90deg);
+}
+.cx-wd__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 100%;
+  max-width: 2.6rem;
+  height: 3.6rem;
+  padding: 0 2px;
+  border-bottom: 2px solid var(--cx-border);
+}
+.cx-wd__bar {
+  flex: 1;
+  height: calc(var(--cx-wd-l, 0) * 100%);
+  border-radius: 3px 3px 0 0;
+  transition: height var(--cx-motion-base) var(--cx-ease);
+}
+.cx-wd__bar--clean,
+.cx-wd__key--clean {
+  background: var(--cx-water);
+}
+.cx-wd__daylabel {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+  line-height: 1.2;
+}
+
+/* ---------------------------------------------------------------- řez stěnou */
+.cx-wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-3);
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+.cx-wall p {
+  margin: 0;
+}
+.cx-wall__readouts {
+  display: grid;
+  gap: 0.6rem;
+}
+.cx-wall__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+}
+.cx-wall__values > div {
+  display: grid;
+}
+.cx-wall__values dt {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+}
+.cx-wall__values dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cx-wall__frame {
+  position: relative;
+  min-width: 0;
+}
+.cx-wall__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cx-wall__svg * {
+  vector-effect: non-scaling-stroke;
+}
+.cx-wall__air {
+  fill: none;
+}
+.cx-wall__layer {
+  stroke: var(--cx-border);
+  stroke-width: 1px;
+}
+.cx-wall__layer--metal {
+  fill: var(--cx-text);
+}
+.cx-wall__layer--barrier {
+  fill: var(--cx-accent);
+}
+.cx-wall__layer--air {
+  fill: var(--cx-surface);
+  stroke-dasharray: 4 4;
+}
+.cx-wall__layer--other {
+  fill: var(--cx-surface2);
+}
+.cx-wall__ins-bg {
+  fill: var(--cx-copper-soft);
+}
+.cx-wall__ins-fg {
+  fill: none;
+  stroke: var(--cx-copper);
+  stroke-width: 1.5px;
+}
+.cx-wall__board-bg {
+  fill: var(--cx-surface2);
+}
+.cx-wall__board-fg {
+  fill: none;
+  stroke: var(--cx-border);
+  stroke-width: 1px;
+}
+.cx-wall__zone {
+  stroke: var(--cx-block-fg);
+  stroke-width: 2px;
+  stroke-dasharray: 6 4;
+}
+.cx-wall__zone-fg {
+  fill: var(--cx-block-fg);
+  opacity: 0.6;
+}
+.cx-wall__zone--risk {
+  fill: none;
+  stroke: var(--cx-water);
+}
+.cx-wall__drop {
+  fill: var(--cx-water);
+  stroke: var(--cx-surface);
+  stroke-width: 2px;
+}
+.cx-wall__dew {
+  stroke: var(--cx-water);
+  stroke-width: 2.5px;
+  stroke-dasharray: 10 6;
+}
+.cx-wall__curve {
+  fill: none;
+  stroke: var(--cx-heat);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cx-wall__point {
+  fill: var(--cx-heat);
+  stroke: var(--cx-surface);
+  stroke-width: 2px;
+}
+.cx-wall__overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  aspect-ratio: 1000 / 560;
+  pointer-events: none;
+}
+.cx-wall__tag {
+  position: absolute;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--cx-radius-sm);
+  background: var(--cx-surface);
+  box-shadow: 0 0 0 1px var(--cx-line);
+  font-size: var(--cx-fs-small);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.cx-wall__tag--dew {
+  left: 0.25rem;
+  border-left: 4px solid var(--cx-water);
+  color: var(--cx-text);
+  transform: translateY(calc(-100% - 4px));
+}
+.cx-wall__tag--below {
+  transform: translateY(4px);
+}
+.cx-wall__tag--zone {
+  top: 0.4rem;
+  right: 0.25rem;
+  border: 2px solid var(--cx-block-fg);
+  color: var(--cx-block-fg);
+}
+.cx-wall__tag--risk {
+  border: 2px dashed var(--cx-water);
+  color: var(--cx-text);
+}
+.cx-wall__sides {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+  font-weight: 600;
+}
+/* Na telefonu by se popisek pásma potkal s popiskem rosného bodu: pásmo vysvětlí stav a legenda.
+   Při 200 % se do kresby nevejde ani popisek rosného bodu: údaje zůstanou nad kresbou a v legendě. */
+@container (max-width: 24rem) {
+  .cx-wall__tag--zone {
+    display: none;
+  }
+}
+@container (max-width: 15rem) {
+  .cx-wall__overlay {
+    display: none;
+  }
+}
+.cx-wall__layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cx-wall__layers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.5rem;
+}
+.cx-wall__swatch {
+  flex: none;
+  width: 1.4rem;
+  height: 1.1rem;
+  border: 1px solid var(--cx-border);
+  border-radius: 3px;
+}
+.cx-wall__swatch--metal {
+  background: var(--cx-text);
+}
+.cx-wall__swatch--barrier {
+  background: var(--cx-accent);
+}
+.cx-wall__swatch--insulation {
+  background: repeating-linear-gradient(0deg, var(--cx-copper-soft) 0 4px, var(--cx-copper) 4px 5.5px);
+}
+.cx-wall__swatch--board {
+  background: repeating-linear-gradient(90deg, var(--cx-surface2) 0 4px, var(--cx-border) 4px 5px);
+}
+.cx-wall__swatch--air {
+  border-style: dashed;
+  background: var(--cx-surface);
+}
+.cx-wall__swatch--other {
+  background: var(--cx-surface2);
+}
+.cx-wall__caption {
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+}
+
+/* ---------------------------------------------------------------- legenda kresby (voda, izolace) */
+.cx-wd__keys,
+.cx-wall__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cx-muted);
+  font-size: var(--cx-fs-small);
+}
+.cx-wd__keys li,
+.cx-wall__keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.cx-wd__key,
+.cx-wall__key {
+  flex: none;
+  width: 1.1rem;
+  height: 0.8rem;
+  border-radius: 2px;
+}
+.cx-wall__key--curve {
+  height: 3px;
+  background: var(--cx-heat);
+}
+.cx-wall__key--dew {
+  height: 0;
+  border-top: 3px dashed var(--cx-water);
+  border-radius: 0;
+}
+.cx-wall__key--zone {
+  background: repeating-linear-gradient(45deg, var(--cx-block-fg) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--cx-block-fg);
+}
+.cx-wall__key--risk {
+  background: none;
+  box-shadow: none;
+  border: 2px dashed var(--cx-water);
+}
+@media print {
+  .cx-wd,
+  .cx-wall,
+  .cx-comic__panel {
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

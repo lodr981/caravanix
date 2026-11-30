@@ -1,6 +1,6 @@
 ---
 titulek: "Kolik mi zbývá v baterii?"
-seoTitulek: "Monitor baterie s bočníkem (shunt): zapojení a nastavení – Caravanix"
+seoTitulek: "Monitor baterie s bočníkem: zapojení a nastavení – Caravanix"
 popis: "Proč voltmetr u lithiové baterie LiFePO4 neřekne, kolik energie zbývá, jak funguje monitor baterie s bočníkem (shuntem), kam bočník patří a co nastavit."
 mytus: "„Voltmetr ukazuje pěkné napětí, tak je baterie skoro plná.“"
 zasada: "U LiFePO4 napětí o stavu nabití skoro nic neřekne. Spolehlivý je monitor s bočníkem, za kterým jsou všechny mínusy, a pravidelně nabitá baterie, aby se mohl srovnat na 100 %."

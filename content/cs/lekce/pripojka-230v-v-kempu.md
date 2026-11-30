@@ -1,7 +1,7 @@
 ---
 titulek: "Proč mi v kempu vypadává chránič?"
 seoTitulek: "Přípojka 230 V v kempu: kabel, chránič a jistič – Caravanix"
-popis: "Jak připojit obytnou dodávku nebo karavan k 230 V v kempu: jaký kabel, k čemu je proudový chránič a jistič, proč chránič vypadává a co smí laik a co patří elektrikáři."
+popis: "Jak připojit obytnou dodávku nebo karavan k 230 V v kempu: jaký kabel, k čemu je proudový chránič a jistič."
 mytus: "„Chránič pořád vypadává, tak ho přemostím a je klid.“"
 zasada: "Chránič, který vypadává, hlásí poruchu, ne vlastní vadu. Hledejte příčinu, do chrániče nezasahujte a práci na 230 V instalaci vozu nechte elektrotechnikovi."
 karty: [K-LEKCE-0024, K-LEKCE-0025, K-LEKCE-0019]

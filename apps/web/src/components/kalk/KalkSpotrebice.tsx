@@ -3,6 +3,7 @@
 import { bilanceSpotrebicu, kolikUvarim, ohrevVody, SEZONY, type PolozkaSpotrebice, type Sezona, type Soustava } from "@caravanix/engine";
 import { spotrebice as katalog } from "@caravanix/data";
 import { useEffect, useState, type ReactNode } from "react";
+import { Odkazy } from "../../lib/odkazy.ts";
 import { BarList, Button, IconBulb, IconDrop, IconFlame, IconFridge, IconPlug, IconPot, IconSnow, Notice, ResultCard, SegmentedControl } from "@caravanix/ui";
 import {
   ADRESA_NAVRATU,
@@ -66,6 +67,7 @@ const ikonaSkupiny = (sk: string) => {
 };
 
 /** Nový řádek: hodiny ve všech sezónách stejné (předvyplněné jednou hodnotou). */
+const STRANKA = "/cs/kalkulacka-spotrebicu/";
 const novyRadek = (z: Partial<Radek>): Radek => {
   const h = z.h ?? "";
   return { n: "", w: "", h, ac: false, sk: "", f: "h", st: "100", ss: false, hl: h, hj: h, hz: h, po: "", mi: "", ...z };
@@ -224,7 +226,9 @@ export function KalkSpotrebice({ t }: { t: Texts }) {
     <div className="kalk">
       {zpet ? (
         <Notice kind="ok" word={t["sp.zpetSlovo"] ?? ""}>
-          <p>{t[`sp.zpetLead.${zpet}`]}</p>
+          <p>
+            <Odkazy text={t[`sp.zpetLead.${zpet}`]} aktualni={STRANKA} />
+          </p>
           <p className="cx-btns">
             <a
               className="cx-btn cx-btn--secondary"
@@ -435,7 +439,7 @@ export function KalkSpotrebice({ t }: { t: Texts }) {
             }}
             secondary={[
               { label: t["sp.proud"], value: fmt(bil.proudSoucasne, 1), unit: "A", note: t["sp.proudNote"] },
-              { label: t["sp.vykon230"], value: fmt(bil.vykon230V, 0), unit: "W", note: t["sp.vykon230Note"] },
+              { label: t["sp.vykon230"], value: fmt(bil.vykon230V, 0), unit: "W", note: <Odkazy text={t["sp.vykon230Note"]} aktualni={STRANKA} /> },
             ]}
           >
             <dl className="kalk-wp kalk-sezony" aria-label={t["sp.sezonyPrehled"]}>
@@ -514,7 +518,7 @@ export function KalkSpotrebice({ t }: { t: Texts }) {
           <CisloPosuvnik t={t} chyba={t["spol.rozsah"]!} label={t["va.kapacita"]!} unit="Ah" value={s.ah} onChange={(ah) => set({ ah })} od={50} do={600} krok={10} min={1} max={2000} />
           <CisloPosuvnik t={t} chyba={t["spol.rozsah"]!} label={t["va.prikon"]!} unit="W" value={s.pw} onChange={(pw) => set({ pw })} od={300} do={2500} krok={50} min={1} max={10000} />
           <CisloPosuvnik t={t} chyba={t["spol.rozsah"]!} label={t["va.minut"]!} unit="min" value={s.min} onChange={(min) => set({ min })} od={5} do={120} krok={5} min={1} max={600} />
-          <CisloPosuvnik t={t} chyba={t["spol.rozsah"]!} label={t["va.jidelDenne"]!} unit={t["va.jidelJednotka"]!} value={s.jd} onChange={(jd) => set({ jd })} od={0} do={6} krok={1} min={0} max={20} hint={t["va.jidelDenneHint"]} />
+          <CisloPosuvnik t={t} chyba={t["spol.rozsah"]!} label={t["va.jidelDenne"]!} unit={t["va.jidelJednotka"]!} value={s.jd} onChange={(jd) => set({ jd })} od={0} do={6} krok={1} min={0} max={20} hint={<Odkazy text={t["va.jidelDenneHint"]} aktualni={STRANKA} />} />
           <CisloPosuvnik t={t} chyba={t["spol.rozsah"]!} label={t["va.litry"]!} unit="l" value={s.litry} onChange={(litry) => set({ litry })} od={0.5} do={10} krok={0.5} min={0.1} max={50} />
         </div>
         <p className="cx-hint">{fill(t["va.predpoklad"], { vy: s.vy, uv: s.uv, um: s.um })}</p>

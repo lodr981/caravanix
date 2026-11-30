@@ -1,0 +1,24 @@
+{
+  "nazev": "komiks-kondenzace-2",
+  "prompt": "Flat warm illustration in a cozy workshop style, muted earthy palette (sand, olive, dark slate) with copper accent, soft grain texture, simple shapes, plain light warm background, generous empty space, wide landscape format. The same mascot character as always: a small round friendly camper van with a kind face (big round headlights as eyes, gentle smile, rosy cheeks), cream-yellow body, a copper-colored box on its roof, plain grille without any emblem, invented design not resembling any real vehicle; the van is shown in three-quarter side view facing left so that its face and its whole side with the front and rear wheels are visible, medium size about two fifths of the image width, centered, standing on a simple straight horizontal ground line in the lower quarter of the image; the top fifth of the image is calm and empty. The van fills about half of the image width and has its usual shape: a windshield above its face and a one-colour cream-yellow body. Scene: the same calm winter evening, the soft muted slate-blue sky fills the whole background evenly with a few simple snowflakes, snowy ground; the van's metal roof is covered with white frost and a few small icicles hang from the roof edge; through its large warmly lit side window you can see soft white steam clouds rising from a mug of tea up toward the cold ceiling inside; the van glances up at its own roof with a slightly worried look. No numbers, no people.",
+  "model": "mistral-medium-latest + image_generation (FLUX1.1 [pro] Ultra podle Mistralu)",
+  "datum": "2026-11-30",
+  "vybrana": "v2",
+  "vyrez": "3 : 2, z originálu 1184 × 896 výřez 1030 × 687 od x 80, y 156 (maskot a linie země srovnané mezi políčky), export webp 1200 × 800 a 600 × 400",
+  "original": "docs/design/obrazky-originaly/komiks-kondenzace-2/v2.png",
+  "varianty": [
+    {
+      "soubor": "v1",
+      "zdroj": "odkaz z výsledku image_generation",
+      "prompt": "Flat warm illustration in a cozy workshop style, muted earthy palette (sand, olive, dark slate) with copper accent, soft grain texture, simple shapes, plain light warm background, generous empty space, wide landscape format. The same mascot character as always: a small round friendly camper van with a kind face (big round headlights as eyes, gentle smile, rosy cheeks), cream-yellow body, a copper-colored box on its roof, plain grille without any emblem, invented design not resembling any real vehicle; the van is shown in three-quarter side view facing left so that its face and its whole side with the front and rear wheels are visible, medium size about two fifths of the image width, centered, standing on a simple straight horizontal ground line in the lower quarter of the image; the top fifth of the image is calm and empty. The van fills about half of the image width. Scene: the same calm winter evening with a soft muted slate-blue sky and a few simple snowflakes, snowy ground; the van's metal roof is covered with white frost and a few small icicles hang from the roof edge; through its large warmly lit side window you can see soft white steam clouds rising from a mug of tea up toward the cold ceiling inside; the van glances up at its own roof with a slightly worried look. No numbers, no people.",
+      "vybrana": false,
+      "poznamka": "zamítnuto: maskot bez čelního skla, dvoubarevný, nahoře nepatřičný světlý pruh pozadí; soubory nejsou v repu"
+    },
+    {
+      "soubor": "v2",
+      "zdroj": "odkaz z výsledku image_generation",
+      "vybrana": true,
+      "rezerva": "rezerva 1/5: maskot v1 nevyšel stejně (bez čelního skla, olivová spodní půlka) a pozadí mělo nahoře pruh; prompt doplněn o tvar maskota a souvislé nebe"
+    }
+  ]
+}

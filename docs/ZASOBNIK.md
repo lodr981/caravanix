@@ -35,3 +35,5 @@ Co nepatří do aktuální fáze. Nestaví se, jen se zapisuje.
 - Zimní scéna (lekce o nabíjení v zimě): přegenerovat ve stylu maskota, silueta nesmí připomínat VW T2. Potřebuje nový rozpočet obrázků Mistral (12 vyčerpáno 17. 11. 2026).
 - Rešerše zdrojů pro výchozí hodnoty: kolik proudu smí booster brát z alternátoru (výchozí 50 %), rezerva napětí panelů nad baterií pro MPPT (výchozí 5 V), typický trvalý proud BMS (výchozí 100 A). Pak karty, nebo úprava výchozích hodnot.
 - Katalog spotřebičů: sezónní hodiny chodu kompresorové lednice (léto / jaro-podzim / zima) s kartou K-SPOTR, aby kalkulačka spotřebičů předvyplnila rozdílné sezóny.
+
+- **Výdrž plynu** (vlna 2 podle `docs/obsah/NAVRHY_ROZSIRENI.md`): vařič, topení, lednice v hodinách, lahve → dny na náplň a hmotnost lahví. Odloženo 30. 11. 2026, protože plyn zatím ne (Radek 29. 11.).

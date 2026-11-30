@@ -1,0 +1,16 @@
+{
+  "nazev": "komiks-hmotnost-4",
+  "prompt": "Flat warm illustration in a cozy workshop style, muted earthy palette (sand, olive, dark slate) with copper accent, soft grain texture, simple shapes, plain light warm background, generous empty space, wide landscape format. The same mascot character as always: a small round friendly camper van with a kind face (big round headlights as eyes, gentle smile, rosy cheeks), cream-yellow body, a copper-colored box on its roof, plain grille without any emblem, invented design not resembling any real vehicle; the van is shown in three-quarter side view facing left so that its face and its whole side with the front and rear wheels are visible, medium size about two fifths of the image width, centered, standing on a simple straight horizontal ground line in the lower quarter of the image; the top fifth of the image is calm and empty. The van fills about half of the image width. Scene: the van stands level and relaxed with its side sliding door open; inside, heavy wooden crates sit low on the floor in the middle between the front and rear wheels; next to the van stands a simple round gauge on a short post whose face has only a green zone and a red zone and no numbers or marks, and its needle points into the green zone; the van smiles contentedly. No numbers, no people.",
+  "model": "mistral-medium-latest + image_generation (FLUX1.1 [pro] Ultra podle Mistralu)",
+  "datum": "2026-11-30",
+  "vybrana": "v1",
+  "vyrez": "3 : 2, z originálu 1184 × 896 výřez 1076 × 717 od x 108, y 96 (maskot a linie země srovnané mezi políčky), export webp 1200 × 800 a 600 × 400",
+  "original": "docs/design/obrazky-originaly/komiks-hmotnost-4/v1.png",
+  "varianty": [
+    {
+      "soubor": "v1",
+      "zdroj": "odkaz z výsledku image_generation",
+      "vybrana": true
+    }
+  ]
+}

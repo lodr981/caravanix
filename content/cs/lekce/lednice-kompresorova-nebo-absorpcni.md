@@ -1,7 +1,7 @@
 ---
 titulek: "Kompresorová, nebo absorpční lednice?"
-seoTitulek: "Lednice do obytňáku: kompresorová, nebo absorpční – Caravanix"
-popis: "Kompresorová, nebo absorpční (třícestná) lednice v obytné dodávce: kolik bere z baterie na 12 V, proč absorpční lednice jede na 12 V jen za jízdy, plyn a větrání, rozběh kompresoru a jaký kabel."
+seoTitulek: "Lednice do obytňáku: kompresorová, či absorpční – Caravanix"
+popis: "Kompresorová, nebo absorpční (třícestná) lednice v obytné dodávce: kolik bere z baterie na 12 V, proč absorpční lednice jede na 12 V jen za jízdy."
 mytus: "„Třícestnou lednici nechám na stání běžet z baterie.“"
 zasada: "Absorpční lednice jede na 12 V jen za jízdy, na stání na plyn nebo z přípojky. Bez přípojky je úspornější kompresorová lednice s kabelem a pojistkou podle návodu výrobce."
 karty: [K-SPOTR-0001, K-LEKCE-0046, K-LEKCE-0047, K-VYROBCE-0001, K-VYROBCE-0004, K-VODIC-0015, K-VODIC-0023]

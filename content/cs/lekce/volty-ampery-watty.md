@@ -1,7 +1,7 @@
 ---
 titulek: "Volty, ampéry, watty a Ah bez strachu"
-seoTitulek: "Volty, ampéry, watty, Ah a Wh v obytňáku pro laiky – Caravanix"
-popis: "Co jsou volty, ampéry, watty, ampérhodiny a watthodiny, jak je přepočítat (P = U × I, Wh = W × h) a proč na 12 V tečou velké proudy. Příklady z obytné dodávky: lednice, baterie, měnič."
+seoTitulek: "Volty, ampéry, watty, Ah a Wh pro laiky – Caravanix"
+popis: "Co jsou volty, ampéry, watty, ampérhodiny a watthodiny, jak je přepočítat (P = U × I, Wh = W × h) a proč na 12 V tečou velké proudy."
 mytus: "„Watty, ampéry, to je jedno, hlavně ať to svítí.“"
 zasada: "Výkon ve wattech je napětí krát proud. Spotřebu a obsah baterie počítejte ve watthodinách, protože ampérhodiny bez napětí nic neřeknou. Na 12 V teče na stejný výkon mnohem větší proud než na 230 V, a podle proudu se volí kabel a pojistka."
 karty: [K-VODIC-0017, K-LEKCE-0018, K-VODIC-0019, K-VODIC-0020, K-LEKCE-0013, K-LEKCE-0017]

@@ -1,6 +1,7 @@
 {
   "site.name": "Caravanix",
   "home.title": "Caravanix",
+  "home.seoTitle": "Caravanix – elektroinstalace obytné dodávky pro laiky",
   "home.lead": "Průvodce elektroinstalací pro obytné dodávky, karavany a chaty. Kalkulačky spočítají kabely, pojistky a baterii; vy rozhodujete.",
   "a11y.skip": "Přeskočit na obsah",
   "header.brandLabel": "Caravanix, úvodní stránka",
@@ -76,5 +77,39 @@
   "404.title": "Stránka nenalezena – Caravanix",
   "404.h1": "Tahle stránka tu není",
   "404.text": "Adresa možná obsahuje překlep, nebo se stránka přestěhovala. Pokračujte na úvod.",
-  "404.uvod": "Na úvod"
+  "404.uvod": "Na úvod",
+  "home.kalkElektrina": "Elektřina",
+  "home.kalkStavbaH": "Stavba vozu",
+  "home.kalkStavba": [
+    {
+      "href": "/cs/dodavky/",
+      "nazev": "Katalog dodávek",
+      "text": "Motory 2006–2026: rozvody, oleje, intervaly, slabá místa a mýty se zdroji.",
+      "tlacitko": "Projít katalog"
+    },
+    {
+      "href": "/cs/kalkulacka-izolace/",
+      "nazev": "Izolace a kondenzace",
+      "text": "Kde se ve stěně sráží voda, kolik tepla uteče a kolik větrat.",
+      "tlacitko": "Spočítat stěnu"
+    },
+    {
+      "href": "/cs/plan-vody/",
+      "nazev": "Voda na cestu",
+      "text": "Na kolik dní vystačí čistá voda a kdy bude plná šedá.",
+      "tlacitko": "Naplánovat vodu"
+    },
+    {
+      "href": "/cs/hmotnost-a-napravy/",
+      "nazev": "Hmotnost a nápravy",
+      "text": "Vejdete se do 3,5 t a unese to každá náprava?",
+      "tlacitko": "Spočítat hmotnost"
+    }
+  ],
+  "home.stavba.h2": "Stavíte vůz?",
+  "home.stavba.lead": "Kromě elektřiny: jakou dodávku vybrat, jak izolovat, kolik vody vozit a jestli se vejdete do 3,5 tuny.",
+  "home.stavba.tlacitko": "Celá stavba krok za krokem",
+  "home.lekceElektrina": "Elektřina",
+  "home.lekceStavba": "Stavba vozu",
+  "nav.stavba": "Stavba"
 }

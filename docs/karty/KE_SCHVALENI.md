@@ -586,7 +586,7 @@ Stav všech: `navrh` (ověřovatel zatím neověřil). Všechny jsou třídy A.
 
 ## K-LFP-0001
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-11-30, chat: „vše schvaluji“)
 
 **Tvrzení:** Nabíjecí napětí hotové baterie LiFePO4 se nastavuje podle návodu jejího výrobce; příklad Victron (Lithium Smart i Lithium NG): 12,8 V – absorpce 14,2 V a udržovací (float) 13,5 V, 25,6 V – absorpce 28,4 V a float 27,0 V; má-li nabíječ zvlášť napětí bulk, nastaví se stejně jako absorpce, režim storage stejně jako float.
 **Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, kap. 4.8 Charger settings a 5.2 Charging the battery and recommended charger settings (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/installation.html).
@@ -594,7 +594,7 @@ Stav všech: `navrh` (ověřovatel zatím neověřil). Všechny jsou třídy A.
 
 ## K-LFP-0003
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-11-30, chat: „vše schvaluji“)
 
 **Tvrzení:** U každého nabíječe obytné baterie LiFePO4 vypněte teplotní kompenzaci nabíjecího napětí, nebo ji nastavte na 0 mV/°C; lithiová baterie ji nepotřebuje.
 **Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, kap. 5.2 Recommended charger settings (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/operation.html).
@@ -602,7 +602,7 @@ Stav všech: `navrh` (ověřovatel zatím neověřil). Všechny jsou třídy A.
 
 ## K-LFP-0004
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-11-30, chat: „vše schvaluji“)
 
 **Tvrzení:** Pod dolní teplotní mezí z datasheetu baterie se nabíjení LiFePO4 musí zablokovat (BMS, nebo nabíječ, který BMS vypíná přes dálkové vypnutí); mez je u Victron Lithium Smart a NG +5 °C, u článku EVE LF280K 0 °C, nikdy ne níž než 0 °C; Victron NG navíc pod +15 °C omezuje nabíjecí proud na nejvýš 0,3C.
 **Hlavní zdroj:** Victron Energy: Lithium NG battery manual, kap. 5.3 Observe the operating conditions (https://www.victronenergy.com/media/pg/Lithium_NG_battery_12%2C8_V/en/operation.html).
@@ -610,7 +610,7 @@ Stav všech: `navrh` (ověřovatel zatím neověřil). Všechny jsou třídy A.
 
 ## K-LFP-0010
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-11-30, chat: „vše schvaluji“)
 
 **Tvrzení:** Trvalý odběr z baterie LiFePO4 držte pod trvalým proudem z datasheetu baterie a Victron doporučuje nejvýš 1C; deklarovaný trvalý proud nemusí být v praxi bez rizika – v testu promobil jedna baterie při svém deklarovaném trvalém proudu 250 A silně hřála a v následné pauze nouzově vypnula kvůli teplotě.
 **Hlavní zdroj:** Victron Energy: Lithium NG battery manual, kap. 5.2.1 Recommended discharge current (https://www.victronenergy.com/media/pg/Lithium_NG_battery_12%2C8_V/en/operation.html).
@@ -618,7 +618,7 @@ Stav všech: `navrh` (ověřovatel zatím neověřil). Všechny jsou třídy A.
 
 ## K-LFP-0011
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-11-30, chat: „vše schvaluji“)
 
 **Tvrzení:** Póly baterie a článků se dotahují momentem podle výrobce a izolovaným nářadím a maximum se nepřekračuje: Victron Lithium Smart M8 10 Nm (12,8 V 50–100 Ah a 25,6 V 100 Ah), M8 14 Nm (12,8 V 160–200 Ah a 25,6 V 200 Ah), M10 20 Nm (12,8 V 300–330 Ah), Victron Lithium NG 10 Nm; článek EVE LF280K: vnitřní závit M6, méně než 8 Nm, účinná hloubka závitu 6 mm.
 **Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, kap. 4.5 Connecting battery cables a 4.9 Commissioning (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/installation.html).
@@ -626,8 +626,117 @@ Stav všech: `navrh` (ověřovatel zatím neověřil). Všechny jsou třídy A.
 
 ## K-LFP-0012
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-11-30, chat: „vše schvaluji“)
 
 **Tvrzení:** Lithiovou baterii z alternátoru nabíjejte jen přes prvek, který omezí proud (DC-DC nabíječ neboli booster, nebo BMS s alternátorovým vstupem), a nabíjení z alternátoru musí jít odpojit při vysokém napětí článků nebo vysoké teplotě; podle Victron se většina 12V alternátorů přehřeje a selže, když běží na plný výkon déle než 5 minut, a lithiová baterie s nízkým vnitřním odporem odebírá velký proud.
 **Hlavní zdroj:** Victron Energy: Lithium Battery Smart manual, System design and BMS selection guide, kap. 3.4 Charging from an alternator (https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/system-design-and-bms-selection-guide.html).
 **Kdyby karta byla špatně:** Alternátor by lithiová baterie přetížila až k jeho přehřátí a poruše.
+
+## Vlna 2 (30. 11. 2026): izolace, voda, hmotnost
+
+Karty třídy A pro nástroje a příručky Stavby, všechny ověřené 30. 11. Doporučení mistra: **schválit všechny**. K-HMOT-0004 (nejmenší zatížení přední nápravy 40 %, zdroj jen příručka přestavbáře) se na webu nepoužívá, proto tu není.
+
+## K-IZOL-0014
+
+- [ ] Schvaluji
+
+**Tvrzení:** Otvory bezpečnostního (nuceného) větrání v obytném vozidle se nikdy neucpávají, nezalepují ani nezakrývají izolací, nábytkem ani zimními krytkami, protože hrozí otrava a udušení.
+**Nález ověřovatele:** `docs/karty/nalezy/K-IZOL-0014-2026-11-30.md`
+
+## K-IZOL-0015
+
+- [ ] Schvaluji
+
+**Tvrzení:** Plynové topidlo ani vařič bez odvodu spalin se v obytném vozidle nepoužívá k vytápění: vydává spaliny (včetně oxidu uhelnatého) a vodní páru do prostoru a spotřebovává kyslík.
+**Nález ověřovatele:** `docs/karty/nalezy/K-IZOL-0015-2026-11-30.md`
+
+## K-VODA-0001
+
+- [ ] Schvaluji
+
+**Tvrzení:** Okruh čisté vody se před prvním použitím, po delší odstávce a nejméně jednou za rok nejdřív vypustí a mechanicky vyčistí (nádrž), potom se vydezinfikuje přípravkem podle návodu výrobce a nakonec důkladně propláchne čistou vodou.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0001-2026-11-30.md`
+
+## K-VODA-0002
+
+- [ ] Schvaluji
+
+**Tvrzení:** Dávku a dobu působení čisticího nebo dezinfekčního přípravku do vodního okruhu vždy převezměte z etikety nebo návodu konkrétního přípravku, protože se mezi přípravky liší o řády (např. 5 g / 10 l při 4–6 h u Multiman Blackbox, 15 g / 10 l při 2 h u H11 Plus, 500 ml / 50 l při 24 h u Biolysan).
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0002-2026-11-30.md`
+
+## K-VODA-0003
+
+- [ ] Schvaluji
+
+**Tvrzení:** Stříbrné ionty (Micropur Classic) vodu jen konzervují: 1 ml tekutého přípravku na 10 l čiré vody, doba působení 120 minut, konzervace až 6 měsíců, jen pro čistou nádrž a čirou vodu. Zkažená nebo zakalená voda se stříbrem pitnou nestane.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0003-2026-11-30.md`
+
+## K-VODA-0004
+
+- [ ] Schvaluji
+
+**Tvrzení:** Micropur Forte (troklosen sodný se stříbrem) se dávkuje jednou tabletou na 1 litr čiré vody. Tableta se nechá 10 minut rozpustit, protřepe se a nechá se působit dalších 20 minut; při studené vodě nebo podezření na Giardia aspoň 2 hodiny. Zakalená voda se nejdřív filtruje.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0004-2026-11-30.md`
+
+## K-VODA-0005
+
+- [ ] Schvaluji
+
+**Tvrzení:** Do bojleru Truma nepoužívejte přípravky s chlórem. Truma doporučuje odvápnění a dezinfekci celého vodního systému speciálními přípravky z campingového obchodu nebo běžnou kyselinou citronovou či octovou esencí, po působení důkladně propláchnout.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0005-2026-11-30.md`
+
+## K-VODA-0006
+
+- [ ] Schvaluji
+
+**Tvrzení:** Hadice a součásti, které přicházejí do styku s pitnou vodou (plnicí hadice, rozvod, kanystry), musí být určené pro pitnou vodu (zkouška DVGW W 270 a posouzení podle KTW-BWGL), čisté, neprůhledné a nepoškozené. Zahradní hadice a hadice na pračky se nesmějí používat.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0006-2026-11-30.md`
+
+## K-VODA-0007
+
+- [ ] Schvaluji
+
+**Tvrzení:** Legionely se množí ve vodě o teplotě 25 až 50 °C. U vodních rozvodů v budovách se proto požaduje teplá voda aspoň 55 °C a na výstupu z ohřívače aspoň 60 °C a výměna vody v rozvodu do 72 hodin; v obytném voze se bojler při delším stání doporučuje prohřát (Truma: nad 60 °C po dobu delší než 50 minut bez odběru) a stojící vodu vypustit.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0007-2026-11-30.md`
+
+## K-VODA-0008
+
+- [ ] Schvaluji
+
+**Tvrzení:** Šedou vodu z obytného vozu nevypouštějte na zem ani do vod. Zákon č. 254/2001 Sb. vypouštění odpadních vod (vod použitých v obytných stavbách a zařízeních) do povrchových nebo podzemních vod podmiňuje povolením a přímé vypouštění do podzemních vod zakazuje; vypouštějte jen do kanalizace nebo na určenou výlevku či odpadní stanici.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0008-2026-11-30.md`
+
+## K-VODA-0009
+
+- [ ] Schvaluji
+
+**Tvrzení:** Obsah kazetové toalety s chemickým přípravkem se nevylévá do běžného odpadu, ale na odpadní stanici (výlevku) nebo do toalety napojené na kanalizaci. Dávku chemie volte podle návodu výrobce. Separační toaleta chemii nepotřebuje, tuhý obsah patří v pytli do domovního odpadu, moč do toalety napojené na kanalizaci.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0009-2026-11-30.md`
+
+## K-VODA-0015
+
+- [ ] Schvaluji
+
+**Tvrzení:** Při hrozbě mrazu nebo při delší odstávce se vodní okruh celý vypustí: vypne se čerpadlo, otevřou se kohoutky, vypustí se nádrž, rozvod a bojler přes vypouštěcí ventil; čerpadlo se krátce nechá běžet nasucho a okruh se vyfoukne. Nevypuštěný bojler v mrazu způsobuje škody, na které se záruka nevztahuje.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0015-2026-11-30.md`
+
+## K-HMOT-0006
+
+- [ ] Schvaluji
+
+**Tvrzení:** Řidičské oprávnění skupiny B opravňuje k řízení motorových vozidel, jejichž největší povolená hmotnost nepřevyšuje 3 500 kg a která mají nejvýše 8 míst k sezení kromě řidiče (§ 80a odst. 1 písm. f) zákona č. 361/2000 Sb.); přípojné vozidlo nad 750 kg je v základním rozsahu možné jen tehdy, když největší povolená hmotnost celé soupravy nepřevýší 3 500 kg, nad to jen s rozšířeným rozsahem (kód 96) do 4 250 kg.
+**Nález ověřovatele:** `docs/karty/nalezy/K-HMOT-0006-2026-11-30.md`
+
+## K-VODA-0016
+
+- [ ] Schvaluji
+
+**Tvrzení:** Chlorový dezinfekční přípravek na bázi chlornanu sodného se nesmí míchat s kyselinami (kyselina citronová, ocet): při styku s kyselinami uvolňuje toxický plyn (chlor). V bezpečnostním listu je to věta EUH031.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0016-2026-11-30.md`
+
+## K-VODA-0017
+
+- [ ] Schvaluji
+
+**Tvrzení:** Automobilová nemrznoucí směs (chladicí kapalina) na bázi ethylenglykolu je zdraví škodlivá při požití (H302) a může poškodit ledviny při opakované expozici (H373); do okruhu pitné vody (nádrž, potrubí, bojler, čerpadlo) nepatří a nesmí se k pitné vodě dostat.
+**Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0017-2026-11-30.md`

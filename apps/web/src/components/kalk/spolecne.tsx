@@ -73,6 +73,14 @@ export interface HodnotyCesty {
   whZima?: number;
   /** Seznam spotřebičů z kalkulačky spotřebičů: název a Wh/den v každé sezóně (pro soběstačnost, kapitola M). */
   seznam?: PolozkaCesty[];
+  /** Stavba (vlna 2): objem čisté nádrže s bojlerem a šedé nádrže [l] z plánovače vody (do hmotnosti). */
+  vodaCistaL?: number;
+  vodaSedaL?: number;
+  /** Minut chodu tlakového čerpadla za den z plánovače vody (do vybavení a soběstačnosti). */
+  cerpadloMin?: number;
+  /** Tepelná ztráta prostupem a větráním [W] a potřebné větrání [m³/h] z kalkulačky izolace. */
+  ztrataW?: number;
+  vetraniM3h?: number;
 }
 export interface PolozkaCesty {
   n: string;
@@ -168,7 +176,7 @@ export function useStavVUrl<T extends object>(
 }
 
 /** Oznámení, že kalkulačka převzala hodnoty z předchozího kroku cesty (nebo jiný text, např. z kalkulačky spotřebičů). */
-export function Prevzato({ t, ukaz, text }: { t: Texts; ukaz: boolean; text?: string }) {
+export function Prevzato({ t, ukaz, text }: { t: Texts; ukaz: boolean; text?: ReactNode }) {
   if (!ukaz) return null;
   return (
     <Notice kind="ok" word={t["spol.prevzatoSlovo"] ?? ""}>

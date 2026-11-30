@@ -1,0 +1,16 @@
+{
+  "nazev": "scena-izolace",
+  "prompt": "Flat warm illustration in a cozy workshop style, muted earthy palette (sand, olive, dark slate) with copper accent, soft grain texture, simple shapes, plain light warm background, generous empty space, wide landscape format. The same mascot character as always: a small round friendly camper van with a kind face (big round headlights as eyes, gentle smile, rosy cheeks), cream-yellow body, a copper-colored box on its roof, plain grille without any emblem, invented design not resembling any real vehicle; the van is shown in three-quarter side view facing left so that its face and its whole side with the front and rear wheels are visible, medium size about two fifths of the image width, centered, standing on a simple straight horizontal ground line in the lower quarter of the image; the top fifth of the image is calm and empty. The van fills about half of the image width and keeps the classic small van shape: a windshield on top of the front, round headlights as eyes below it, a one-colour cream-yellow body. Scene: a quiet winter day high in the mountains: simple snowy peaks in muted slate and white in the background, a pale cold sky, a few simple snowflakes, deep snow on the ground line and on the van's roof and copper box; the van stands snugly in the snow while its side windows glow with warm golden light, and inside you can see a soft blanket, a pillow and a steaming mug of tea; the van smiles, warm and content despite the cold. No numbers, no people.",
+  "model": "mistral-medium-latest + image_generation (FLUX1.1 [pro] Ultra podle Mistralu)",
+  "datum": "2026-11-30",
+  "vybrana": "v1",
+  "vyrez": "3 : 2, z originálu 1184 × 896 výřez 1184 × 789 od x 0, y 37 (maskot a linie země srovnané mezi políčky), export webp 1200 × 800 a 600 × 400",
+  "original": "docs/design/obrazky-originaly/scena-izolace/v1.png",
+  "varianty": [
+    {
+      "soubor": "v1",
+      "zdroj": "odkaz z výsledku image_generation",
+      "vybrana": true
+    }
+  ]
+}

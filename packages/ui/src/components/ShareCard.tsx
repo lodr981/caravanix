@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Logo } from "../icons.tsx";
+import { Logo } from "./Logo.tsx";
 import { STATUS_ICON, type Status } from "./Notice.tsx";
 import type { ResultValue } from "./ResultCard.tsx";
 
@@ -35,8 +35,8 @@ export function ShareCard({ brand, title, values, inputs, status, url, disclaime
       <figure className="cx-share__card" aria-label={label}>
         <div className="cx-share__top">
           <span className="cx-share__brand">
-            <Logo className="cx-share__mark" />
-            {brand}
+            <Logo variant="full" className="cx-share__logo" />
+            <span className="cx-visually-hidden">{brand}</span>
           </span>
           {status && StatusIcon ? (
             <span className={`cx-display__status cx-display__status--${status.kind}`}>

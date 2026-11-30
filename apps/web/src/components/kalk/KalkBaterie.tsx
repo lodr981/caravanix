@@ -3,6 +3,9 @@
 import { potrebnaBaterie, vydrzBaterie, type Soustava } from "@caravanix/engine";
 import { BarList, IconBattery, ResultCard, SegmentedControl, TankGauge } from "@caravanix/ui";
 import { ChybaVstupu, Cislo, CisloPosuvnik, NBSP, Priklady, Sdileni, cislo, dnu, fill, fmt, Predpoklady, Hlaska, useStavVUrl, useUlozDoCesty, Prevzato, OdkazNaSpotrebice, type Texts } from "./spolecne.tsx";
+import { Odkazy } from "../../lib/odkazy.ts";
+
+const STRANKA = "/cs/kalkulacka-baterie/";
 
 const cele = (n: number | undefined) => (n === undefined ? undefined : String(Math.round(n)));
 const VYCHOZI = { u: 12 as number, wh: "800", dny: "3", ah: "", vy: "90", pv: "" };
@@ -21,7 +24,7 @@ export function KalkBaterie({ t }: { t: Texts }) {
   useUlozDoCesty({ u: napeti, wh: cislo(s.wh), ahPotreba: potreba.stav === "ok" ? potreba.AhZaokrouhleno : undefined }, aktivni);
   return (
     <div className="kalk">
-      <Prevzato t={t} ukaz={prevzato} text={zdroj === "spotrebice" ? fill(t["sp.prevzatoZeSpotrebicu"], { wh: fmt(cislo(s.wh), 0) }) : undefined} />
+      <Prevzato t={t} ukaz={prevzato} text={zdroj === "spotrebice" ? <Odkazy text={fill(t["sp.prevzatoZeSpotrebicu"], { wh: fmt(cislo(s.wh), 0) })} aktualni={STRANKA} /> : undefined} />
       <Priklady t={t} kalkulacka="baterie" vychozi={VYCHOZI} stav={s} nastav={set} />
       <section className="kalk-blok">
         <div className="kalk-mrizka kalk-mrizka--posuvniky">

@@ -1,0 +1,789 @@
+{
+  "skupina": "mercedes",
+  "datum": "2026-11-30",
+  "modely": [
+    {
+      "id": "sprinter-w906",
+      "znacka": "Mercedes-Benz",
+      "model": "Sprinter",
+      "generace": "W906",
+      "od": 2006,
+      "do": 2018,
+      "dvojcata": [],
+      "motory": [
+        "mb-om646",
+        "mb-om651",
+        "mb-om642",
+        "mb-m271"
+      ],
+      "poznamka": "Rez karosérie u W906 uvádí jen úryvek portálu carwiki, TÜV-report 2025 u Sprinteru korozi nezmiňuje. Svolávací akce airbagu řidiče (Takata) pro výrobu 2005 až 2018, 14 934 vozů v Německu.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Sprinter 906: Rückrufe (úryvek výsledků hledání)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/906/230971/",
+          "misto": "úryvek: airbag 2005-2018, 14 934 vozů v DE; OM642 tažné zařízení 10/2009-03/2010",
+          "stav": "S"
+        },
+        {
+          "nazev": "carwiki.de: Sprinter W906 (úryvek výsledků hledání, stránka vrátila 403)",
+          "url": "https://carwiki.de/?p=129496",
+          "misto": "úryvek: rez karosérie u W906",
+          "stav": "S"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "sprinter-w907-910",
+      "znacka": "Mercedes-Benz",
+      "model": "Sprinter",
+      "generace": "W907/W910 (VS30)",
+      "od": 2018,
+      "do": 0,
+      "dvojcata": [],
+      "motory": [
+        "mb-om651",
+        "mb-om654"
+      ],
+      "poznamka": "Pro vestavbu: nový Sprinter VS30 má 14 svolávacích akcí v tabulce ADAC (brzdové třmeny, hadice, zkrat pedálu, torzní stabilizátor 4x4 a další; většinou omezené období výroby). U ojetiny vždy ověřit podle VIN. ADAC Pannenstatistik 2026 řadí Sprinter mezi nejlepší ve třídě.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+          "misto": "tabulka 14 svolávacích akcí",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Pannenstatistik 2026",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+          "misto": "Modellvergleich: Sieger & Verlierer, Transporter/Vans",
+          "stav": "O"
+        },
+        {
+          "nazev": "mbpassion.de: ADAC Pannenstatistik 2026, Sprinter bleibt Klassenbester (úryvek)",
+          "url": "https://mbpassion.de/2026/06/adac-pannenstatistik-2026-mercedes-benz-sprinter-bleibt-klassenbester/",
+          "misto": "úryvek",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "id": "vito-w639",
+      "znacka": "Mercedes-Benz",
+      "model": "Vito / Viano",
+      "generace": "W639",
+      "od": 2003,
+      "do": 2014,
+      "dvojcata": [],
+      "motory": [
+        "mb-om646",
+        "mb-om651"
+      ],
+      "poznamka": "Rez u W639 je podle ručního průvodce hlavně problém vozů do 2006 (dveře, zadní klapka, prahy), po 2010 prý okrajový. Svolávací akce airbagu Takata pro výrobu 12/2002 až 02/2006, KBA 15198R, 60 245 vozů v Německu. Benzínové a V6 varianty zde nerozebíráme.",
+      "zdroje": [
+        {
+          "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+          "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+          "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+          "stav": "S"
+        },
+        {
+          "nazev": "ORF/ADAC: Rückruf Vito/Viano W639, Takata (úryvek výsledků hledání, KBA 15198R)",
+          "url": "https://orf.at/stories/3400282/",
+          "misto": "úryvek: 222 969 vozů celosvětově, 60 245 v DE, výroba 12/2002-02/2006",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "id": "vito-w447",
+      "znacka": "Mercedes-Benz",
+      "model": "Vito / V-Klasse",
+      "generace": "W447",
+      "od": 2014,
+      "do": 0,
+      "dvojcata": [],
+      "motory": [
+        "mb-om651",
+        "mb-om654"
+      ],
+      "poznamka": "OM654 u W447 od 05/2019 (podle tabulky svolávacích akcí ADAC). Pro vestavbu relevantní zejména verze s pohonem zadních kol; podrobnosti nezjišťovány.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+          "misto": "tabulka 14 svolávacích akcí",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto motor und sport: Mercedes-Rückruf V-Klasse/Vito Kraftstoffverlust (OM654)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/mercedes-rueckruf-kraftstoffverlust-bei-v-klasse-vito/",
+          "misto": "celý článek (23. 1. 2023)",
+          "stav": "O"
+        }
+      ]
+    }
+  ],
+  "motory": [
+    {
+      "id": "mb-om646",
+      "nazev": "2.1 CDI (OM646)",
+      "kod": "OM646",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": 0,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Servisní web uvádí, že nákladní vozy Mercedes mají řetězový rozvod a výrobce prý nestanoví výměnný ani kontrolní interval (tabulka 'unbekannt'); doporučuje kontrolu při větším servisu. Výslovně pro OM646 nepotvrzeno.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Sprinter Zahnriemen oder Steuerkette",
+            "url": "https://www.repareo.de/mercedes-benz-sprinter-zahnriemen-oder-steuerkette/",
+            "misto": "text o řetězu, tabulka intervalů „unbekannt“",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 229.31",
+          "MB 228.51",
+          "MB 229.51"
+        ],
+        "viskozita": "",
+        "objemL": 11,
+        "intervalKm": 0,
+        "intervalMesicu": 24,
+        "poznamka": "Specifikace platí pro Sprinter W906 (229.31, u prodlouženého intervalu 228.51/229.51), pro Vito W639 nezjištěno. Objem 11 l z tabulky sekundárního zdroje. Servisní zdroj uvádí pro W906 24 měsíců a 30 000 až 60 000 km podle převodovky a ASSYST; přesný interval ověřit v servisní knížce. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          },
+          {
+            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (nepodařilo se otevřít, 403)",
+            "url": "https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2016_Mercedes_Benz_Sprinter_Service_Booklet.pdf",
+            "misto": "úryvek: ASSYST PLUS, střídání servisů A a B",
+            "stav": "N"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Podle ručního průvodce je OM646 u Vita/Viana řazen mezi velmi spolehlivé dieselové čtyřválce při pravidelné údržbě; konkrétní slabiny autor neuvádí.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Únik oleje je podle TÜV-reportu u Sprinterů opakovaně zjišťovaný nález (bez čísel); od šestého roku výrazně přibývají závady brzdových vedení, náprav a osvětlení. Netýká se konkrétně OM646.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Longlife interval z ukazatele stačí i při krátkých jízdách a stání (typická vestavba).",
+          "pravda": "Servisní zdroj uvádí, že náročný provoz (studené starty, krátké jízdy, tažení) interval zhruba půlí. U OM654 odborný tisk upozorňuje na ředění oleje naftou při regeneraci DPF, největší riziko je v krátkých jízdách a městě.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mb-om651",
+      "nazev": "2.1 CDI (OM651)",
+      "kod": "OM651 (např. 651.958)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "5"
+      ],
+      "od": 0,
+      "do": 0,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Pevný výměnný interval v otevřených zdrojích nenalezen; kontrola protažení řetězu měřicím nástrojem Mercedes (XENTRY). Mez protažení z dílenských/prodejních zdrojů neověřena u výrobce.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: OM651 Steuerkette rasselt nach Kaltstart (dílna)",
+            "url": "https://kfz-dietrich.com/blog/mercedes-om651-steuerkette-rasseln-kaltstart-werkstatt/",
+            "misto": "symptomy, první potíže kolem 150 000 km, bez pevného intervalu",
+            "stav": "S"
+          },
+          {
+            "nazev": "repareo.de: Sprinter Zahnriemen oder Steuerkette",
+            "url": "https://www.repareo.de/mercedes-benz-sprinter-zahnriemen-oder-steuerkette/",
+            "misto": "text o řetězu, tabulka intervalů „unbekannt“",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 228.51",
+          "MB 229.31",
+          "MB 229.51",
+          "MB 229.52"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikace uvedená pro BR 907/910 v servisní tabulce (sekundární zdroj); 229.52 patří k novějším ročníkům. Objem 11,5 l pro 651.958 u BR 907 a 8,0 l pro 651.958 u BR 910 (liší se podle konfigurace). Servisní zdroj uvádí u VS30 s longlife až 120 000 km, v detailních tabulkách ale hodnotu nepotvrzuje, proto prázdné. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          },
+          {
+            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (nepodařilo se otevřít, 403)",
+            "url": "https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2016_Mercedes_Benz_Sprinter_Service_Booklet.pdf",
+            "misto": "úryvek: ASSYST PLUS, střídání servisů A a B",
+            "stav": "N"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Protažení rozvodového řetězu: cinkání po studeném startu, kódy P0016/P0017, v krajním případě nouzový režim; první příznaky dílna uvádí kolem 150 000 km, urychlují je krátké jízdy a nevhodný olej.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: OM651 Steuerkette rasselt nach Kaltstart (dílna)",
+              "url": "https://kfz-dietrich.com/blog/mercedes-om651-steuerkette-rasseln-kaltstart-werkstatt/",
+              "misto": "symptomy, první potíže kolem 150 000 km, bez pevného intervalu",
+              "stav": "S"
+            },
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Vstřikovače (piezo) u prvních ročníků a netěsnost měděné podložky vstřikovače („black death“, karbonová kůra a zadřený vstřikovač): popisují blogy prodejců dílů a fóra, technický bulletin Mercedesu jsme v otevřených zdrojích nenašli.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "idpartsblog: Mercedes injector black death (blog prodejce dílů)",
+              "url": "https://idpartsblog.com/2025/10/20/mercedes-injector-black-death-what-it-is-and-how-to-fix-it/",
+              "misto": "úryvek: popis netěsnosti měděné podložky vstřikovače",
+              "stav": "S"
+            },
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Požár při čelním nárazu kvůli umístění řídicí jednotky žhavení (Glühzeitendstufe) u Sprinteru 910 s pohonem předních kol, výroba 03/2018 až 03/2020: svolávací akce, 48 582 vozů celosvětově, 13 764 v Německu; oprava krytem a pyrojistkou.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Rückruf 48.582 Mercedes Sprinter (VS30), OM651",
+              "url": "https://www.auto-motor-und-sport.de/nutzfahrzeug/rueckrufaktion-48-500-mercedes-sprinter-vs30-betroffen/",
+              "misto": "celý článek (15. 9. 2020)",
+              "stav": "O"
+            },
+            {
+              "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+              "misto": "tabulka 14 svolávacích akcí",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Emisní software OM651 Euro 5: rozhodnutí KBA z 11. 10. 2019 o svolání; týká se předchůdce současného Sprinteru a starších Vito/Viano po faceliftu (výroba skončila nejpozději 06/2016).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "Mercedes-Benz Group: Rückruf Vans (OM651 Euro 5, KBA 11. 10. 2019)",
+              "url": "https://group.mercedes-benz.com/technologie/diesel/rueckruf-vans.html",
+              "misto": "celá stránka (stav leden 2020)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Vito W447: softwarová svolávací akce z března 2020, asi 46 000 vozů celosvětově, výroba 04/2015 až 05/2019 (z úryvku, neotevřeno).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Abgas-Rückruf Mercedes Vito (úryvek výsledků hledání, březen 2020)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/abgas-rueckruf-mercedes-vito/",
+              "misto": "úryvek: asi 46 000 vozů celosvětově, 04/2015-05/2019",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Únik oleje je podle TÜV-reportu u Sprinterů opakovaně zjišťovaný nález (obecně o řadě, bez čísel).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Řetěz u OM651 vydrží celý život motoru a nikdy se nevyměňuje.",
+          "pravda": "Pevný výměnný interval nikdo v našich zdrojích nestanovuje, rozhoduje změřené protažení řetězu. Dílna uvádí první příznaky (cinkání 1 až 3 s po studeném startu, kódy P0016/P0017) často od zhruba 150 000 km a protažení urychlují krátké jízdy a protažené výměny oleje. Mez protažení z úryvku (82 mm do 250 000 km, 84 mm nad) je z dílenského/prodejního zdroje, ne z otevřené dokumentace Mercedesu.",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: OM651 Steuerkette rasselt nach Kaltstart (dílna)",
+              "url": "https://kfz-dietrich.com/blog/mercedes-om651-steuerkette-rasseln-kaltstart-werkstatt/",
+              "misto": "symptomy, první potíže kolem 150 000 km, bez pevného intervalu",
+              "stav": "S"
+            },
+            {
+              "nazev": "kfz-dietrich.com: Steuerketten-Längung OM651 (úryvek výsledků hledání)",
+              "url": "https://kfz-dietrich.com/blog/steuerketten-laengung-om651-ea888-werkstatt/",
+              "misto": "úryvek: limit 82/84 mm, nepotvrzeno otevřením",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Longlife interval z ukazatele stačí i při krátkých jízdách a stání (typická vestavba).",
+          "pravda": "Servisní zdroj uvádí, že náročný provoz (studené starty, krátké jízdy, tažení) interval zhruba půlí. U OM654 odborný tisk upozorňuje na ředění oleje naftou při regeneraci DPF, největší riziko je v krátkých jízdách a městě.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "„Black death“ je jen vymyšlený strašák z fór.",
+          "pravda": "V našich zdrojích je popis jen z blogů prodejců dílů a fór (netěsná měděná podložka, spaliny, kůra). Oficiální bulletin ani svolávací akci k tomu jsme nenašli, proto to vedeme jako častou tezi, ne jako doložený fakt.",
+          "zdroje": [
+            {
+              "nazev": "idpartsblog: Mercedes injector black death (blog prodejce dílů)",
+              "url": "https://idpartsblog.com/2025/10/20/mercedes-injector-black-death-what-it-is-and-how-to-fix-it/",
+              "misto": "úryvek: popis netěsnosti měděné podložky vstřikovače",
+              "stav": "S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mb-om642",
+      "nazev": "3.0 CDI V6 (OM642)",
+      "kod": "OM642 (např. 642.899)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [
+        140
+      ],
+      "euro": [],
+      "od": 0,
+      "do": 0,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz pohání i vyvažovací hřídel a vysokotlaké čerpadlo (jeden sekundární zdroj); výměnný interval nenalezen. Výkon 140 kW uveden jen u verze 642.899 v servisní tabulce.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Sprinter Zahnriemen oder Steuerkette",
+            "url": "https://www.repareo.de/mercedes-benz-sprinter-zahnriemen-oder-steuerkette/",
+            "misto": "text o řetězu, tabulka intervalů „unbekannt“",
+            "stav": "S"
+          },
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 228.51",
+          "MB 229.31",
+          "MB 229.51"
+        ],
+        "viskozita": "",
+        "objemL": 12.5,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Objem 12,5 l shodně ve dvou sekundárních zdrojích; novější ročníky uvádějí navíc 229.52. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Těsnění olejového chladiče bývá netěsné a jeho výměna je pracná; popisují servisní blogy a ruční průvodce (Vito/Viano 3.0 CDI).",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "idpartsblog: Mercedes oil cooler seal leak on 3.0L V6 (blog prodejce dílů)",
+              "url": "https://idpartsblog.com/2018/06/11/mercedes-oil-cooler-seal-leak-on-3-0l-v6-engines/",
+              "misto": "úryvek: netěsnost těsnění olejového chladiče OM642",
+              "stav": "S"
+            },
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Materiálové poškození výfukového potrubí s rizikem pronikání částic do turba, olej z turba na servomotoru, občasné potíže s hlavními ložisky klikové hřídele (Viano/Vito 3.0 CDI): jen jeden ruční průvodce.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Svolávací akce tažného zařízení (nedotažené šrouby) u Sprinteru 906 s OM642, výroba 10/2009 až 03/2010.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog Sprinter 906: Rückrufe (úryvek výsledků hledání)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/906/230971/",
+              "misto": "úryvek: airbag 2005-2018, 14 934 vozů v DE; OM642 tažné zařízení 10/2009-03/2010",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mb-om654",
+      "nazev": "2.0 CDI (OM654)",
+      "kod": "OM654",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": 0,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz je na straně převodovky, jeho výměna je náročná. Pevný interval nenalezen. Rodina OM654 má podle odborného tisku výkony 110 až 180 kW, to je rozsah celé rodiny včetně osobních vozů, ne jen Sprinteru.",
+        "zdroje": [
+          {
+            "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+            "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+            "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 229.52"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "229.52 doporučuje odborný tisk; u častých krátkých jízd zmiňuje vyšší viskozitu (např. 5W-40 místo 0W-20), což u konkrétního Sprinteru nutno ověřit v návodu. Objem a interval nezjištěny. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+            "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+            "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+            "stav": "O"
+          },
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Předčasné opotřebení válečkových vahadel kolem 100 000 až 120 000 km; zpevněná vahadla (díl A6540505701) od motorového čísla 80278367 (od 10. 7. 2018).",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Slabý rozvodový řetěz u části vozů: tisk uvádí asi 5 000 stažených vozů a změnu povlaku (Tritan 15 na 18); rachocení při startu může signalizovat protažení.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Ředění oleje naftou při regeneraci DPF (dodatečný vstřik), nejvíce při krátkých jízdách a ve městě.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Motorová škoda kvůli vadné klikové hřídeli: svolávací akce 02/2022, Sprinter 907/910, V-Klasse a Vito 447 s OM654, výroba 07/2020 až 09/2020, v Německu 27 vozů, celosvětově 72.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+              "misto": "tabulka 14 svolávacích akcí",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Odtoková hadice palivového filtru může škrtat o kryt podlahy (únik nafty): svolávací akce, V-Klasse/Vito 447 s OM654, výroba 07/2020 až 04/2022, celosvětově 30 567 vozů, v Německu 1 033, odkaz KBA 012418.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Mercedes-Rückruf V-Klasse/Vito Kraftstoffverlust (OM654)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/mercedes-rueckruf-kraftstoffverlust-bei-v-klasse-vito/",
+              "misto": "celý článek (23. 1. 2023)",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Longlife interval z ukazatele stačí i při krátkých jízdách a stání (typická vestavba).",
+          "pravda": "Servisní zdroj uvádí, že náročný provoz (studené starty, krátké jízdy, tažení) interval zhruba půlí. U OM654 odborný tisk upozorňuje na ředění oleje naftou při regeneraci DPF, největší riziko je v krátkých jízdách a městě.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mb-m271",
+      "nazev": "1.8 benzín (M271)",
+      "kod": "M271 (271.951)",
+      "palivo": "benzin",
+      "objemCm3": 1800,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2009,
+      "do": 2016,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Nezjištěno.",
+        "zdroje": []
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "5W-30 nebo 5W-40",
+        "objemL": 8,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Viskozity a objem z tabulky sekundárního zdroje (Sprinter 1,8 l, 2009 až 2016); schválení MB nezjištěno. Objem zdvihový 1,8 l z názvu řady, ne z otevřeného technického listu.",
+        "zdroje": [
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    }
+  ]
+}

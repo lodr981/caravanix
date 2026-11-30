@@ -1,7 +1,7 @@
 ---
 titulek: "Elektroblok: co v něm je a co k němu připojit?"
 seoTitulek: "Elektroblok v obytňáku: booster, solár a lithium – Caravanix"
-popis: "Co je elektroblok v hotovém obytňáku (Schaudt, Nordelettronica, CBE a další), co v něm je a jak k němu připojit booster, solár nebo lithiovou baterii. Kdy elektroblok obejít a proč se řídit návodem výrobce."
+popis: "Co je elektroblok v hotovém obytňáku (Schaudt, Nordelettronica, CBE a další), co v něm je a jak k němu připojit booster, solár nebo lithiovou baterii."
 mytus: "„Booster, solár i novou baterii prostě připojím k elektrobloku.“"
 zasada: "Elektroblok je srdce rozvodu 12 V v hotovém obytňáku. Co k němu připojíte a jak, určuje jeho návod a návod přidávaného přístroje. Měnič a další velké odběry vedou vlastním kabelem s pojistkou od baterie."
 karty: [K-LEKCE-0042, K-LEKCE-0043, K-LEKCE-0019, K-LEKCE-0001, K-LEKCE-0006, K-LEKCE-0005, K-VODIC-0013, K-LEKCE-0025]

@@ -1,7 +1,7 @@
 ---
 titulek: "Nástavba je mrtvá. Kde začít hledat?"
-seoTitulek: "Nástavba nejde, vypadává, nenabíjí: hledání závady s multimetrem – Caravanix"
-popis: "Postup krok za krokem, když v obytném voze nejde 12 V, elektrika občas vypadne nebo se baterie nenabíjí: napětí na baterii, BMS, pojistky, vypínač, spoje, kostra a nabíječe. A kdy zavolat elektrikáře."
+seoTitulek: "Elektřina v obytňáku nejde? Hledání závady – Caravanix"
+popis: "Postup krok za krokem, když v obytném voze nejde 12 V, elektrika občas vypadne nebo se baterie nenabíjí: napětí na baterii, BMS, pojistky, vypínač, spoje."
 mytus: "„Nejde nic, takže je odpálená elektronika a půjde to do servisu.“"
 zasada: "Hledejte od baterie ke spotřebiči a měřte napětí: na pólech baterie, za pojistkou, za vypínačem, na spotřebiči. Pojistku měňte jen bez napětí, za stejnou hodnotu a až když znáte příčinu."
 karty: [K-LEKCE-0030, K-LEKCE-0031, K-LEKCE-0021, K-LEKCE-0026, K-LEKCE-0025, K-VODIC-0012, K-VODIC-0021]

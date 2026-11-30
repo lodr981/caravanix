@@ -2,23 +2,36 @@
 // Společný rámec stránek kalkulaček alfy: štítek zkušební verze, nadpis, úvod, ostrůvek (slot) a „jak na to“.
 import Zaklad from "./Zaklad.astro";
 import Cesta from "../components/cesta/Cesta.astro";
-import { Notice } from "@caravanix/ui";
+import { IconWarn, Notice } from "@caravanix/ui";
 import t from "../../../../content/cs/kalkulacky-alfa.json";
 
 interface Props {
   prefix: string;
   jakNaTo?: string[];
+  /** Cesta v krokovníku: elektřina (výchozí) nebo stavba vozu. */
+  cesta?: "elektrina" | "stavba";
+  /** Texty stránky, když nejsou v kalkulacky-alfa.json (nástroje Stavby mají vlastní soubor). */
+  texty?: Record<string, string>;
 }
-const { prefix, jakNaTo = [] } = Astro.props;
-const k = (x: string) => (t as Record<string, string>)[`${prefix}.${x}`] ?? "";
+const { prefix, jakNaTo = [], cesta = "elektrina", texty } = Astro.props;
+const k = (x: string) => ((texty ?? t) as Record<string, string>)[`${prefix}.${x}`] ?? "";
 ---
 
 <Zaklad title={k("title")} description={k("description")} noindex>
   <section class="cx-wrap kalk-uvod">
-    <Notice kind="warn" word={t["spol.draftWord"]}>
-      <p>{t["spol.draftText"]}</p>
-    </Notice>
-    <Cesta pozice="nahore" />
+    {
+      cesta === "stavba" ? (
+        <p class="kalk-stitek">
+          <IconWarn className="cx-icon" aria-hidden="true" />
+          <span>{t["spol.draftTextKratky"]}</span>
+        </p>
+      ) : (
+        <Notice kind="warn" word={t["spol.draftWord"]}>
+          <p>{t["spol.draftText"]}</p>
+        </Notice>
+      )
+    }
+    <Cesta pozice="nahore" cesta={cesta} />
     <h1>{k("h1")}</h1>
     <p class="cx-lead cx-muted">{k("lead")}</p>
   </section>
@@ -37,10 +50,23 @@ const k = (x: string) => (t as Record<string, string>)[`${prefix}.${x}`] ?? "";
       </section>
     )
   }
-  <Cesta pozice="dole" />
+  <Cesta pozice="dole" cesta={cesta} />
 </Zaklad>
 
 <style is:global>
+  /* Nástroje Stavby: štítek zkušební verze v jednom řádku (docs/design/STAVBA.md, oddíl 2). */
+  .kalk-stitek {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 var(--cx-space-3);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--cx-warn-bg);
+    color: var(--cx-warn-fg);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
   .kalk-uvod {
     padding-block: var(--cx-space-7) var(--cx-space-5);
   }
@@ -216,6 +242,11 @@ const k = (x: string) => (t as Record<string, string>)[`${prefix}.${x}`] ?? "";
     display: grid;
     gap: var(--cx-space-3);
     margin: 0;
+  }
+  /* Odkaz na nástroj v textu (lib/odkazy.ts) je běžný odkaz webu. Na tmavém displeji výsledku má barvu
+     akcentu displeje (jako adresa na kartě ke sdílení), ať drží kontrast; fokus přebírá displej sám. */
+  .cx-display .cx-odkaz {
+    color: var(--cx-display-accent);
   }
   .kalk-check input {
     flex: none;

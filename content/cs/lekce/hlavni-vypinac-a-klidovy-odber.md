@@ -1,7 +1,7 @@
 ---
 titulek: "Všechno je vypnuté, a baterie stejně klesá?"
-seoTitulek: "Hlavní vypínač baterie a klidový odběr v obytňáku – Caravanix"
-popis: "Proč se baterie v obytné dodávce vybíjí, i když nic neběží: klidový odběr měniče, regulátoru a monitoru. Kam patří hlavní vypínač baterie a jak vůz připravit na zimu."
+seoTitulek: "Hlavní vypínač a klidový odběr baterie – Caravanix"
+popis: "Proč se baterie v obytné dodávce vybíjí, i když nic neběží: klidový odběr měniče, regulátoru a monitoru."
 mytus: "„Všechno je vypnuté, baterii nic nebere.“"
 zasada: "Vypnuté spotřebiče pořád něco berou. Hlavní vypínač patří do plusu a musí být určený pro stejnosměrný proud; na zimu baterii nechte nabíjet, nebo ji nabijte a od systému odpojte."
 karty: [K-LEKCE-0027, K-LEKCE-0028, K-LEKCE-0005, K-LEKCE-0015, K-LEKCE-0006, K-LEKCE-0002]

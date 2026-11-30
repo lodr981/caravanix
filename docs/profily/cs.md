@@ -40,8 +40,34 @@ obytná dodávka, obytňák, vestavba dodávky, karavan, obytný vůz, ostrovní
 | jakou pojistku na 12v / jakou pojistku na auto | našeptávač Google (cs), 16. 11. 2026, dotaz „jakou pojistku“ | lekce pojistka-chrani-kabel |
 | pojistka 12v (30a, 50a, 100a) | našeptávač Google (cs), 16. 11. 2026, dotaz „pojistka 12v“ | lekce pojistka-chrani-kabel, kalkulačka průřezu |
 | pojistka u baterie | našeptávač Google (cs), 16. 11. 2026 (bez dalších rozšíření, nízká hledanost) | lekce pojistka-chrani-kabel |
+| hmotnost obytné dodávky / kolik váží obytňák (odhad) | odhad, bez dat; ověří Search Console | hmotnost-a-napravy, lekce hmotnost-a-limit-3-5-t |
+| zatížení nápravy / přetížení dodávky / limit 3,5 t (odhad) | odhad, bez dat | hmotnost-a-napravy, lekce hmotnost-a-limit-3-5-t |
+| kalkulačka hmotnosti obytného vozu / nosnost dodávky (odhad) | odhad, bez dat | hmotnost-a-napravy |
+| kolik vody na cestu / nádrž na vodu v obytňáku (odhad) | odhad, bez dat | plánovač vody, lekce voda-v-dodavce |
+| šedá voda v karavanu / odpadní nádrž (odhad) | odhad, bez dat | lekce voda-v-dodavce |
+| čištění nádrže na vodu v karavanu / dezinfekce vody (odhad) | odhad, bez dat | lekce cisteni-a-dezinfekce-vody |
+| zazimování vody v obytňáku (odhad) | odhad, bez dat | lekce zazimovani-vody |
+| proč kape ze stropu v dodávce / kondenzace v obytňáku (odhad) | odhad, bez dat | lekce kondenzace-a-rosny-bod |
+| izolace dodávky / čím izolovat dodávku (odhad) | odhad, bez dat | lekce izolace-dodavky, kalkulačka izolace |
+| rosný bod kalkulačka / skladba stěny dodávky (odhad) | odhad, bez dat | kalkulacka-izolace |
 
 Poznámka: našeptávač ukazuje, co lidé píšou, ne kolik toho hledají. Dotazy „průřez kabelu na 32a / 63a / 16a 400v“ míří na domovní instalaci 230/400 V a pro Caravanix se nehodí. Výraz „kabel do karavanu“ se v našeptávači týká hlavně prodlužovacího kabelu na 230 V.
+
+### Návrh adres a titulků nových stránek (30. 11. 2026, bez dat o hledanosti, fráze jsou odhad)
+
+| Adresa | Titulek (do 60 znaků) | Popis (do 155 znaků) | H1 |
+| --- | --- | --- | --- |
+| `/cs/hmotnost-a-napravy/` | Kalkulačka hmotnosti a náprav obytné dodávky | Spočítejte hmotnost přestavby a zatížení náprav a zjistěte, jestli se vejdete do limitu 3,5 t. Výstup je podklad, ne vážení. | Kolik váží vaše obytná dodávka |
+| `/cs/plan-vody/` | Plánovač vody v obytné dodávce | Kolik čisté vody potřebujete na cestu a jak velkou nádrž na šedou vodu zvolit. Spočítejte podle počtu lidí a dnů bez doplnění. | Kolik vody na cestu |
+| `/cs/kalkulacka-izolace/` | Kalkulačka izolace a kondenzace v dodávce | Zjistěte rosný bod, orientační skladbu stěny a kde v dodávce hrozí kondenzace. Podle teploty, vlhkosti a tloušťky izolace. | Izolace a kondenzace v dodávce |
+| `/cs/lekce/izolace-dodavky/` | Izolace dodávky: čím izolovat a na co si dát pozor | Jak izolovat obytnou dodávku: materiály, tepelné mosty, parozábrana a pořadí vrstev. Bez zbytečné chemie a s vysvětlením proč. | Jak izolovat obytnou dodávku |
+| `/cs/lekce/kondenzace-a-rosny-bod/` | Proč kape ze stropu v dodávce: kondenzace a rosný bod | Kde se v obytné dodávce sráží vlhkost, co je rosný bod a jak kondenzaci omezit větráním, izolací a parozábranou. | Proč mi kape ze stropu |
+| `/cs/lekce/voda-v-dodavce/` | Voda v obytné dodávce: čistá, šedá a černá | Jak funguje voda v obytňáku: čistá nádrž, čerpadlo, šedá a černá voda, kolik čeho potřebujete a kam s odpadem. | Voda v obytné dodávce |
+| `/cs/lekce/cisteni-a-dezinfekce-vody/` | Čištění a dezinfekce vodního okruhu v karavanu | Jak vyčistit a dezinfikovat nádrž a rozvody vody v obytňáku, co do vody smíte přidávat a čemu se vyhnout. | Čištění a dezinfekce vody |
+| `/cs/lekce/zazimovani-vody/` | Zazimování vody v obytné dodávce krok za krokem | Jak vypustit a zazimovat vodu v obytňáku, aby nepopraskalo čerpadlo, bojler a potrubí. Postup a časté chyby. | Zazimování vody |
+| `/cs/hledat/` | Hledání – Caravanix | Hledejte v příručkách a kalkulačkách Caravanix. | Hledání |
+
+Výsledky hledání (`/cs/hledat/`) mají `noindex, follow`: stránka bez vlastního obsahu, jen výpis podle dotazu, by v indexu vytvářela slabé a duplicitní adresy; vyhledávač najde příručky a kalkulačky přímo. Fráze: u každé stránky 3–5 z tabulky výše (odhad), skutečná data přinese Search Console po spuštění. Hlavní kalkulačky mají titulek a H1 podle fráze, ne podle názvu funkce.
 
 ## Místní karty k vytvoření (doplní autor země a strážce licencí)
 

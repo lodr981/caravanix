@@ -12,6 +12,7 @@ import { doporuceniVyrobcu, spotrebice } from "@caravanix/data";
 import { Cislo, CisloPosuvnik, NBSP, Prevzato, Sdileni, cislo, fill, fmt, useStavVUrl, useUlozDoCesty, type Texts } from "./kalk/spolecne.tsx";
 import "./PruvodceZapojenim.css";
 import "./Kontroly.css";
+import { Odkazy } from "../lib/odkazy.ts";
 
 /** Nabídka spotřebičů 12 V. Příkony z katalogu spotřebičů (K-SPOTR), zásuvka a světla jako v projektu R1. */
 const NABIDKA: (SpotrebicZapojeni & { katalog: string })[] = [
@@ -344,7 +345,7 @@ export function PruvodceZapojenim({ t, ts, tb }: { t: Texts; ts: Texts; tb: Text
               { value: "24", label: `24${NBSP}V`, sub: t["napeti24"] },
             ]}
           />
-          <CisloPosuvnik t={t} chyba={t["rozsah"]!} label={t["baterie"]!} unit="Ah" value={s.ah} onChange={(ah) => set({ ah })} od={50} do={400} krok={10} min={10} max={2000} hint={t["baterieHint"]} />
+          <CisloPosuvnik t={t} chyba={t["rozsah"]!} label={t["baterie"]!} unit="Ah" value={s.ah} onChange={(ah) => set({ ah })} od={50} do={400} krok={10} min={10} max={2000} hint={<Odkazy text={t["baterieHint"]} aktualni="/cs/zapojeni/" />} />
           <Cislo label={t["bms"]} unit="A" value={s.bms} onChange={(bms) => set({ bms })} min={1} max={1000} chyba={t["rozsah"]!} hint={t["bmsHint"]} />
           <SegmentedControl
             legend={t["nb"]}

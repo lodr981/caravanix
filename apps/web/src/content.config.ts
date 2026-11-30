@@ -15,6 +15,10 @@ const lekceCs = defineCollection({
     poradi: z.number(),
     /** Ilustrace nad textem: složka v public/obrazky a soubor varianty (např. scena-zima/v2). */
     obrazek: z.object({ cesta: z.string(), alt: z.string() }).optional(),
+    /** Téma příručky: elektřina (výchozí) nebo stavba vozu (vlna 2, docs/design/STAVBA.md). */
+    tema: z.enum(["elektrina", "stavba"]).default("elektrina"),
+    /** Komiks nad textem: klíč v content/cs/komiksy.json. */
+    komiks: z.string().optional(),
   }),
 });
 

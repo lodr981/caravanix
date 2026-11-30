@@ -1,0 +1,28 @@
+---
+// Hmotnost a nápravy (docs/KALKULACKY_ALFA.md, kapitola Q; návrh docs/design/STAVBA.md, oddíl 3). Krok 3 cesty Stavba.
+// Komiks „Proč to tak je“ jen tehdy, když ilustrátor dodal všechna políčka (lib/obrazky.ts).
+import KalkStranka from "../../layouts/KalkStranka.astro";
+import { KalkHmotnost, type PrikladHmotnosti } from "../../components/kalk/KalkHmotnost.tsx";
+import { Comic } from "@caravanix/ui";
+import { komiks } from "../../lib/obrazky.ts";
+import alfa from "../../../../../content/cs/kalkulacky-alfa.json";
+import hm from "../../../../../content/cs/hmotnost.json";
+
+const { priklady, ...texty } = hm as Record<string, unknown> & { priklady: PrikladHmotnosti[] };
+const hmTexty = texty as Record<string, string>;
+// Ostrůvek dostane jen texty stránky a společné texty kalkulaček (sdílení, rozsah polí), ne celý soubor alfy.
+const t = { ...Object.fromEntries(Object.entries(alfa).filter(([k]) => k.startsWith("spol."))), ...hmTexty };
+const k = komiks("hmotnost");
+---
+
+<KalkStranka prefix="hm" cesta="stavba" texty={hmTexty}>
+  <KalkHmotnost client:load t={t} priklady={priklady} />
+  {
+    k && (
+      <section class="hm-komiks" aria-labelledby="hm-komiks-h">
+        <h2 id="hm-komiks-h">{hmTexty["hm.komiks.h2"]}</h2>
+        <Comic title={k.title} label={k.label} panels={k.panels.map((p) => ({ ...p, width: 1200, height: 800 }))} />
+      </section>
+    )
+  }
+</KalkStranka>

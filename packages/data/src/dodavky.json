@@ -1,0 +1,4059 @@
+{
+  "datum": "2026-11-29",
+  "modely": [
+    {
+      "skupina": "stellantis",
+      "id": "ducato-x250",
+      "znacka": "Fiat",
+      "model": "Ducato",
+      "generace": "X250",
+      "od": 2006,
+      "do": 2014,
+      "dvojcata": [
+        "Citroën Jumper II",
+        "Peugeot Boxer II"
+      ],
+      "motory": [
+        "p22dte-2-2-hdi-multijet",
+        "fiat-2-3-multijet-f1ae",
+        "f1c-3-0-multijet-hdi"
+      ],
+      "poznamka": "Motory Euro 4 a 5, olej Fiat 9.55535 N2 nebo S1. Rozvod 2.3 je řemen, výměna nejpozději po 5 letech i bez nájezdu. Comfort-Matic od 2008.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+          "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+          "stav": "O"
+        },
+        {
+          "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+          "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+          "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Basisfahrzeuge von gebrauchten Wohnmobilen (cituje TÜV-Report, aktualizováno 25. 10. 2021)",
+          "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-maengelreport/",
+          "misto": "odstavec Fiat Ducato / Peugeot Boxer / Citroën Jumper (stáří 9-10 let)",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "ducato-x290",
+      "znacka": "Fiat",
+      "model": "Ducato",
+      "generace": "X290 (faceliftovaný X250 od 2014)",
+      "od": 2014,
+      "do": 2021,
+      "dvojcata": [
+        "Citroën Jumper II",
+        "Peugeot Boxer II"
+      ],
+      "motory": [
+        "fiat-2-0-multijet-115",
+        "fiat-2-3-multijet-f1ae",
+        "fiat-2-3-multijet-ii-f1agl",
+        "f1c-3-0-multijet-hdi"
+      ],
+      "poznamka": "Euro 5 až 6, od 2019 AdBlue u 2.3. Ducato 2016-2021 uvádí ADAC mezi nejhoršími v dodávkách.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+          "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+          "stav": "O"
+        },
+        {
+          "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+          "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+          "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Pannenstatistik 2026",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+          "misto": "kategorie Transporter/Vans: Fiat Ducato 2016-2021 a 2023 a Renault Master 2019 mezi nejhoršími; Boxer, Jumper, Jumpy/Expert, Movano v textu nejsou",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "ducato-2021",
+      "znacka": "Fiat",
+      "model": "Ducato",
+      "generace": "facelift 2021 a 2024",
+      "od": 2021,
+      "do": null,
+      "dvojcata": [
+        "Citroën Jumper",
+        "Peugeot Boxer",
+        "Opel Movano"
+      ],
+      "motory": [
+        "dw12ru-2-2-multijet3-bluehdi"
+      ],
+      "poznamka": "Nový 2.2 Multijet3 nahradil 2.3, Euro 6d-Final, devítistupňový automat v nabídce. Druhý facelift 2024 podle zadání, v našich zdrojích potvrzen jen ADAC katalogem (model 07/2025). Elektrický e-Ducato jen zmíněn, údaje nenalezeny.",
+      "zdroje": [
+        {
+          "nazev": "SMMT: New Ducato launched with advanced diesel engine (2021, úryvek výsledku)",
+          "url": "https://www.smmt.co.uk/2021/06/new-ducato-launched-with-advanced-diesel-engine-in-vehicle-and-safety-technology/",
+          "misto": "úryvek: nový 2.2 Multijet3 nahrazuje 2.3, Euro 6d-Final",
+          "stav": "S"
+        },
+        {
+          "nazev": "ADAC Autokatalog: Ducato Kastenwagen 30 L1H1 180 Multijet3 Automatik (11/21-08/22)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/ducato/250-facelift-3/323803/",
+          "misto": "Allgemeine Daten: 2184 cm3, 132 kW, 450 Nm, kód motoru 46348913, AdBlue 19 l",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+          "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+          "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "jumper-boxer-x250",
+      "znacka": "Citroën / Peugeot",
+      "model": "Jumper / Boxer",
+      "generace": "II (X250)",
+      "od": 2006,
+      "do": 2014,
+      "dvojcata": [
+        "Fiat Ducato X250"
+      ],
+      "motory": [
+        "p22dte-2-2-hdi-multijet",
+        "f1c-3-0-multijet-hdi"
+      ],
+      "poznamka": "Motory 2.2 HDi a 3.0 HDi. Podle TÜV častěji netěsný olej než Ducato.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+          "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Basisfahrzeuge von gebrauchten Wohnmobilen (cituje TÜV-Report, aktualizováno 25. 10. 2021)",
+          "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-maengelreport/",
+          "misto": "odstavec Fiat Ducato / Peugeot Boxer / Citroën Jumper (stáří 9-10 let)",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "jumper-boxer-x290",
+      "znacka": "Citroën / Peugeot",
+      "model": "Jumper / Boxer",
+      "generace": "II (od 2014) a 2.2 BlueHDi od 2019",
+      "od": 2014,
+      "do": 2021,
+      "dvojcata": [
+        "Fiat Ducato X290"
+      ],
+      "motory": [
+        "p22dte-2-2-hdi-multijet",
+        "dw12ru-2-2-multijet3-bluehdi",
+        "psa-2-0-bluehdi-dw10f"
+      ],
+      "poznamka": "Ověřen jen Jumper (Haynes); Boxer stejné motory, vlastní stránka Haynes nebyla otevřena.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+          "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "movano-2021",
+      "znacka": "Opel",
+      "model": "Movano",
+      "generace": "C",
+      "od": 2021,
+      "do": null,
+      "dvojcata": [
+        "Fiat Ducato",
+        "Citroën Jumper",
+        "Peugeot Boxer"
+      ],
+      "motory": [
+        "dw12ru-2-2-multijet3-bluehdi"
+      ],
+      "poznamka": "Dvojče od 2021; zahrnuto v svolávací akci vratného vedení paliva (kód KTY). Samostatné údaje o motorech nenalezeny.",
+      "zdroje": [
+        {
+          "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+          "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+          "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "jumpy-expert-scudo-2007",
+      "znacka": "Citroën / Peugeot / Fiat",
+      "model": "Jumpy / Expert / Scudo",
+      "generace": "II/III (2007-2016)",
+      "od": 2007,
+      "do": 2016,
+      "dvojcata": [],
+      "motory": [
+        "psa-1-6-hdi-dv6",
+        "psa-2-0-hdi-dw10"
+      ],
+      "poznamka": "Haynes udává různé intervaly rozvodu pro bratrské Jumpy (10 let) a Scudo (5 let).",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+          "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+          "stav": "O"
+        },
+        {
+          "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+          "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "jumpy-expert-scudo-2016",
+      "znacka": "Citroën / Peugeot / Fiat",
+      "model": "Jumpy / Expert / Scudo",
+      "generace": "IV (od 2016)",
+      "od": 2016,
+      "do": null,
+      "dvojcata": [],
+      "motory": [
+        "psa-1-5-1-6-bluehdi",
+        "psa-2-0-bluehdi-dw10f"
+      ],
+      "poznamka": "Euro 6 BlueHDi. Svolávací akce AdBlue u vozů 07/2022 až 01/2024 (jen úryvek).",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+          "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto-motor-und-sport / web.de: svolávací akce Stellantis 2024-2025 (úryvek, KBA 15829R Jumpy / Spacetourer 07/2022-01/2024)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-stellantis-transporter-abgaswerte-sind-zu-hoch/",
+          "misto": "úryvek výsledku hledání; nutno ověřit v databázi KBA",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "transporter-t5",
+      "znacka": "Volkswagen",
+      "model": "Transporter / Multivan / California",
+      "generace": "T5 (T5.1 2003-2009, T5.2 facelift 2009-2015)",
+      "od": 2003,
+      "do": 2015,
+      "dvojcata": [],
+      "motory": [
+        "vw-1-9-tdi-pd",
+        "vw-2-5-tdi-r5-pd",
+        "vw-2-0-tdi-ea189-t5",
+        "vw-2-0-bitdi-cfca"
+      ],
+      "poznamka": "ADAC: ochrana proti korozi se proti předchůdci výrazně zlepšila; doporučuje facelift s DSG, protože je robustnější než měničová automatika. Časté nálezy na STK: brzdy, koroze výfuku, elektrika. ADAC Pannenstatistik: střední pole, mladší ročníky lepší (36,2 poruch na 1 000 u ročníku 2003, 22,3 u 2015).",
+      "zdroje": [
+        {
+          "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+          "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+          "stav": "O"
+        },
+        {
+          "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+          "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+          "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+          "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "transporter-t6",
+      "znacka": "Volkswagen",
+      "model": "Transporter / Multivan / California",
+      "generace": "T6",
+      "od": 2015,
+      "do": 2019,
+      "dvojcata": [],
+      "motory": [
+        "vw-2-0-tdi-ea288-t6",
+        "vw-2-0-bitdi-ea288-t6",
+        "vw-2-0-tsi-t6"
+      ],
+      "poznamka": "Dílna: 7stupňová DQ500, olej v převodovce po 60 000 km. Rückruf zámků dveří (2021).",
+      "zdroje": [
+        {
+          "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+          "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+          "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+          "stav": "O"
+        },
+        {
+          "nazev": "autohaus.de: KBA überwacht VW T6-Rückruf (Türen)",
+          "url": "https://www.autohaus.de/nachrichten/autohersteller/kba-ueberwacht-vw-t6-rueckruf-tueren-koennten-bei-fahrt-aufgehen-2941181",
+          "misto": "jen úryvek: Bowdenzüge zámků, 67 000 vozidel v D",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "transporter-t61",
+      "znacka": "Volkswagen",
+      "model": "Transporter / Multivan / California",
+      "generace": "T6.1",
+      "od": 2019,
+      "do": 2024,
+      "dvojcata": [],
+      "motory": [
+        "vw-2-0-tdi-ea288-t6",
+        "vw-2-0-bitdi-ea288-t6",
+        "vw-2-0-tsi-t6"
+      ],
+      "poznamka": "Facelift 2019: elektromechanické řízení, mnoho řídicích jednotek a dva SCR katalyzátory (u 204 PS Twindosing). Údaje o T6 a T6.1 jsou u motorů sloučeny.",
+      "zdroje": [
+        {
+          "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+          "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+          "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "odstavce VW Transporter a VW Crafter",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "multivan-t7",
+      "znacka": "Volkswagen",
+      "model": "Multivan",
+      "generace": "T7",
+      "od": 2021,
+      "do": null,
+      "dvojcata": [],
+      "motory": [
+        "vw-t7-tdi",
+        "vw-t7-tsi-ehybrid"
+      ],
+      "poznamka": "Jen DSG, žádná manuální převodovka. ADAC: slabším místem elektronika (infotainment), startovací baterie. Zdroj k stavu 28. 8. 2026.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+          "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "transporter-2024",
+      "znacka": "Volkswagen",
+      "model": "Transporter (nový)",
+      "generace": "od 2024",
+      "od": 2024,
+      "do": null,
+      "dvojcata": [
+        "Ford Transit Custom (druhá generace)"
+      ],
+      "motory": [],
+      "poznamka": "Vývojově dvojče Transitu Customu. Máme jen úryvek: PHEV 2,5 l benzin + elektromotor, systémový výkon 171 kW (údaj z katalogu Fordu); motory VW jsme neotevřeli.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Ford Transit Custom 2.5 Duratec PHEV (dvojče nového Transporteru)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/transit-custom/2generation/335499",
+          "misto": "jen úryvek z výsledků hledání: PHEV 2,5 l, 171 kW systémový výkon",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "crafter-1",
+      "znacka": "Volkswagen",
+      "model": "Crafter",
+      "generace": "I (2E/2F)",
+      "od": 2006,
+      "do": 2016,
+      "dvojcata": [
+        "Mercedes-Benz Sprinter W906 (stavba většinou shodná, jiné motory, přední část a světla)"
+      ],
+      "motory": [
+        "vw-crafter-2-5-tdi",
+        "vw-crafter-2-0-tdi-ea189"
+      ],
+      "poznamka": "2.5 TDI do cca 2012, od 2011 2.0 TDI. TÜV-Report: po 9 až 10 letech 49,1 % bez závad, starší kusy rezivějí na zádi.",
+      "zdroje": [
+        {
+          "nazev": "Wikipedie (de): VW Crafter",
+          "url": "https://de.wikipedia.org/wiki/VW_Crafter",
+          "misto": "tabulky motorů Crafter I a II, shoda se Sprinterem W906",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Sprinter, Ducato & Co. (TÜV-Report, Basisfahrzeuge)",
+          "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+          "misto": "odstavec VW Crafter",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+          "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "crafter-2",
+      "znacka": "Volkswagen",
+      "model": "Crafter",
+      "generace": "II (SY/SZ)",
+      "od": 2017,
+      "do": null,
+      "dvojcata": [],
+      "motory": [
+        "vw-crafter-2-0-tdi-ea288"
+      ],
+      "poznamka": "Verze s pohonem předních kol (75 a 90 kW), zadních kol (103 kW a výš); k dispozici i e-Crafter.",
+      "zdroje": [
+        {
+          "nazev": "Wikipedie (de): VW Crafter",
+          "url": "https://de.wikipedia.org/wiki/VW_Crafter",
+          "misto": "tabulky motorů Crafter I a II, shoda se Sprinterem W906",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+          "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "caddy",
+      "znacka": "Volkswagen",
+      "model": "Caddy",
+      "generace": "bez rozboru (stručně)",
+      "od": 0,
+      "do": null,
+      "dvojcata": [],
+      "motory": [],
+      "poznamka": "Caddy jsme v rozpočtu nerozebírali; vhodné jako samostatné zadání.",
+      "zdroje": []
+    },
+    {
+      "skupina": "mercedes",
+      "id": "sprinter-w906",
+      "znacka": "Mercedes-Benz",
+      "model": "Sprinter",
+      "generace": "W906",
+      "od": 2006,
+      "do": 2018,
+      "dvojcata": [],
+      "motory": [
+        "mb-om646",
+        "mb-om651",
+        "mb-om642",
+        "mb-m271"
+      ],
+      "poznamka": "Rez karosérie u W906 uvádí jen úryvek portálu carwiki, TÜV-report 2025 u Sprinteru korozi nezmiňuje. Svolávací akce airbagu řidiče (Takata) pro výrobu 2005 až 2018, 14 934 vozů v Německu.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Sprinter 906: Rückrufe (úryvek výsledků hledání)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/906/230971/",
+          "misto": "úryvek: airbag 2005-2018, 14 934 vozů v DE; OM642 tažné zařízení 10/2009-03/2010",
+          "stav": "S"
+        },
+        {
+          "nazev": "carwiki.de: Sprinter W906 (úryvek výsledků hledání, stránka vrátila 403)",
+          "url": "https://carwiki.de/?p=129496",
+          "misto": "úryvek: rez karosérie u W906",
+          "stav": "S"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "mercedes",
+      "id": "sprinter-w907-910",
+      "znacka": "Mercedes-Benz",
+      "model": "Sprinter",
+      "generace": "W907/W910 (VS30)",
+      "od": 2018,
+      "do": null,
+      "dvojcata": [],
+      "motory": [
+        "mb-om651",
+        "mb-om654"
+      ],
+      "poznamka": "Pro vestavbu: nový Sprinter VS30 má 14 svolávacích akcí v tabulce ADAC (brzdové třmeny, hadice, zkrat pedálu, torzní stabilizátor 4x4 a další; většinou omezené období výroby). U ojetiny vždy ověřit podle VIN. ADAC Pannenstatistik 2026 řadí Sprinter mezi nejlepší ve třídě.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+          "misto": "tabulka 14 svolávacích akcí",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Pannenstatistik 2026",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+          "misto": "Modellvergleich: Sieger & Verlierer, Transporter/Vans",
+          "stav": "O"
+        },
+        {
+          "nazev": "mbpassion.de: ADAC Pannenstatistik 2026, Sprinter bleibt Klassenbester (úryvek)",
+          "url": "https://mbpassion.de/2026/06/adac-pannenstatistik-2026-mercedes-benz-sprinter-bleibt-klassenbester/",
+          "misto": "úryvek",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "skupina": "mercedes",
+      "id": "vito-w639",
+      "znacka": "Mercedes-Benz",
+      "model": "Vito / Viano",
+      "generace": "W639",
+      "od": 2003,
+      "do": 2014,
+      "dvojcata": [],
+      "motory": [
+        "mb-om646",
+        "mb-om651"
+      ],
+      "poznamka": "Rez u W639 je podle ručního průvodce hlavně problém vozů do 2006 (dveře, zadní klapka, prahy), po 2010 prý okrajový. Svolávací akce airbagu Takata pro výrobu 12/2002 až 02/2006, KBA 15198R, 60 245 vozů v Německu. Benzínové a V6 varianty zde nerozebíráme.",
+      "zdroje": [
+        {
+          "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+          "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+          "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+          "stav": "S"
+        },
+        {
+          "nazev": "ORF/ADAC: Rückruf Vito/Viano W639, Takata (úryvek výsledků hledání, KBA 15198R)",
+          "url": "https://orf.at/stories/3400282/",
+          "misto": "úryvek: 222 969 vozů celosvětově, 60 245 v DE, výroba 12/2002-02/2006",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "skupina": "mercedes",
+      "id": "vito-w447",
+      "znacka": "Mercedes-Benz",
+      "model": "Vito / V-Klasse",
+      "generace": "W447",
+      "od": 2014,
+      "do": null,
+      "dvojcata": [],
+      "motory": [
+        "mb-om651",
+        "mb-om654"
+      ],
+      "poznamka": "OM654 u W447 od 05/2019 (podle tabulky svolávacích akcí ADAC). Pro vestavbu relevantní zejména verze s pohonem zadních kol; podrobnosti nezjišťovány.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+          "misto": "tabulka 14 svolávacích akcí",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto motor und sport: Mercedes-Rückruf V-Klasse/Vito Kraftstoffverlust (OM654)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/mercedes-rueckruf-kraftstoffverlust-bei-v-klasse-vito/",
+          "misto": "celý článek (23. 1. 2023)",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "renault",
+      "id": "master-ii",
+      "znacka": "Renault",
+      "model": "Master",
+      "generace": "II",
+      "od": 0,
+      "do": 2010,
+      "dvojcata": [
+        "Opel Movano A",
+        "Nissan Interstar"
+      ],
+      "motory": [
+        "renault-g9u"
+      ],
+      "poznamka": "Pro vestavbu: starší generace, nejčastěji 2.5 dCi G9U s řemenem. Konec 2010 podle zadání; začátek generace nezjištěn. Dvojčata z obecné znalosti, nepotvrzena otevřeným zdrojem.",
+      "zdroje": [
+        {
+          "nazev": "cararac.com: motorový olej Renault Master (tabulka objemů)",
+          "url": "https://cararac.com/engine_oil/renault/master.html",
+          "misto": "tabulka M9T 8 l, G9U 7,5 l",
+          "stav": "S"
+        },
+        {
+          "nazev": "carwiki.de: Zahnriemenwechsel Renault Master (úryvek, stránka vrátila 403)",
+          "url": "https://carwiki.de/zahnriemenwechsel-renault-master/",
+          "misto": "úryvek: 160 000 km nebo 6 let, podle řady",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "skupina": "renault",
+      "id": "master-iii",
+      "znacka": "Renault",
+      "model": "Master",
+      "generace": "III",
+      "od": 2010,
+      "do": 2024,
+      "dvojcata": [
+        "Opel Movano B (do 2021)",
+        "Nissan NV400"
+      ],
+      "motory": [
+        "renault-m9t"
+      ],
+      "poznamka": "Pro vestavbu: nejrozšířenější Master v bazarech, motor 2.3 dCi M9T. Dvojčata Movano B a NV400 sdílejí motor M9T. Rez, únik oleje a závady brzd od šestého roku (TÜV-report); svolávací akce palivové hadice 14121R.",
+      "zdroje": [
+        {
+          "nazev": "mymotorlist.com: Renault M9T (úryvek výsledků hledání)",
+          "url": "https://mymotorlist.com/engines/renault/m9t/",
+          "misto": "úryvek: M9T od 2010 v Master 3, Movano B, NV400",
+          "stav": "S"
+        },
+        {
+          "nazev": "auto motor und sport: Renault Master Rückruf, KBA 14121R",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-renault-master-brandgefahr/",
+          "misto": "celý článek (22. 8. 2024)",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+          "stav": "O"
+        },
+        {
+          "nazev": "Renault návod k obsluze Master 3 phase 1",
+          "url": "https://www.user-manual.renault.com/nb/node/20287",
+          "misto": "kapitola technické údaje: motor M9T, 2 299 cm3",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "skupina": "renault",
+      "id": "master-iv",
+      "znacka": "Renault",
+      "model": "Master",
+      "generace": "IV",
+      "od": 2024,
+      "do": null,
+      "dvojcata": [],
+      "motory": [
+        "renault-2-0-blue-dci"
+      ],
+      "poznamka": "Naftové verze 2,0 l ve výkonech 77 až 125 kW; ADAC uvádí 150 k = 110 kW. K prodejnímu startu a emisní normě nenalezen jistý údaj (Euro 6e potvrzeno jen u Master III facelift).",
+      "zdroje": [
+        {
+          "nazev": "mobile.de: Renault Master (IV) (úryvek výsledků hledání)",
+          "url": "https://www.mobile.de/auto/renault/master/iv/modell/",
+          "misto": "úryvek: 2,0 l diesel 77-125 kW, jaro 2024",
+          "stav": "S"
+        },
+        {
+          "nazev": "ADAC Autokatalog Renault Master IV Blue dCi 150 (úryvek)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/master/iv/336012/",
+          "misto": "úryvek: 110 kW / 150 PS, od 09/2024",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "skupina": "renault",
+      "id": "trafic-ii",
+      "znacka": "Renault",
+      "model": "Trafic",
+      "generace": "II",
+      "od": 2001,
+      "do": 2014,
+      "dvojcata": [
+        "Opel Vivaro A"
+      ],
+      "motory": [
+        "renault-m9r"
+      ],
+      "poznamka": "Mezi motory se v katalogu ADAC objevuje i 1,9 dCi (verze 2001 až 2006); podrobnosti k Trafic II jsem z otevřených zdrojů nezískal. Dvojčata z obecné znalosti.",
+      "zdroje": []
+    },
+    {
+      "skupina": "renault",
+      "id": "trafic-iii",
+      "znacka": "Renault",
+      "model": "Trafic",
+      "generace": "III",
+      "od": 2014,
+      "do": null,
+      "dvojcata": [
+        "Opel Vivaro B (do 2019)",
+        "Fiat Talento"
+      ],
+      "motory": [
+        "renault-r9m",
+        "renault-m9r"
+      ],
+      "poznamka": "Motory 1.6 dCi (R9M) 90 až 145 k a 2.0 dCi (M9R) 110, 120, 130 k podle Haynes plánu. Dvojčata z obecné znalosti.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+          "misto": "tabulky R9M a M9R",
+          "stav": "S"
+        },
+        {
+          "nazev": "ADAC Autokatalog Renault Trafic III (úryvek, svolávací akce ruční brzda)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/trafic/iii/243135",
+          "misto": "úryvek: svolávací akce lanka parkovací brzdy, vodítko pásu, štítek tlaku",
+          "stav": "S"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+          "stav": "O"
+        }
+      ]
+    }
+  ],
+  "motory": [
+    {
+      "skupina": "stellantis",
+      "id": "p22dte-2-2-hdi-multijet",
+      "nazev": "2.2 HDi / 2.2 Multijet (P22DTE, od cca 2011 PUMA-C s DPF)",
+      "kod": "P22DTE (4HU, 4HV, 4HM), PUMA-C (4HG, 4HH, 4HJ)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2006,
+      "do": 2016,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Haynes (Ducato i Jumper) u těchto motorů interval rozvodu neuvádí. Obchod nabízí sadu rozvodového řetězu pro Boxer 2.2 HDi 150 s intervalem 150 000 km, ale jen jako úryvek, ne od výrobce. Interval výrobce nenalezen.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Autodoc: sada rozvodového řetězu Boxer 2.2 HDi 150 4x4 (obchod, stránka vrátila 403, jen úryvek)",
+            "url": "https://www.autodoc.co.uk/car-parts/timing-chain-kit-15065/peugeot/boxer/boxer-box/139364-2-2-hdi-150-4x4",
+            "misto": "úryvek: řetěz, 150 000 km",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-S1"
+        ],
+        "viskozita": "5W-30",
+        "objemL": 0,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Fiat 2.2 Multijet 100 bez DPF: 40 000 km (Haynes). Boxer/Jumper P22DTE 40 000 km / 24 měs., varianta PUMA-C s FAP 48 000 km / 24 měs. (Haynes, Jumper). Obchod Augustin uvádí 45 000 km / 2 roky a S1 5W-30 pro Ducato 2.2 2006-2013; objem a specifikace pro PSA verzi nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Podle redakce promobil (2021) je u Ducata méně úniků oleje z motoru než u pohonů Peugeot a Citroën, bez čísel a bez uvedení konkrétního motoru; text to neuvádí jako údaj TÜV-Reportu.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "promobil: Basisfahrzeuge von gebrauchten Wohnmobilen (cituje TÜV-Report, aktualizováno 25. 10. 2021)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-maengelreport/",
+              "misto": "odstavec Fiat Ducato / Peugeot Boxer / Citroën Jumper (stáří 9-10 let)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "EGR: po výměně ventilu u 2.2 (2006-2014) se prý vrací kódy P0401/P0402. Výrobce dílů uvádí záměnu dvou podobných ventilů, zoxidované konektory a zastaralý software řídicí jednotky.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "Triscan: Be careful, EGR valves 2.2 TDCi/HDi 2006-2014 (Transit, Jumper, Boxer)",
+              "url": "https://triscan.dk/en/be-careful-egr-valves-22-tdci-hdi-2006-2014-transit-jumper-and-boxer",
+              "misto": "celý článek (výrobce náhradních dílů, ne nezávislý zdroj)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Téma z fór: bílý kouř při regeneraci DPF, pátý vstřikovač (řešení fórových příspěvků nejsou ověřená).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "frenchcarforum.co.uk: Boxer 2.2 HDI white smoke during regen (fórum, jen téma)",
+              "url": "https://frenchcarforum.co.uk/forum/viewtopic.php?p=737769",
+              "misto": "téma bílý kouř při regeneraci DPF",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Řetěz vydrží celý život motoru, takže se nemusí řešit.",
+          "pravda": "V otevřených servisních plánech (Haynes) není interval výměny řetězu u tohoto motoru uveden a obchody prodávají sady řetězu s intervalem 150 000 km. Z našich zdrojů nelze potvrdit ani vyvrátit; vhodné je ověřit u dílny podle kódu motoru.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+              "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+              "stav": "O"
+            },
+            {
+              "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+              "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+              "stav": "O"
+            },
+            {
+              "nazev": "Autodoc: sada rozvodového řetězu Boxer 2.2 HDi 150 4x4 (obchod, stránka vrátila 403, jen úryvek)",
+              "url": "https://www.autodoc.co.uk/car-parts/timing-chain-kit-15065/peugeot/boxer/boxer-box/139364-2-2-hdi-150-4x4",
+              "misto": "úryvek: řetěz, 150 000 km",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Po výměně EGR ventilu je chyba definitivně pryč.",
+          "pravda": "Výrobce náhradních dílů sám uvádí, že kódy P0401/P0402 po výměně často zůstávají (špatný typ ventilu, zoxidované konektory, starý software). Zdroj je výrobce dílů, ne nezávislý test.",
+          "zdroje": [
+            {
+              "nazev": "Triscan: Be careful, EGR valves 2.2 TDCi/HDi 2006-2014 (Transit, Jumper, Boxer)",
+              "url": "https://triscan.dk/en/be-careful-egr-valves-22-tdci-hdi-2006-2014-transit-jumper-and-boxer",
+              "misto": "celý článek (výrobce náhradních dílů, ne nezávislý zdroj)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "fiat-2-0-multijet-115",
+      "nazev": "2.0 Multijet 115 (Ducato)",
+      "kod": "250A1000 (do 2016), 250A2000 (od 2015)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "5",
+        "6"
+      ],
+      "od": 2011,
+      "do": 2019,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 144000,
+        "vymenaLet": 5,
+        "poznamka": "144 000 km / 60 měsíců; při těžkém provozu 48 měsíců (Haynes, údaje podle Fiat plánu).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-S1 (Euro 5)",
+          "Fiat 9.55535-DS1 (Euro 6)"
+        ],
+        "viskozita": "5W-30 (Euro 5), 0W-30 (Euro 6)",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Podle servisního ukazatele, nejpozději 24 měsíců (Haynes); obchod Augustin uvádí 45 000 km / 2 roky. Objem nenalezen.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "skupina": "stellantis",
+      "id": "fiat-2-3-multijet-f1ae",
+      "nazev": "2.3 Multijet (F1AE, Euro 4 a 5)",
+      "kod": "F1AE0481D, F1AE0481N, F1AE3481G, F1AE3481D, F1AE3481E",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "4",
+        "5"
+      ],
+      "od": 2006,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 180000,
+        "vymenaLet": 5,
+        "poznamka": "180 000 km / 60 měsíců (F1AE0481D, 0481N), 192 000 km / 60 měsíců (F1AE3481x); při těžkém provozu 48 měsíců. U F1AE0481D navíc kontrola napnutí po 90 000 km (Haynes). Redakce promobil radí výměnu nejpozději po 7 letech.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "promobil: Pflege für den Ducato-Dieselmotor (31. 3. 2025)",
+            "url": "https://www.promobil.de/tipps/werterhalt-im-wohnmobil-pflege-fuer-den-ducato-diesel-motor/",
+            "misto": "rady k DPF, palivovému filtru, rozvodovému řemenu (redakční rady, bez zdroje údajů)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-N2 (Euro 4)",
+          "Fiat 9.55535-S1 (Euro 5)"
+        ],
+        "viskozita": "5W-40 (Euro 4), 5W-30 (Euro 5)",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Orientačně 6-6,5 l (obchod Augustin; nutno ověřit v návodu). Novější varianty podle ukazatele po 48 000 km / 24 měs. (Haynes). Při velké zátěži nebo městském provozu dříve.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "DPF a EGR: u vozů jezdících krátké trasy a sezónně (obytné vozy) se filtr a ventil zanášejí; redakce promobil radí občas delší jízdu při 2 500-3 000 ot./min.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "promobil: Pflege für den Ducato-Dieselmotor (31. 3. 2025)",
+              "url": "https://www.promobil.de/tipps/werterhalt-im-wohnmobil-pflege-fuer-den-ducato-diesel-motor/",
+              "misto": "rady k DPF, palivovému filtru, rozvodovému řemenu (redakční rady, bez zdroje údajů)",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: Fiat Ducato Wohnmobil Basis typische Probleme (dílenský blog, jen úryvek)",
+              "url": "https://kfz-dietrich.com/blog/fiat-ducato-wohnmobil-basis-typische-probleme/",
+              "misto": "úryvek: 3.0 F1C řetěz, 2.3 EGR / DPF / těsnění vstřikovačů",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Automatizovaná převodovka Comfort-Matic (nabízená od 2008): drahé opravy spojky, uváděné čtenáři (4 300 až 4 900 EUR); promobil výslovně píše, že jde o jednotlivé případy, ne o statistiku.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Ducato Comfort-Matic, Leser berichten über teure Reparaturen",
+              "url": "https://www.promobil.de/werkstatt/ducato-comfort-matic-leser-berichten-von-teuren-pannen/",
+              "misto": "vyjádření Fiat Professional, případy čtenářů (anekdoty)",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Rozvodový řemen se řeší jen podle kilometrů, 10 let nevadí.",
+          "pravda": "Plány Fiat pro tyto motory stanoví výměnu nejpozději po 60 měsících (48 při těžkém provozu) bez ohledu na nájezd; diskuse na fórech se točí kolem výkladu poznámky 5 let / 96 měsíců.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+              "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+              "stav": "O"
+            },
+            {
+              "nazev": "fiatforum.com: 2019 Fiat Ducato 2.3 Multijet 130 timing belt schedule (jen téma)",
+              "url": "https://fiatforum.com/threads/2019-fiat-ducato-2-3-multijet-130-timing-belt-schedule.508877/latest",
+              "misto": "diskuse k výkladu 5 let / 96 měsíců",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Comfort-Matic je vždy porucha.",
+          "pravda": "promobil: čtenářské případy nejsou doklad obecné poruchovosti; Fiat Professional radí zacházet s ní jako s manuálem s automatizovanou spojkou (nezastavovat plynem do kopce, dlouho nemanévrovat).",
+          "zdroje": [
+            {
+              "nazev": "promobil: Ducato Comfort-Matic, Leser berichten über teure Reparaturen",
+              "url": "https://www.promobil.de/werkstatt/ducato-comfort-matic-leser-berichten-von-teuren-pannen/",
+              "misto": "vyjádření Fiat Professional, případy čtenářů (anekdoty)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "fiat-2-3-multijet-ii-f1agl",
+      "nazev": "2.3 Multijet II / III (F1AGL, Euro 6, od 2019 s AdBlue)",
+      "kod": "F1AGL4113, F1AGL4114, F1AGL4117, F1AGL411A, F1AGL411D, F1AGL411M",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "6"
+      ],
+      "od": 2015,
+      "do": 2021,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 192000,
+        "vymenaLet": 5,
+        "poznamka": "192 000 km / 60 měsíců; při těžkém provozu 48 měsíců (Haynes).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-DS1"
+        ],
+        "viskozita": "0W-30",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Podle servisního ukazatele, nejpozději 48 000 km nebo 2 roky (promobil, Haynes); Augustin 45 000 km / 2 roky. Orientačně 6-6,5 l (obchod, ověřit v návodu).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          },
+          {
+            "nazev": "promobil: Fragen zum Fiat Ducato als Wohnmobil-Basisfahrzeug (olej Euro 6)",
+            "url": "https://www.promobil.de/tipp/leserfrage-fiat-ducato-automatikgetriebe-service-euro-6-oelwechsel",
+            "misto": "odpověď o intervalu: podle ukazatele, nejpozději 48 000 km nebo 2 roky",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "ADAC Pannenstatistik 2026 řadí Ducato ročníků 2016-2021 a 2023 mezi nejhorší ve třídě dodávek; statistika neuvádí příčinu podle motoru. Celkově je nejčastější příčinou poruchy startovací baterie (45,4 %).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Pannenstatistik 2026",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+              "misto": "kategorie Transporter/Vans: Fiat Ducato 2016-2021 a 2023 a Renault Master 2019 mezi nejhoršími; Boxer, Jumper, Jumpy/Expert, Movano v textu nejsou",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Fóra: nouzový režim a kódy P0401/P0402/P0236/P0238 u Euro 6, technické bulletiny k DPF a vstřikovačům (nepodloženo).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "fiatforum.com: Ducato P0401 P0402 P0236 P0238 limp mode (fórum, jen téma)",
+              "url": "https://www.fiatforum.com/threads/ducato-p0401-p0402-p0236-p0238-and-limp-mode-its-2017-euro-6-egr-changed-what-do-i-check-next.491167/page-16",
+              "misto": "téma EGR / DPF / nouzový režim u Euro 6",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Ducato je podle ADAC nespolehlivé a Boxer/Jumper jsou na tom lépe.",
+          "pravda": "ADAC jmenuje Ducato (2016-2021, 2023) mezi nejhoršími v kategorii, Boxer, Jumper ani Movano v textu nejsou; to neznamená, že jsou lepší. Statistika zahrnuje jen zásahy pro členy ADAC.",
+          "zdroje": [
+            {
+              "nazev": "ADAC Pannenstatistik 2026",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+              "misto": "kategorie Transporter/Vans: Fiat Ducato 2016-2021 a 2023 a Renault Master 2019 mezi nejhoršími; Boxer, Jumper, Jumpy/Expert, Movano v textu nejsou",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "f1c-3-0-multijet-hdi",
+      "nazev": "3.0 Multijet / HDi (F1C)",
+      "kod": "F1CE0481D, F1CE3481DM, F1CE3481E, F1CE3481M, F1CE3481N",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "4",
+        "5"
+      ],
+      "od": 2006,
+      "do": 2016,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Haynes u 3.0 interval rozvodu neuvádí. Dílenský blog (jen úryvek) píše o řetězu s vyššími náklady na údržbu. Interval výrobce nenalezen.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "kfz-dietrich.com: Fiat Ducato Wohnmobil Basis typische Probleme (dílenský blog, jen úryvek)",
+            "url": "https://kfz-dietrich.com/blog/fiat-ducato-wohnmobil-basis-typische-probleme/",
+            "misto": "úryvek: 3.0 F1C řetěz, 2.3 EGR / DPF / těsnění vstřikovačů",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-N2 (Euro 4)",
+          "Fiat 9.55535-S1 (Euro 5)"
+        ],
+        "viskozita": "5W-40 (Euro 4), 5W-30 (Euro 5)",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Orientačně 9,0-9,7 l (obchod Augustin, ověřit v návodu). Verze 3.0 160 s DPF (2010-2013): 32 000 km (Augustin). Haynes: 3.0 150/160 po 45 000 km, 3.0 180 podle ukazatele po 48 000 km / 24 měs.; Jumper/Boxer 3.0 HDi 40 000 nebo 48 000 km / 24 měs.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Podle dílenského blogu vyšší náklady na údržbu (řetěz). Statistika k motoru nenalezena.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: Fiat Ducato Wohnmobil Basis typische Probleme (dílenský blog, jen úryvek)",
+              "url": "https://kfz-dietrich.com/blog/fiat-ducato-wohnmobil-basis-typische-probleme/",
+              "misto": "úryvek: 3.0 F1C řetěz, 2.3 EGR / DPF / těsnění vstřikovačů",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Motor 3.0 s řetězem je bezúdržbový.",
+          "pravda": "Interval rozvodu se v otevřených plánech u 3.0 neuvádí; olej u verze s DPF má podle obchodu kratší interval 32 000 km. Rozvod z našich zdrojů nelze potvrdit.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+              "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+              "stav": "O"
+            },
+            {
+              "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+              "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+              "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "dw12ru-2-2-multijet3-bluehdi",
+      "nazev": "2.2 Multijet3 (Ducato) / 2.2 BlueHDi (Boxer, Jumper, Movano)",
+      "kod": "DW12RUE (4HA, 4HK), DW12RUD (4HB, 4HJ), DW12RUC (4HC, 4HH); Ducato díly 46356294, 46356723, 46349131, 46348913",
+      "palivo": "nafta",
+      "objemCm3": 2184,
+      "vykonyKw": [
+        132
+      ],
+      "euro": [
+        "6"
+      ],
+      "od": 2019,
+      "do": null,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 144000,
+        "vymenaLet": 5,
+        "poznamka": "Haynes se rozcházejí: Ducato DW12RU 144 000 km / 60 měs. (těžký provoz 60 000 km / 36 měs.), Ducato 46356294 a 46356723 150 000 km / 72 měs.; Jumper 2.2 BlueHDi DW12RU 150 000 km / 120 měs. Uvedena konzervativní hodnota; platí návod konkrétního vozu.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 24,
+        "poznamka": "Jumper 2.2 BlueHDi 50 000 km / 24 měs. (Haynes); Ducato podle ukazatele, max. 24 měs., bez pevného km. Specifikace a objem pro tuto generaci v otevřených zdrojích nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "AdBlue a SCR s DPF (AdBlue nádrž Ducato 180 k 19 l). Konkrétní poruchovost nenalezena.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog: Ducato Kastenwagen 30 L1H1 180 Multijet3 Automatik (11/21-08/22)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/ducato/250-facelift-3/323803/",
+              "misto": "Allgemeine Daten: 2184 cm3, 132 kW, 450 Nm, kód motoru 46348913, AdBlue 19 l",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Svolávací akce (2026): vratné vedení paliva u Ducato, Jumper, Boxer, Movano z roku 2024-2025 (vyrobeno v Itálii 6. 11. 2024 až 21. 7. 2025), únik paliva a riziko požáru; oprava 15 až 90 minut.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+              "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+              "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+              "stav": "O"
+            },
+            {
+              "nazev": "web.de: Rückruf Ducato, Jumper, Boxer, Movano, Kraftstoff (výsledek hledání, stránka neotevřena)",
+              "url": "https://web.de/magazine/auto/rueckruf-ducato-jumper-boxer-movano-kraftstoff-austreten-brandgefahr-42867870",
+              "misto": "KBA 17165R / 17167R / 17168R (údaj z úryvku výsledku hledání)",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "nedoporucit": {
+        "text": "Vůz z let 2024-2025 kupovat jen s potvrzenou provedenou svolávací akcí na vratné vedení paliva (kódy akce Ducato F52Y, Jumper GN3, Boxer MZA, Movano KTY).",
+        "zdroje": [
+          {
+            "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+            "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+            "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+            "stav": "O"
+          },
+          {
+            "nazev": "web.de: Rückruf Ducato, Jumper, Boxer, Movano, Kraftstoff (výsledek hledání, stránka neotevřena)",
+            "url": "https://web.de/magazine/auto/rueckruf-ducato-jumper-boxer-movano-kraftstoff-austreten-brandgefahr-42867870",
+            "misto": "KBA 17165R / 17167R / 17168R (údaj z úryvku výsledku hledání)",
+            "stav": "S"
+          }
+        ]
+      },
+      "myty": [
+        {
+          "tvrzeni": "Rozvodový řemen u BlueHDi vydrží 10 let, jak je psáno u PSA.",
+          "pravda": "Haynes pro Jumper uvádí 150 000 km / 120 měsíců, pro stejný kód motoru u Ducata 144 000 km / 60 měsíců. Rozdíl nelze vysvětlit z našich zdrojů; řiďte se návodem konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+              "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+              "stav": "O"
+            },
+            {
+              "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+              "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "psa-2-0-bluehdi-dw10f",
+      "nazev": "2.0 BlueHDi (Jumper, Boxer, Jumpy, Expert, Scudo)",
+      "kod": "DW10FUC (AHP), DW10FUD (AHN), DW10FUE (AHM) u Jumperu; DW10FE (AHK) u Jumpy/Expert",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "6"
+      ],
+      "od": 2016,
+      "do": null,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 150000,
+        "vymenaLet": 10,
+        "poznamka": "150 000 km / 120 měsíců (Haynes: Jumper III DW10FUx, Jumpy IV DW10FC/DW10FDCU).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 50000,
+        "intervalMesicu": 24,
+        "poznamka": "Jumper 50 000 km / 24 měs.; Jumpy IV dle varianty 30 000 km / 12 měs. (normální provoz) nebo 40 000 až 50 000 km / 24 měs. (Haynes). Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Svolávací akce Stellantis na AdBlue/SCR u Jumpy a Spacetourer vyrobených 07/2022 až 01/2024 (KBA 15829R, údaj jen z úryvku).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto-motor-und-sport / web.de: svolávací akce Stellantis 2024-2025 (úryvek, KBA 15829R Jumpy / Spacetourer 07/2022-01/2024)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-stellantis-transporter-abgaswerte-sind-zu-hoch/",
+              "misto": "úryvek výsledku hledání; nutno ověřit v databázi KBA",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "skupina": "stellantis",
+      "id": "psa-1-6-hdi-dv6",
+      "nazev": "1.6 HDi / Multijet (DV6, Jumpy, Expert, Scudo 2007-2016)",
+      "kod": "DV6UTED4 (9HU), DV6UC (9HM), DV6DUM (9HH)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2007,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 180000,
+        "vymenaLet": 5,
+        "poznamka": "Haynes se rozcházejí: Scudo 180 000 km / 60 měs.; Jumpy III 240 000 km / 120 měs. (9HU, 9HH do 6/2012) a 180 000 km / 120 měs. (9HH od 7/2012). Uvedena konzervativní hodnota.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 30000,
+        "intervalMesicu": 24,
+        "poznamka": "30 000 km, podle verze 12 nebo 24 měsíců (Haynes). Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": [
+        {
+          "tvrzeni": "Řemen u Jumpy/Expert se mění po 10 letech.",
+          "pravda": "Haynes pro Jumpy III uvádí 120 měsíců, pro bratrský Scudo se stejným motorem 60 měsíců. Rozpor nevysvětlíme; dodržet přísnější interval nebo zjistit u dealera podle VIN.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+              "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+              "stav": "O"
+            },
+            {
+              "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+              "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "stellantis",
+      "id": "psa-2-0-hdi-dw10",
+      "nazev": "2.0 HDi / Multijet (DW10, Jumpy, Expert, Scudo 2007-2016)",
+      "kod": "DW10UTED4 (RHK, RHG), DW10BTED4 (RHR), DW10CTED4 (AHZ, RHH)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2007,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 180000,
+        "vymenaLet": 5,
+        "poznamka": "Scudo 180 000 km / 60 měs.; Jumpy III DW10UTED4 (RHK) 240 000 km / 120 měs. (Haynes). Uvedena konzervativní hodnota.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 30000,
+        "intervalMesicu": 24,
+        "poznamka": "30 000 km, 24 měsíců od 2014 (Scudo), Jumpy III 24 měs. (Haynes). Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "skupina": "stellantis",
+      "id": "psa-1-5-1-6-bluehdi",
+      "nazev": "1.5 / 1.6 BlueHDi (Jumpy, Expert, Scudo od 2016)",
+      "kod": "DV5RUC (YHV), DV5RUCD (YHR), DV6FCU (BHX), DV6FDU (BHS, BHV)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "6"
+      ],
+      "od": 2016,
+      "do": null,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 200000,
+        "vymenaLet": 10,
+        "poznamka": "200 000 km / 120 měsíců (Haynes: Jumpy IV; stránka označuje motory jako HDi).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-1-9-tdi-pd",
+      "nazev": "1.9 TDI Pumpe-Düse",
+      "kod": "AXC, AXB (bez DPF); BRR, BRS (s DPF)",
+      "palivo": "nafta",
+      "objemCm3": 1896,
+      "vykonyKw": [
+        62,
+        63,
+        75,
+        77
+      ],
+      "euro": [],
+      "od": 2003,
+      "do": 2009,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Zdroje si odporují a výrobce jsme neotevřeli: dílenské portály 90 000 až 120 000 km; Haynes (cituje VW, jen úryvek) přibližně 96 000 km u AXB/AXC a 120 000 km u BRR/BRS. Řiďte se servisní knížkou a stářím řemenu; vyměňuje se i vodní pumpa a kladky.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T5",
+            "url": "https://www.repareo.de/zahnriemenwechsel-t5/",
+            "misto": "tabulka motorů (portál dílen, sekundární; u 1.9 TDI si odporuje 90 000 / 120 000 km)",
+            "stav": "S"
+          },
+          {
+            "nazev": "Haynes (UK): VW T5 routine maintenance 2003-2015",
+            "url": "https://haynes.com/en-gb/tips-tutorials/volkswagen-transporter-t5-routine-maintenance-2003-2015",
+            "misto": "jen úryvek z výsledků hledání: 1.9 TDI AXB/AXC ~60 000 mil, BRR/BRS ~75 000 mil, olej 7,4 l u 2.5",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikaci, objem a interval pro 1.9 TDI jsme z otevřeného zdroje výrobce nezískali. Haynes (úryvek) uvádí viskozitu 5W-40 pro 1.9 i 2.5 TDI, nepotvrzeno. U motorů s DPF platí obecně nutnost oleje typu low SAPS; u Pumpe-Düse ovlivňuje specifikaci oleje vstřikovací systém.",
+        "zdroje": [
+          {
+            "nazev": "oilspecifications.org: VW motor oil specifications explained",
+            "url": "https://oilspecifications.org/articles/vw-motor-oil-specifications-explained",
+            "misto": "odstavce DPF a Pumpe-Düse (sekundární, 508 00 nepokrývá)",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Verze BRR/BRS s DPF: při převážně krátkých jízdách hrozí drahé problémy s filtrem.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "1.9 TDI je nezničitelný a dá 400 000 km bez starostí.",
+          "pravda": "AutoBild ho jmenuje mezi nejspolehlivějšími a uvádí běžných cca 400 000 km, ale u verzí s DPF varuje před krátkými jízdami a řemen je nutné vyměnit včas.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-2-5-tdi-r5-pd",
+      "nazev": "2.5 TDI R5 Pumpe-Düse",
+      "kod": "AXD, AXE (bez DPF); BNZ, BPC (s DPF)",
+      "palivo": "nafta",
+      "objemCm3": 2461,
+      "vykonyKw": [
+        96,
+        128
+      ],
+      "euro": [],
+      "od": 2003,
+      "do": 2009,
+      "rozvod": {
+        "typ": "kola",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Motor nemá řemen ani řetěz, rozvod je řešen ozubenými koly (Stirnradtrieb). Řemen s intervalem 90 000 až 120 000 km patří pětiválci T4, ne T5. AutoBild uvádí slabinu pohonu olejového čerpadla.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+            "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+            "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+            "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 506 01 (bez DPF)",
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "0W-30 (506 01); 5W-30 (507 00)",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikace a viskozity podle nezávislé dílny a AutoBildu. Objem cca 7,4 l uvádí jen sekundární zdroj (Haynes, portál dílen), neověřeno. AutoBild i dílna doporučují výměnu oleje a filtru nejpozději po 15 000 km; výrobní longlife interval jsme z otevřeného zdroje výrobce nezískali.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+            "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+            "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+            "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes (UK): VW T5 routine maintenance 2003-2015",
+            "url": "https://haynes.com/en-gb/tips-tutorials/volkswagen-transporter-t5-routine-maintenance-2003-2015",
+            "misto": "jen úryvek z výsledků hledání: 1.9 TDI AXB/AXC ~60 000 mil, BRR/BRS ~75 000 mil, olej 7,4 l u 2.5",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Opotřebená vačka a hydraulická zdvihátka (příznak: dunivé klepání ze sání, ztráta výkonu); dílna jako hlavní příčinu uvádí špatný olej.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rozpadající se plazmový povlak válců u raných kusů; ADAC doporučuje pozdní pětiválec od roku 2007.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Pohon olejového čerpadla a nestabilní jednotky Pumpe-Düse; opravy rychle čtyřmístné.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Zanesené lamely VTG turba, netěsné vstřikovače a plný DPF vedou k nouzovému režimu.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 06/2008: pětiválcový diesel, riziko úniku paliva (vyrobeno 12. 3. až 8. 4. 2008), výměna palivového vedení zdarma.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Pětiválec má řemen jako T4 a řemen se musí měnit po 90 000 km.",
+          "pravda": "V T5 je rozvod ozubenými koly bez řemene a řetězu; řemen s intervalem platí pro 2.5 TDI v T4.",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Longlife interval (30 000 km) u 2.5 TDI stačí.",
+          "pravda": "Nezávislá dílna i AutoBild doporučují nejvýše 15 000 km a správnou normu (506 01 bez DPF, 507 00 s DPF); nejtypičtější škody na vačce dílna spojuje se špatným olejem a ucpaným filtrem. Téma se na fórech opakuje (motor-talk), z fóra nic nepřebíráme.",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "motor-talk.de: Longlife beim 2,5TDI (fórum)",
+              "url": "https://www.motor-talk.de/forum/longlife-beim-2-5tdi-t1111969.html",
+              "misto": "jen výsledek hledání, vlákno neotevřeno (403); použito jen jako téma fóra, ne jako fakt",
+              "stav": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-2-0-tdi-ea189-t5",
+      "nazev": "2.0 TDI Common Rail (EA189) monoturbo",
+      "kod": "CAAA, CAAB, CAAD, CAAC, CCHA",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        62,
+        75,
+        84,
+        103
+      ],
+      "euro": [],
+      "od": 2009,
+      "do": 2015,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 0,
+        "poznamka": "Orientačně 210 000 km podle nezávislé dílny (zpravidla, podle ročníku a zátěže) a portálu dílen, neověřeno u VW. Doporučuje se současně vodní pumpa. Limit v letech nezjištěn.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+            "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+            "stav": "O"
+          },
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T5",
+            "url": "https://www.repareo.de/zahnriemenwechsel-t5/",
+            "misto": "tabulka motorů (portál dílen, sekundární; u 1.9 TDI si odporuje 90 000 / 120 000 km)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikace jen z portálu dílen u T6 (pevný interval 12 měs. / 20 000 km, flexibilní 24 měs. / 30 000 km); pro T5.2 jsme z otevřeného zdroje výrobce nezískali.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 23M4 (Crafter a T5, ročníky 2009 až 2015, 295 744 vozidel v Německu): úprava řízení teploty AGR softwarem. ADAC k dopadu na spotřebu či životnost nic neuvádí.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Netěsný chladič AGR (úbytek chladicí kapaliny bez stopy), koksování AGR, citlivé vstřikovače, DPF při krátkých jízdách.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Mechanicky robustní; opakovaně se nacházejí pórovitá membrána VTG, jednotka AGR ventilu, klínový řemen s napínákem a pravá hnací hřídel.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Modely od 2012 mají podle AutoBildu nejhrubší chyby vyřešené; ADAC označuje 2.0 TDI 140 PS za motor bez nápadných slabin.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Software update po dieselgate motor zničí nebo zvedne spotřebu.",
+          "pravda": "ADAC ve stránce, kterou jsme otevřeli, žádné údaje o dopadu na spotřebu a životnost neuvádí; z našich zdrojů tvrzení nelze ani potvrdit, ani vyvrátit.",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Moderní 2.0 TDI (CR) je bez problémů, potíže jsou jen u BiTDI.",
+          "pravda": "AutoBild ji nazývá nejlepším kompromisem, ale uvádí netěsný AGR chladič, citlivé vstřikovače a DPF při krátkých jízdách.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-2-0-bitdi-cfca",
+      "nazev": "2.0 BiTDI (T5.2)",
+      "kod": "CFCA",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        132
+      ],
+      "euro": [],
+      "od": 2009,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 0,
+        "poznamka": "Orientačně 210 000 km podle portálu dílen (tabulka T6 uvádí CFCA), neověřeno u VW.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "AutoBild a auto motor und sport doporučují výměnu nejpozději po 15 000 km a jen schválený olej; kratší interval než výrobní není předpis, ale doporučení tisku. Specifikace jen z portálu dílen.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "auto motor und sport: CFCA-Motor-Probleme",
+            "url": "https://www.auto-motor-und-sport.de/tech-zukunft/cfca-motor-probleme-worauf-beim-kauf-von-vw-t5-t6-achten/",
+            "misto": "příčiny, doporučení (AGR chladič, interval oleje 15 000 km)",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+            "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+            "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Chladič AGR (korodující lamely) propouští olej a chladicí kapalinu do sání; následkem vysoká spotřeba oleje (dílna uvádí nad 0,5 l/1 000 km), poškozené písty, hlava, turbo. Škody často pod 100 000 km.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            },
+            {
+              "nazev": "auto motor und sport: CFCA-Motor-Probleme",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/cfca-motor-probleme-worauf-beim-kauf-von-vw-t5-t6-achten/",
+              "misto": "příčiny, doporučení (AGR chladič, interval oleje 15 000 km)",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            },
+            {
+              "nazev": "auto motor und sport: Teure Motorschäden an VW T5/T6",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/motorschaden-vw-t5-t6-abgasrueckfuehrung/",
+              "misto": "příčiny (AGR, DPF), doporučení",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Znalecké posudky u soudů v Mnichově a Ellwangenu připisují poškození T5 chladiči AGR, soud v Celle mluví o konstrukční vadě. U vylepšeného dílu pro T6 VW podle AutoBildu náklady zpravidla nehradí; právník považuje podíl VW 50 až 80 % za reálný.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Varovný signál: tlak oleje při volnoběhu pod 1 bar a rostoucí spotřeba oleje.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "nedoporucit": {
+        "text": "ADAC BiTDI 180 PS nedoporučuje kvůli vadné AGR jednotce; AutoBild: bez dodatečných opatření (olejový chladič, lepší olejové čerpadlo, AGR chladič s označením D) varuje 'Finger weg'. Náklady opravy podle AutoBildu: materiál zhruba 10 800 € (údaj VW) až 12 800 €, celkem až 20 000 €.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+            "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+            "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+            "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+            "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+            "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+            "stav": "O"
+          }
+        ]
+      },
+      "myty": [
+        {
+          "tvrzeni": "Opravená AGR jednotka a časté výměny oleje problém odstraní.",
+          "pravda": "Opatření (AGR chladič D, kratší interval, kontrola DPF) riziko snižují, ale podle tisku jde o konstrukční slabinu; u vylepšeného dílu pro T6 VW podle AutoBildu náklady zpravidla nehradí.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            },
+            {
+              "nazev": "auto motor und sport: Teure Motorschäden an VW T5/T6",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/motorschaden-vw-t5-t6-abgasrueckfuehrung/",
+              "misto": "příčiny (AGR, DPF), doporučení",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-2-0-tdi-ea288-t6",
+      "nazev": "2.0 TDI (EA288) monoturbo",
+      "kod": "CXGA, CXGB, CXHA, CXFA (T6); DNAA (T6.1)",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        62,
+        75,
+        110
+      ],
+      "euro": [],
+      "od": 2015,
+      "do": 2024,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 10,
+        "poznamka": "Orientačně 210 000 km nebo 10 let (co nastane dřív) podle nezávislé dílny pro EA288 (jen úryvek) a 210 000 km podle portálu dílen pro T6; neověřeno u VW. V prašném prostředí portál dílen doporučuje 120 000 km.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "kfz-dietrich.com: Zahnriemenwechsel Kosten, Intervall",
+            "url": "https://kfz-dietrich.com/blog/zahnriemenwechsel-kosten-intervall-symptome/",
+            "misto": "1.6/2.0 TDI EA288 210 000 km nebo 10 let (jen úryvek z výsledků hledání)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 20000,
+        "intervalMesicu": 12,
+        "poznamka": "Eurol (dodavatel oleje, 110 kW 4Motion DPF 2020-2024, CXFA/CXHA/DNAA): servisní náplň 6,4 až 7,4 l; režim Normal 20 000 km / 12 měsíců, režim Flexible nejvýše 40 000 km / 24 měsíců (údaj v poli = Normal). Portál dílen u T6 uvádí flexibilní 30 000 km / 24 měsíců, rozpor. Specifikace 507 00 z portálu dílen (u verzí bez DPF 505 01); Eurol specifikaci neuvádí. DQ500: olej v převodovce po 60 000 km (dílna).",
+        "zdroje": [
+          {
+            "nazev": "Eurol Oil advice: Transporter T6 2.0 TDI 110 kW 4Motion DPF 2020-2024",
+            "url": "https://www.eurol.com/en/shop/productadvice/light-commercial-vehicles-7-5t/volkswagen-vw-eu/transporter-t6-sg-sf-sh-sj-2015-2024/transporter-t6-2-0-tdi-110-kw-4motion-dpf-2020-2024",
+            "misto": "Capacity, Service interval Normal/Flexible, kódy CXFA CXHA DNAA (dodavatel oleje, nezávazné)",
+            "stav": "O"
+          },
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+            "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Vodou chlazený AGR chladič a chladič plnicího vzduchu: úbytek chladicí kapaliny; kontrola dávkování AdBlue a žhavicích svíček se senzorem tlaku ve válci 3.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "DQ500 (mokrá spojka): klepání dvouhmotového setrvačníku na volnoběh a chybné senzory tlaku spojky (kódy P1735/P1736) lze zaměnit za opotřebení lamel.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 01/2020: 2.0 TDI 103 kW s DSG, chybné řazení může způsobit překročení NOx, oprava přeprogramováním (ADAC uvádí 8 744 vozidel).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            },
+            {
+              "nazev": "PC-Welt: Rückruf VW Bus, falsche Abgaswerte (KBA 8215, 2020)",
+              "url": "https://www.pcwelt.de/article/1183802/rueckruf-vw-bus-muss-in-die-werkstatt-wegen-falscher-abgaswerte.html",
+              "misto": "jen úryvek z výsledků hledání: 103 kW + DQ500, 8 730 vozidel",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 2021: zámky dveří T6 v mrazu, výměna Bowdenových lanek (cca 67 000 vozidel v Německu).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "autohaus.de: KBA überwacht VW T6-Rückruf (Türen)",
+              "url": "https://www.autohaus.de/nachrichten/autohersteller/kba-ueberwacht-vw-t6-rueckruf-tueren-koennten-bei-fahrt-aufgehen-2941181",
+              "misto": "jen úryvek: Bowdenzüge zámků, 67 000 vozidel v D",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "TÜV-Report: Transporter od šesti let výrazné slabiny; nejčastěji zadní osvětlení (13,3 %), únik oleje (7,6 %), nápravy a řízení.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "odstavce VW Transporter a VW Crafter",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "T6 s 2.0 TDI má stejné problémy jako T5 BiTDI.",
+          "pravda": "Monoturbo EA288 ve zdrojích nevykazuje nic srovnatelného s CFCA; vážné případy jsou u BiTDI (CXEB, CXEC).",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-2-0-bitdi-ea288-t6",
+      "nazev": "2.0 BiTDI (EA288)",
+      "kod": "CXEB, CXEC (T6); DMZA (T6.1)",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        147,
+        150
+      ],
+      "euro": [],
+      "od": 2016,
+      "do": 2024,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 0,
+        "poznamka": "Orientačně 210 000 km podle portálu dílen (CXEB), neověřeno u VW.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Jen sekundární zdroj (portál dílen). Pro T6 doporučuje tisk zkrácený interval 15 000 km.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+            "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+            "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "CXEB (T6, 2016 až konec 2018): AGR modul se poruchuje a pomalu ubývá chladicí kapalina; VW uvádí střední jednociferné procento poškození, příčina není jednotná (VW jmenuje kvalitu oleje, prodloužené intervaly, kvalitu nafty).",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Prasklé nerezové trubky AGR (pach výfuku v kabině), zvýšená spotřeba oleje při dlouhé plné zátěži, kontrola trhlin v hlavě válců.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "CXEC (T6.1): kapalina v olejovém okruhu, VW uvádí pod 1 promile.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "DZMA (T6.1, Euro 6): poškození ložisek pro konstrukci olejového čerpadla, někdy před 100 000 km (jeden zdroj, bez čísel).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "U T6 BiTDI se problémy z T5 už vyřešily.",
+          "pravda": "Podle AutoBildu jsou škody i u CXEB a CXEC, jen s nižším podílem; právník považuje u T6 úhradu 50 až 80 % VW za reálnou, u T5 zbývá jen žaloba.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-2-0-tsi-t6",
+      "nazev": "2.0 TSI",
+      "kod": "CJKA (Multivan T6); u ostatních neuvedeno",
+      "palivo": "benzin",
+      "objemCm3": 1984,
+      "vykonyKw": [
+        110,
+        150
+      ],
+      "euro": [],
+      "od": 2015,
+      "do": 2024,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Portál dílen: řetěz, interval neznámý.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "5W-30",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "SAE 5W-30 jen z portálu dílen; specifikace VW nezjištěna.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-t7-tdi",
+      "nazev": "2.0 TDI (T7; od 2024 EA288 evo)",
+      "kod": "nezjištěno",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        110
+      ],
+      "euro": [],
+      "od": 2022,
+      "do": 2025,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "ADAC uvádí cenu výměny 1 160 € v značkové dílně, ale neříká, zda je řemen nebo řetěz, ani interval.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Servis Wartung 1 po 30 000 km / 24 měsících (ADAC, cena 540 až 600 €). Specifikaci oleje (508 00?) jsme nezjistili.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 07/2025: spolujezdecký airbag se při aktivaci může roztrhnout (6 790 vozidel, i jiné řady, výroba 17. 5. 2022 až 27. 5. 2025).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+              "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-t7-tsi-ehybrid",
+      "nazev": "1.5 TSI, 2.0 TSI, 1.4/1.5 eHybrid (T7)",
+      "kod": "nezjištěno",
+      "palivo": "benzin / plug-in hybrid",
+      "objemCm3": 0,
+      "vykonyKw": [
+        100,
+        150,
+        160,
+        180
+      ],
+      "euro": [],
+      "od": 2021,
+      "do": 2025,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Nezjištěno (ADAC uvádí ceny, ne typ rozvodu).",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno. Přehled: 1.5 TSI 100 kW jen 2021-2023, 2.0 TSI 150 kW, 1.4 eHybrid 160 kW (systémový, 2021-2023), 1.5 eHybrid 180 kW (2024-2025, jako jediný s elektromotorem na zadní nápravě). Všechny verze mají DSG.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "1.5 TSI: ADAC píše o slabších jízdních výkonech, při plném naložení bus působí podmotorovaně.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+              "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "eHybrid: rückruf 2022 kvůli požáru (izolační podložka na vysokonapěťovém rozvaděči) a airbagy hlavy (KBA 011862, cca 4 182 vozidel v D); jen úryvek z výsledků hledání.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Rückruf VW T7 Brandgefahr",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-vw-t7-brandgefahr-beim-bulli/",
+              "misto": "jen úryvek z výsledků hledání",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-crafter-2-5-tdi",
+      "nazev": "2.5 TDI R5 (Crafter I)",
+      "kod": "BJJ/CEBA 65 kW; BJK/CEBB 80 kW; BJL/CECA 100 kW; BJM/CECB 120 kW",
+      "palivo": "nafta",
+      "objemCm3": 2461,
+      "vykonyKw": [
+        65,
+        80,
+        100,
+        120
+      ],
+      "euro": [
+        "4",
+        "5"
+      ],
+      "od": 2006,
+      "do": 2012,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Typ rozvodu jsme nepotvrdili. Sekundární zdroje (úryvek carwiki, katalogy dílů) naznačují řemen s intervalem 100 000 až 210 000 km (portál dílen 200 000 km); řetěz není doložen ani vyloučen.",
+        "zdroje": [
+          {
+            "nazev": "carwiki.de: Zahnriemenwechsel VW Crafter",
+            "url": "https://carwiki.de/?p=149879",
+            "misto": "jen úryvek: 100 000 až 210 000 km; stránka vrátila 403",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno z otevřeného zdroje. Portál dílen uvádí 507 00 u verzí s DPF, ale objem 7,4 a 9,6 l si odporuje.",
+        "zdroje": []
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 11/2020: překročení emisních limitů u pětiválcového TDI (2008-2013), oprava přeprogramováním řídicí jednotky.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "TÜV-Report: starší Crafter rezne na zádi; po 9 až 10 letech 49,1 % bez závad, časté opotřebené klouby řízení a porézní brzdová vedení.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Sprinter, Ducato & Co. (TÜV-Report, Basisfahrzeuge)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "odstavec VW Crafter",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-crafter-2-0-tdi-ea189",
+      "nazev": "2.0 TDI CR (Crafter I)",
+      "kod": "CKTB 80 kW; CSLB 84 kW; CKTC 100 kW; CKUC 105 kW; CKUB 120 kW",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        80,
+        84,
+        100,
+        105,
+        120
+      ],
+      "euro": [
+        "5"
+      ],
+      "od": 2011,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řemen potvrzuje ADAC u CKTC. Interval jsme z otevřeného zdroje nezískali.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+            "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "ADAC stránka údaje o oleji neuvádí.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+            "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 23M4 / 09/2024: Crafter a T5 2009-2015, 295 744 vozidel v D; úprava řízení teploty AGR softwarem. Zařazení CKTB mezi EA189 jen z názvu stránky ve výsledcích hledání.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            },
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            },
+            {
+              "nazev": "mymotorlist.com: Volkswagen CKTB (EA189)",
+              "url": "https://mymotorlist.com/engines/volkswagen/ea189/cktb/",
+              "misto": "jen adresa a název ve výsledcích hledání: CKTB zařazen do EA189",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 02/2017: NOx čištění 2,0 l, software rozšiřuje teplotní okno a zvyšuje spotřebu AdBlue (zdarma).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 09/2018: kardanový hřídel může prasknout, doporučeno omezit rychlost na 130 km/h (verze se dvojmontáží, krátký rozvor, 2016-2018).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Dieselgate EA189 je jen papírový problém, motor je v pořádku.",
+          "pravda": "Pro Crafter a T5 platí rückruf 23M4 (software AGR); co to znamená pro životnost, ADAC neuvádí. Doporučuje se ověřit, zda je akce provedena (VIN u dealera, KBA).",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "vw",
+      "id": "vw-crafter-2-0-tdi-ea288",
+      "nazev": "2.0 TDI SCR (Crafter II)",
+      "kod": "nezjištěno",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        75,
+        90,
+        103,
+        130
+      ],
+      "euro": [
+        "6"
+      ],
+      "od": 2017,
+      "do": null,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Wikipedie: ozubený řemen. Interval nezjištěn.",
+        "zdroje": [
+          {
+            "nazev": "Wikipedie (de): VW Crafter",
+            "url": "https://de.wikipedia.org/wiki/VW_Crafter",
+            "misto": "tabulky motorů Crafter I a II, shoda se Sprinterem W906",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno.",
+        "zdroje": []
+      },
+      "pozor": [
+        {
+          "text": "ADAC Pannenstatistik (Crafter/Grand California): 18,3 poruch na 1 000 vozů u ročníku 2017, 6,2 u ročníku 2023; nejčastěji startovací baterie a zapalování.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "TÜV-Report: nová generace má častější úniky oleje na pohonné soustavě než předchůdce.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Sprinter, Ducato & Co. (TÜV-Report, Basisfahrzeuge)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "odstavec VW Crafter",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 10/2020 (lepení bočních a zadních skel) a 04/2018 (šrouby tažného zařízení, 339 vozidel); jen z úryvku výsledků hledání. Na uvedené stránce ADAC (Crafter 2011-2016) tyto akce nejsou, nepotvrzeno.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "skupina": "mercedes",
+      "id": "mb-om646",
+      "nazev": "2.1 CDI (OM646)",
+      "kod": "OM646",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": null,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Servisní web uvádí, že nákladní vozy Mercedes mají řetězový rozvod a výrobce prý nestanoví výměnný ani kontrolní interval (tabulka 'unbekannt'); doporučuje kontrolu při větším servisu. Výslovně pro OM646 nepotvrzeno.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Sprinter Zahnriemen oder Steuerkette",
+            "url": "https://www.repareo.de/mercedes-benz-sprinter-zahnriemen-oder-steuerkette/",
+            "misto": "text o řetězu, tabulka intervalů „unbekannt“",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 229.31",
+          "MB 228.51",
+          "MB 229.51"
+        ],
+        "viskozita": "",
+        "objemL": 11,
+        "intervalKm": 0,
+        "intervalMesicu": 24,
+        "poznamka": "Specifikace platí pro Sprinter W906 (229.31, u prodlouženého intervalu 228.51/229.51), pro Vito W639 nezjištěno. Objem 11 l z tabulky sekundárního zdroje. Servisní zdroj uvádí pro W906 24 měsíců a 30 000 až 60 000 km podle převodovky a ASSYST; přesný interval ověřit v servisní knížce. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          },
+          {
+            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (nepodařilo se otevřít, 403)",
+            "url": "https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2016_Mercedes_Benz_Sprinter_Service_Booklet.pdf",
+            "misto": "úryvek: ASSYST PLUS, střídání servisů A a B",
+            "stav": "N"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Podle ručního průvodce je OM646 u Vita/Viana řazen mezi velmi spolehlivé dieselové čtyřválce při pravidelné údržbě; konkrétní slabiny autor neuvádí.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Únik oleje je podle TÜV-reportu u Sprinterů opakovaně zjišťovaný nález (bez čísel); od šestého roku výrazně přibývají závady brzdových vedení, náprav a osvětlení. Netýká se konkrétně OM646.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Longlife interval z ukazatele stačí i při krátkých jízdách a stání (typická vestavba).",
+          "pravda": "Servisní zdroj uvádí, že náročný provoz (studené starty, krátké jízdy, tažení) interval zhruba půlí. U OM654 odborný tisk upozorňuje na ředění oleje naftou při regeneraci DPF, největší riziko je v krátkých jízdách a městě.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "mercedes",
+      "id": "mb-om651",
+      "nazev": "2.1 CDI (OM651)",
+      "kod": "OM651 (např. 651.958)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "5"
+      ],
+      "od": 0,
+      "do": null,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Pevný výměnný interval v otevřených zdrojích nenalezen; kontrola protažení řetězu měřicím nástrojem Mercedes (XENTRY). Mez protažení z dílenských/prodejních zdrojů neověřena u výrobce.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: OM651 Steuerkette rasselt nach Kaltstart (dílna)",
+            "url": "https://kfz-dietrich.com/blog/mercedes-om651-steuerkette-rasseln-kaltstart-werkstatt/",
+            "misto": "symptomy, první potíže kolem 150 000 km, bez pevného intervalu",
+            "stav": "S"
+          },
+          {
+            "nazev": "repareo.de: Sprinter Zahnriemen oder Steuerkette",
+            "url": "https://www.repareo.de/mercedes-benz-sprinter-zahnriemen-oder-steuerkette/",
+            "misto": "text o řetězu, tabulka intervalů „unbekannt“",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 228.51",
+          "MB 229.31",
+          "MB 229.51",
+          "MB 229.52"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikace uvedená pro BR 907/910 v servisní tabulce (sekundární zdroj); 229.52 patří k novějším ročníkům. Objem 11,5 l pro 651.958 u BR 907 a 8,0 l pro 651.958 u BR 910 (liší se podle konfigurace). Servisní zdroj uvádí u VS30 s longlife až 120 000 km, v detailních tabulkách ale hodnotu nepotvrzuje, proto prázdné. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          },
+          {
+            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (nepodařilo se otevřít, 403)",
+            "url": "https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2016_Mercedes_Benz_Sprinter_Service_Booklet.pdf",
+            "misto": "úryvek: ASSYST PLUS, střídání servisů A a B",
+            "stav": "N"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Protažení rozvodového řetězu: cinkání po studeném startu, kódy P0016/P0017, v krajním případě nouzový režim; první příznaky dílna uvádí kolem 150 000 km, urychlují je krátké jízdy a nevhodný olej.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: OM651 Steuerkette rasselt nach Kaltstart (dílna)",
+              "url": "https://kfz-dietrich.com/blog/mercedes-om651-steuerkette-rasseln-kaltstart-werkstatt/",
+              "misto": "symptomy, první potíže kolem 150 000 km, bez pevného intervalu",
+              "stav": "S"
+            },
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Vstřikovače (piezo) u prvních ročníků a netěsnost měděné podložky vstřikovače („black death“, karbonová kůra a zadřený vstřikovač): popisují blogy prodejců dílů a fóra, technický bulletin Mercedesu jsme v otevřených zdrojích nenašli.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "idpartsblog: Mercedes injector black death (blog prodejce dílů)",
+              "url": "https://idpartsblog.com/2025/10/20/mercedes-injector-black-death-what-it-is-and-how-to-fix-it/",
+              "misto": "úryvek: popis netěsnosti měděné podložky vstřikovače",
+              "stav": "S"
+            },
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Požár při čelním nárazu kvůli umístění řídicí jednotky žhavení (Glühzeitendstufe) u Sprinteru 910 s pohonem předních kol, výroba 03/2018 až 03/2020: svolávací akce, 48 582 vozů celosvětově, 13 764 v Německu; oprava krytem a pyrojistkou.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Rückruf 48.582 Mercedes Sprinter (VS30), OM651",
+              "url": "https://www.auto-motor-und-sport.de/nutzfahrzeug/rueckrufaktion-48-500-mercedes-sprinter-vs30-betroffen/",
+              "misto": "celý článek (15. 9. 2020)",
+              "stav": "O"
+            },
+            {
+              "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+              "misto": "tabulka 14 svolávacích akcí",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Emisní software OM651 Euro 5: rozhodnutí KBA z 11. 10. 2019 o svolání; týká se předchůdce současného Sprinteru a starších Vito/Viano po faceliftu (výroba skončila nejpozději 06/2016).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "Mercedes-Benz Group: Rückruf Vans (OM651 Euro 5, KBA 11. 10. 2019)",
+              "url": "https://group.mercedes-benz.com/technologie/diesel/rueckruf-vans.html",
+              "misto": "celá stránka (stav leden 2020)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Vito W447: softwarová svolávací akce z března 2020, asi 46 000 vozů celosvětově, výroba 04/2015 až 05/2019 (z úryvku, neotevřeno).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Abgas-Rückruf Mercedes Vito (úryvek výsledků hledání, březen 2020)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/abgas-rueckruf-mercedes-vito/",
+              "misto": "úryvek: asi 46 000 vozů celosvětově, 04/2015-05/2019",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Únik oleje je podle TÜV-reportu u Sprinterů opakovaně zjišťovaný nález (obecně o řadě, bez čísel).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Řetěz u OM651 vydrží celý život motoru a nikdy se nevyměňuje.",
+          "pravda": "Pevný výměnný interval nikdo v našich zdrojích nestanovuje, rozhoduje změřené protažení řetězu. Dílna uvádí první příznaky (cinkání 1 až 3 s po studeném startu, kódy P0016/P0017) často od zhruba 150 000 km a protažení urychlují krátké jízdy a protažené výměny oleje. Mez protažení z úryvku (82 mm do 250 000 km, 84 mm nad) je z dílenského/prodejního zdroje, ne z otevřené dokumentace Mercedesu.",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: OM651 Steuerkette rasselt nach Kaltstart (dílna)",
+              "url": "https://kfz-dietrich.com/blog/mercedes-om651-steuerkette-rasseln-kaltstart-werkstatt/",
+              "misto": "symptomy, první potíže kolem 150 000 km, bez pevného intervalu",
+              "stav": "S"
+            },
+            {
+              "nazev": "kfz-dietrich.com: Steuerketten-Längung OM651 (úryvek výsledků hledání)",
+              "url": "https://kfz-dietrich.com/blog/steuerketten-laengung-om651-ea888-werkstatt/",
+              "misto": "úryvek: limit 82/84 mm, nepotvrzeno otevřením",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Longlife interval z ukazatele stačí i při krátkých jízdách a stání (typická vestavba).",
+          "pravda": "Servisní zdroj uvádí, že náročný provoz (studené starty, krátké jízdy, tažení) interval zhruba půlí. U OM654 odborný tisk upozorňuje na ředění oleje naftou při regeneraci DPF, největší riziko je v krátkých jízdách a městě.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "„Black death“ je jen vymyšlený strašák z fór.",
+          "pravda": "V našich zdrojích je popis jen z blogů prodejců dílů a fór (netěsná měděná podložka, spaliny, kůra). Oficiální bulletin ani svolávací akci k tomu jsme nenašli, proto to vedeme jako častou tezi, ne jako doložený fakt.",
+          "zdroje": [
+            {
+              "nazev": "idpartsblog: Mercedes injector black death (blog prodejce dílů)",
+              "url": "https://idpartsblog.com/2025/10/20/mercedes-injector-black-death-what-it-is-and-how-to-fix-it/",
+              "misto": "úryvek: popis netěsnosti měděné podložky vstřikovače",
+              "stav": "S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "mercedes",
+      "id": "mb-om642",
+      "nazev": "3.0 CDI V6 (OM642)",
+      "kod": "OM642 (např. 642.899)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [
+        140
+      ],
+      "euro": [],
+      "od": 0,
+      "do": null,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz pohání i vyvažovací hřídel a vysokotlaké čerpadlo (jeden sekundární zdroj); výměnný interval nenalezen. Výkon 140 kW uveden jen u verze 642.899 v servisní tabulce.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Sprinter Zahnriemen oder Steuerkette",
+            "url": "https://www.repareo.de/mercedes-benz-sprinter-zahnriemen-oder-steuerkette/",
+            "misto": "text o řetězu, tabulka intervalů „unbekannt“",
+            "stav": "S"
+          },
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 228.51",
+          "MB 229.31",
+          "MB 229.51"
+        ],
+        "viskozita": "",
+        "objemL": 12.5,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Objem 12,5 l shodně ve dvou sekundárních zdrojích; novější ročníky uvádějí navíc 229.52. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Těsnění olejového chladiče bývá netěsné a jeho výměna je pracná; popisují servisní blogy a ruční průvodce (Vito/Viano 3.0 CDI).",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "idpartsblog: Mercedes oil cooler seal leak on 3.0L V6 (blog prodejce dílů)",
+              "url": "https://idpartsblog.com/2018/06/11/mercedes-oil-cooler-seal-leak-on-3-0l-v6-engines/",
+              "misto": "úryvek: netěsnost těsnění olejového chladiče OM642",
+              "stav": "S"
+            },
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Materiálové poškození výfukového potrubí s rizikem pronikání částic do turba, olej z turba na servomotoru, občasné potíže s hlavními ložisky klikové hřídele (Viano/Vito 3.0 CDI): jen jeden ruční průvodce.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
+              "url": "https://gebrauchtwagenberater.de/mercedes-viano-w639-probleme/",
+              "misto": "oddíly Schwachstellen R4/V6, Rost, TÜV & ADAC",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Svolávací akce tažného zařízení (nedotažené šrouby) u Sprinteru 906 s OM642, výroba 10/2009 až 03/2010.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog Sprinter 906: Rückrufe (úryvek výsledků hledání)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/906/230971/",
+              "misto": "úryvek: airbag 2005-2018, 14 934 vozů v DE; OM642 tažné zařízení 10/2009-03/2010",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "mercedes",
+      "id": "mb-om654",
+      "nazev": "2.0 CDI (OM654)",
+      "kod": "OM654",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": null,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz je na straně převodovky, jeho výměna je náročná. Pevný interval nenalezen. Rodina OM654 má podle odborného tisku výkony 110 až 180 kW, to je rozsah celé rodiny včetně osobních vozů, ne jen Sprinteru.",
+        "zdroje": [
+          {
+            "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+            "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+            "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "MB 229.52"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "229.52 doporučuje odborný tisk; u častých krátkých jízd zmiňuje vyšší viskozitu (např. 5W-40 místo 0W-20), což u konkrétního Sprinteru nutno ověřit v návodu. Objem a interval nezjištěny. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+            "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+            "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+            "stav": "O"
+          },
+          {
+            "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+            "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+            "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Předčasné opotřebení válečkových vahadel kolem 100 000 až 120 000 km; zpevněná vahadla (díl A6540505701) od motorového čísla 80278367 (od 10. 7. 2018).",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Slabý rozvodový řetěz u části vozů: tisk uvádí asi 5 000 stažených vozů a změnu povlaku (Tritan 15 na 18); rachocení při startu může signalizovat protažení.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Ředění oleje naftou při regeneraci DPF (dodatečný vstřik), nejvíce při krátkých jízdách a ve městě.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Motorová škoda kvůli vadné klikové hřídeli: svolávací akce 02/2022, Sprinter 907/910, V-Klasse a Vito 447 s OM654, výroba 07/2020 až 09/2020, v Německu 27 vozů, celosvětově 72.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
+              "misto": "tabulka 14 svolávacích akcí",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Odtoková hadice palivového filtru může škrtat o kryt podlahy (únik nafty): svolávací akce, V-Klasse/Vito 447 s OM654, výroba 07/2020 až 04/2022, celosvětově 30 567 vozů, v Německu 1 033, odkaz KBA 012418.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Mercedes-Rückruf V-Klasse/Vito Kraftstoffverlust (OM654)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/mercedes-rueckruf-kraftstoffverlust-bei-v-klasse-vito/",
+              "misto": "celý článek (23. 1. 2023)",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Longlife interval z ukazatele stačí i při krátkých jízdách a stání (typická vestavba).",
+          "pravda": "Servisní zdroj uvádí, že náročný provoz (studené starty, krátké jízdy, tažení) interval zhruba půlí. U OM654 odborný tisk upozorňuje na ředění oleje naftou při regeneraci DPF, největší riziko je v krátkých jízdách a městě.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Olej se vybírá podle viskozity, specifikace je jedno.",
+          "pravda": "Servisní tabulka uvádí pro BR 907/910 schválení MB 228.51, 229.31, 229.51 nebo 229.52 a pro W906 229.31 (u prodlouženého intervalu 228.51/229.51); u OM654 odborný tisk doporučuje 229.52. Je třeba ověřit v návodu konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
+              "url": "https://www.repareo.de/oelwechsel-mercedes-benz-sprinter/",
+              "misto": "tabulky specifikací, objemů a intervalů W906 a BR 907/910",
+              "stav": "S"
+            },
+            {
+              "nazev": "auto motor und sport: Alles, was Sie über den Mercedes-Dieselmotor OM654 wissen müssen",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/alles-was-sie-ueber-den-mercedes-dieselmotor-om654-wissen-muessen/",
+              "misto": "oddíly řetěz, vahadla, ředění oleje, olej 229.52",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "mercedes",
+      "id": "mb-m271",
+      "nazev": "1.8 benzín (M271)",
+      "kod": "M271 (271.951)",
+      "palivo": "benzin",
+      "objemCm3": 1800,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2009,
+      "do": 2016,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Nezjištěno.",
+        "zdroje": []
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "5W-30 nebo 5W-40",
+        "objemL": 8,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Viskozity a objem z tabulky sekundárního zdroje (Sprinter 1,8 l, 2009 až 2016); schválení MB nezjištěno. Objem zdvihový 1,8 l z názvu řady, ne z otevřeného technického listu.",
+        "zdroje": [
+          {
+            "nazev": "cararac.com: motorový olej Mercedes-Benz Sprinter (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/mercedes-benz/sprinter.html",
+            "misto": "tabulka OM642/OM646/OM651/M271",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "skupina": "renault",
+      "id": "renault-g9u",
+      "nazev": "2.5 dCi (G9U)",
+      "kod": "G9U (650, 750, 754, 632 s DPF)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": 2010,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Sekundární zdroj (úryvek portálu carwiki) uvádí pro Master podle řady 160 000 km nebo 6 let; fórum z roku 2012 totéž, fórum z roku 2008 starší hodnotu 80 000 až 120 000 km a nejpozději 5 let. Hodnoty se liší a z dokumentace Renaultu nejsou potvrzeny, proto pole nechávám prázdné. Napínací kladky a vodní pumpu se vyplatí měnit společně.",
+        "zdroje": [
+          {
+            "nazev": "carwiki.de: Zahnriemenwechsel Renault Master (úryvek, stránka vrátila 403)",
+            "url": "https://carwiki.de/zahnriemenwechsel-renault-master/",
+            "misto": "úryvek: 160 000 km nebo 6 let, podle řady",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "5W-30, 5W-40 nebo 15W-40 (seznam z tabulky)",
+        "objemL": 7.5,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Objem 7,5 l a viskozity z tabulky sekundárního zdroje (Master 2.5, 1989 až 2010). Specifikace RN a interval nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "cararac.com: motorový olej Renault Master (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/renault/master.html",
+            "misto": "tabulka M9T 8 l, G9U 7,5 l",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Po výměně motoru ztráta výkonu, chybové kódy vstřikování, AGR a nastartování u Nissanu Interstar 2.5 dCi: jednotlivé zprávy z fór, nelze zobecnit.",
+          "sila": "nedolozeno",
+          "zdroje": []
+        },
+        {
+          "text": "Únik oleje, rez a závady brzd u starších Masterů se v TÜV-reportu objevují od šestého roku.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Renault Master nerezaví / rezaví víc než ostatní.",
+          "pravda": "TÜV-report 2025 (podle ams) u Masteru od šestého roku uvádí pravidelně únik oleje, závady brzd a řízení a rez; u Sprinteru, Vita a Traficu koroze zmíněna není. Starší výklad promobilu (TÜV-report, stav 2021) rez u Masteru nezmiňuje.",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            },
+            {
+              "nazev": "promobil: Basisfahrzeuge gebrauchter Wohnmobile (TÜV-Report, aktualizace 25. 10. 2021)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "oddíly Mercedes Sprinter, Renault Master",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "renault",
+      "id": "renault-m9t",
+      "nazev": "2.3 dCi (M9T)",
+      "kod": "M9T (např. 676, 670, 870, 690, 890, 704, 726)",
+      "palivo": "nafta",
+      "objemCm3": 2299,
+      "vykonyKw": [],
+      "euro": [
+        "4",
+        "5",
+        "6"
+      ],
+      "od": 2010,
+      "do": null,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz místo dřívějšího řemene (popis fanouškovského webu, Euro 4 až 6). Pevný výměnný interval nenalezen. Výkon uváděný webem se v textu liší (100 až 150 vs. 100 až 180 k), proto výkony nevyplňuji.",
+        "zdroje": [
+          {
+            "nazev": "planeterenault.com: M9T 2.3 dCi (fanouškovský web)",
+            "url": "https://www.planeterenault.com/1-gamme/45-moteurs/5122-m9t-2-3-dci/",
+            "misto": "popis motoru: řetěz, Euro 4-6, použití",
+            "stav": "S"
+          },
+          {
+            "nazev": "mymotorlist.com: Renault M9T (úryvek výsledků hledání)",
+            "url": "https://mymotorlist.com/engines/renault/m9t/",
+            "misto": "úryvek: M9T od 2010 v Master 3, Movano B, NV400",
+            "stav": "S"
+          },
+          {
+            "nazev": "Renault návod k obsluze Master 3 phase 1",
+            "url": "https://www.user-manual.renault.com/nb/node/20287",
+            "misto": "kapitola technické údaje: motor M9T, 2 299 cm3",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 8,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Výměna oleje a filtru při každém servisu: užitkové vozy 40 000 km / 24 měsíců, osobní verze 30 000 km / 24 měsíců (Haynes plán, ne přímo Renault). Objem 8 l z tabulky sekundárního zdroje. Specifikaci RN0720 (nízkopopelnatý olej 5W-30 pro DPF) uvádějí neotevřené úryvky; nevyplňuji, dokud ji neověří návod Renaultu.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Renault Master III 2010-2024 Maintenance Plans (plán nepochází přímo od Renaultu)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-master-iii-2010-2024",
+            "misto": "úvodní tabulky M9T, interval 40 000 km / 24 měsíců",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Renault Master (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/renault/master.html",
+            "misto": "tabulka M9T 8 l, G9U 7,5 l",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Palivová hadice se může třít o kabelový svazek (nafta, v nejhorším případě požár): KBA 14121R, Master III vyrobené 23. 9. 2014 až 27. 9. 2023 v Batilly, 80 173 vozů celosvětově, 3 913 v Německu.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Renault Master Rückruf, KBA 14121R",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-renault-master-brandgefahr/",
+              "misto": "celý článek (22. 8. 2024)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Palivové potrubí u M9T může být odřené: Rakousko, výroba 2. 1. 2018 až 24. 4. 2019, 221 vozů; oprava asi 35 minut.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ÖAMTC: Renault Master, Probleme mit der Kraftstoffleitung (M9T, 2018-2019)",
+              "url": "https://www.oeamtc.at/rueckrufaktionen/renault-master-probleme-mit-der-kraftstoffleitung-59835955",
+              "misto": "celá stránka (19. 4. 2023)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Možný únik oleje trhlinou v přívodním olejovém potrubí turbodmychadla u Master 3 (v Rakousku 5 vozů, oprava asi 2,5 h).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ÖAMTC: Renault Master 3, möglicher Ölverlust durch Rissbildung (Turbo-Ölversorgungsleitung)",
+              "url": "https://www.oeamtc.at/rueckrufaktionen/renault-master-3-moeglicher-oelverlust-durch-rissbildung-18346356/print",
+              "misto": "celá stránka",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Únik oleje, závady brzd a řízení a rez od šestého roku (TÜV-report 2025 o Masteru).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "nedoporucit": {
+        "text": "ADAC Pannenstatistik 2026 uvádí Renault Master (ročník 2019) mezi nejhoršími ve třídě transportérů (hodnocení pro celý vůz, ne jen motor). K tomu jsou doložené svolávací akce palivové hadice (KBA 14121R, 2014 až 2023). U ojetiny z těchto ročníků ověřit provedení akcí podle VIN.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Pannenstatistik 2026",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+            "misto": "Modellvergleich: Sieger & Verlierer, Transporter/Vans",
+            "stav": "O"
+          },
+          {
+            "nazev": "auto motor und sport: Renault Master Rückruf, KBA 14121R",
+            "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-renault-master-brandgefahr/",
+            "misto": "celý článek (22. 8. 2024)",
+            "stav": "O"
+          }
+        ]
+      },
+      "myty": [
+        {
+          "tvrzeni": "Řetěz u 2.3 dCi (M9T) je bezúdržbový, vydrží celý život motoru.",
+          "pravda": "Výrobní popis uvádí řetěz místo dřívějšího řemene (a ušetřené náklady na údržbu), pevný výměnný interval v našich zdrojích není. Haynes plán uvádí jen výměnu oleje a filtru při každém servisu; kontrola rozvodu nevidíme v otevřené části. Hodnotu, kdy řetěz vyměnit, nelze z dostupných zdrojů potvrdit.",
+          "zdroje": [
+            {
+              "nazev": "planeterenault.com: M9T 2.3 dCi (fanouškovský web)",
+              "url": "https://www.planeterenault.com/1-gamme/45-moteurs/5122-m9t-2-3-dci/",
+              "misto": "popis motoru: řetěz, Euro 4-6, použití",
+              "stav": "S"
+            },
+            {
+              "nazev": "Haynes: Renault Master III 2010-2024 Maintenance Plans (plán nepochází přímo od Renaultu)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-master-iii-2010-2024",
+              "misto": "úvodní tabulky M9T, interval 40 000 km / 24 měsíců",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Renault 40 000 km nebo 2 roky mezi výměnami oleje je v pořádku i pro kamper s krátkými jízdami.",
+          "pravda": "Interval 40 000 km / 24 měsíců pro užitkové vozy uvádí servisní plán (Haynes, ne přímo Renault); ten sám říká, že skutečný interval závisí na podmínkách provozu a že rozhodují technické příručky. Servisní zdroj k Trafic III zároveň uvádí jiný údaj 20 000 km / 12 měsíců pro určité výbavy (zdroje se liší).",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Renault Master III 2010-2024 Maintenance Plans (plán nepochází přímo od Renaultu)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-master-iii-2010-2024",
+              "misto": "úvodní tabulky M9T, interval 40 000 km / 24 měsíců",
+              "stav": "S"
+            },
+            {
+              "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+              "misto": "tabulky R9M a M9R",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Renault Master nerezaví / rezaví víc než ostatní.",
+          "pravda": "TÜV-report 2025 (podle ams) u Masteru od šestého roku uvádí pravidelně únik oleje, závady brzd a řízení a rez; u Sprinteru, Vita a Traficu koroze zmíněna není. Starší výklad promobilu (TÜV-report, stav 2021) rez u Masteru nezmiňuje.",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            },
+            {
+              "nazev": "promobil: Basisfahrzeuge gebrauchter Wohnmobile (TÜV-Report, aktualizace 25. 10. 2021)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "oddíly Mercedes Sprinter, Renault Master",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skupina": "renault",
+      "id": "renault-m9r",
+      "nazev": "2.0 dCi (M9R)",
+      "kod": "M9R",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": null,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Pozn. fanouškovský web uvádí, že M9T z M9R vychází; rozvod M9R nezjištěn.",
+        "zdroje": [
+          {
+            "nazev": "planeterenault.com: M9T 2.3 dCi (fanouškovský web)",
+            "url": "https://www.planeterenault.com/1-gamme/45-moteurs/5122-m9t-2-3-dci/",
+            "misto": "popis motoru: řetěz, Euro 4-6, použití",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Trafic III s 2.0 dCi (110, 120, 130 k): olej a filtr při každém servisu, v tabulkách většinou od 40 000 km / 24 měsíců, u některých výbav a fází po 30 000 km (Haynes plán). Objem a specifikace nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+            "misto": "tabulky R9M a M9R",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "skupina": "renault",
+      "id": "renault-r9m",
+      "nazev": "1.6 dCi (R9M, Energy / twin turbo)",
+      "kod": "R9M (např. R9M A4)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2014,
+      "do": null,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz nebo řemen se mi nepodařilo z otevřeného zdroje potvrdit.",
+        "zdroje": []
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 7.4,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Trafic III 1.6 dCi: Haynes plán uvádí olej a filtr při každém servisu od 40 000 km / 24 měsíců; opravárenský web uvádí RN0720 a 7,4 l pro verzi 140 (ENERGY) a pro některé výbavy 20 000 km / 12 měsíců, takže zdroje se rozcházejí. Objem 7,4 l a specifikace jen z neotevřeného úryvku; 6 až 6,9 l pro slabší verze rovněž.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+            "misto": "tabulky R9M a M9R",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Svolávací akce Trafic III (2014 až 2019): lanka parkovací brzdy, vodítko pásu, štítek tlaku pneumatik (úryvek stránky ADAC); k motoru R9M žádná akce nenalezena.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog Renault Trafic III (úryvek, svolávací akce ruční brzda)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/trafic/iii/243135",
+              "misto": "úryvek: svolávací akce lanka parkovací brzdy, vodítko pásu, štítek tlaku",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Od pátého roku přibývá závad brzdových vedení a tyčí řízení, ve věku 9 až 10 let má asi 8 % Traficů únik oleje (TÜV-report 2025).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "skupina": "renault",
+      "id": "renault-2-0-blue-dci",
+      "nazev": "2.0 Blue dCi",
+      "kod": "",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [
+        77,
+        125
+      ],
+      "euro": [],
+      "od": 2024,
+      "do": null,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Nezjištěno (Master IV od jara 2024, ve zdrojích bez údajů o rozvodu).",
+        "zdroje": []
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno.",
+        "zdroje": []
+      },
+      "pozor": [],
+      "myty": []
+    }
+  ]
+}

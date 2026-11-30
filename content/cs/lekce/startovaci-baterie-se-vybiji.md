@@ -1,7 +1,7 @@
 ---
 titulek: "Proč se startovací baterie vybíjí?"
 seoTitulek: "Startovací baterie v obytňáku se vybíjí: příčiny – Caravanix"
-popis: "Proč obytné auto po pár dnech stání nenastartuje: klidový odběr, zapomenuté spotřebiče, špatně zapojené relé nebo booster a signál D+. Jak příčinu najít a čemu se vyhnout."
+popis: "Proč obytné auto po pár dnech stání nenastartuje: klidový odběr, zapomenuté spotřebiče, špatně zapojené relé nebo booster a signál D+."
 mytus: "„Startovací baterie se nabije za jízdy, o tu se starat nemusím.“"
 zasada: "Obytné spotřebiče patří na obytnou baterii a booster nebo relé smí brát ze startovací baterie jen při běžícím motoru; když vůz dlouho stojí, startovací baterii hlídejte a dobíjejte."
 karty: [K-LEKCE-0020, K-LEKCE-0021, K-LEKCE-0001]

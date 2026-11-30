@@ -1,7 +1,7 @@
 ---
 titulek: "Postavím obytňák a STK nic neřeší?"
-seoTitulek: "Přestavba dodávky na obytný automobil: STK a elektro – Caravanix"
-popis: "Co v Česku znamená přestavba dodávky na obytný automobil: schválení přestavby, zkušebna, zápis do registru a co se týká elektroinstalace 12 V a 230 V. Jen to, co stojí v zákoně a předpisech."
+seoTitulek: "Přestavba dodávky na obytňák: STK a elektro – Caravanix"
+popis: "Co v Česku znamená přestavba dodávky na obytný automobil: schválení přestavby, zkušebna, zápis do registru a co se týká elektroinstalace 12 V a 230 V."
 mytus: "„Vestavba je jen nábytek, na STK se to neřeší.“"
 zasada: "Z dodávky se obytný automobil stává až schválenou přestavbou. Elektroinstalaci stavte podle evropských norem, 230 V svěřte elektrotechnikovi a dokumentaci si schovejte pro zkušebnu."
 karty: [K-LEKCE-0029, K-LEKCE-0025, K-LEKCE-0024, K-VODIC-0027]

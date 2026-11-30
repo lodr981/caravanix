@@ -1,0 +1,130 @@
+{
+  "hmotnost": {
+    "titulek": "Proč se přetížila zadní náprava?",
+    "popisek": "Komiks: věci za zadní nápravou zatíží zadní kola víc, než samy váží.",
+    "policka": [
+      {
+        "obrazek": "komiks-hmotnost-1",
+        "alt": "Usměvavá dodávka si nakládá kola na nosič vzadu a bednu do zadní garáže.",
+        "bubliny": [
+          {
+            "text": "Ještě kola a nářadí. Vejde se!",
+            "kind": "speech"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-hmotnost-2",
+        "alt": "Dodávka stojí zadními koly na váze a vzadu se prohýbá.",
+        "bubliny": [
+          {
+            "text": "Celkem v pořádku, ale zadní náprava je přes.",
+            "kind": "speech"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-hmotnost-3",
+        "alt": "Dodávka se houpe na zadních kolech jako na houpačce: náklad za nápravou ji tlačí dolů a předek se zvedá.",
+        "bubliny": [
+          {
+            "text": "Co je daleko za zadní nápravou, zatíží zadní kola nejvíc a přední odlehčí.",
+            "kind": "caption"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-hmotnost-4",
+        "alt": "Těžké věci leží uprostřed vozu mezi nápravami a dodávka stojí rovně a spokojeně.",
+        "bubliny": [
+          {
+            "text": "Těžké věci mezi nápravy. A pak vůz zvážit.",
+            "kind": "speech"
+          }
+        ]
+      }
+    ]
+  },
+  "kondenzace": {
+    "titulek": "Proč mi kape ze stropu?",
+    "popisek": "Komiks: teplá vlhká pára se srazí na studeném plechu, když k němu dojde.",
+    "policka": [
+      {
+        "obrazek": "komiks-kondenzace-1",
+        "alt": "Zimní noc, dodávka stojí ve sněhu, okno svítí a z hrnku čaje uvnitř stoupá pára.",
+        "bubliny": [
+          {
+            "text": "Venku mráz, uvnitř čaj. Paráda.",
+            "kind": "speech"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-kondenzace-2",
+        "alt": "Pohled zblízka pod strop: teplá pára stoupá ke studenému plechu pokrytému jinovatkou.",
+        "bubliny": [
+          {
+            "text": "Plech je ledový…",
+            "kind": "speech"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-kondenzace-3",
+        "alt": "Za obkladem stropu se na plechu tvoří kapky, dodávka se mračí.",
+        "bubliny": [
+          {
+            "text": "…a pod rosným bodem se pára srazí na vodu.",
+            "kind": "caption"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-kondenzace-4",
+        "alt": "Dodávka je spokojená, střešní větrák běží a obklad stropu je suchý.",
+        "bubliny": [
+          {
+            "text": "Souvislá parozábrana na teplé straně a větrání. Strop zůstane suchý.",
+            "kind": "speech"
+          }
+        ]
+      }
+    ]
+  },
+  "voda": {
+    "titulek": "Kam s vodou?",
+    "popisek": "Komiks: šedá voda patří na výlevku, ne do přírody.",
+    "policka": [
+      {
+        "obrazek": "komiks-voda-1",
+        "alt": "Ráno u dodávky: sprcha a nádobí, ukazatel šedé nádrže stoupá.",
+        "bubliny": [
+          {
+            "text": "Sprcha, nádobí, čaj. Kam to všechno teče?",
+            "kind": "speech"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-voda-2",
+        "alt": "Dodávka na kraji lesa, pod ní přeškrtnutá louže.",
+        "bubliny": [
+          {
+            "text": "Šedá voda do přírody nepatří.",
+            "kind": "caption"
+          }
+        ]
+      },
+      {
+        "obrazek": "komiks-voda-3",
+        "alt": "Dodávka u výlevky v kempu, obecný piktogram bez loga.",
+        "bubliny": [
+          {
+            "text": "Vylít se dá na výlevce nebo v kempu.",
+            "kind": "speech"
+          }
+        ]
+      }
+    ]
+  }
+}

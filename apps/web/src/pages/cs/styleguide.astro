@@ -216,12 +216,292 @@ const vybaveni: VybaveniDemoData = typo({
   capacity: 16,
 });
 
+// Podpisový prvek Hmotnost a nápravy (docs/design/STAVBA.md, oddíl 2): tři zadání spočítaná enginem hmotnostANapravy.
+// Vstupy jsou ukázková data (žádný skutečný vůz), čísla ve výsledku dává engine, tady se jen formátují.
+import { hmotnostANapravy, type VstupHmotnosti, type VysledekHmotnosti } from "@caravanix/engine";
+import { AxleLoadView, IconBattery, IconDrop, IconEBike, IconFamily, formatDecimal, type AxleItem, type AxleReadout } from "@caravanix/ui";
+import { createElement } from "react";
+const kgT = (x: number) => `${formatDecimal(Math.round(x), 0)} kg`;
+const znT = (x: number) => (Math.round(x) >= 0 ? `+${kgT(x)}` : `−${kgT(-x)}`);
+type PolozkaUkazky = { id: string; nazev: string; kg: number; ks?: number; mm: number; ikona?: typeof IconDrop };
+type PripadUkazky = { id: string; nadpis: string; tp: VstupHmotnosti["tp"]; zaklad: VstupHmotnosti["zaklad"]; polozky: PolozkaUkazky[]; aktivni?: string };
+const STAV_SLOVO = { ok: "V mezích", warn: "Málo zatížená", block: "Přetíženo", info: "Mez neznáme" } as const;
+function napravaUkazky(r: VysledekHmotnosti, strana: "predni" | "zadni", mez: number | undefined): AxleReadout {
+  const p = strana === "predni";
+  const label = p ? "Přední náprava" : "Zadní náprava";
+  const load = p ? r.predniKg : r.zadniKg;
+  const added = p ? r.pridanoPredniKg : r.pridanoZadniKg;
+  const rez = p ? r.rezervaPredniKg : r.rezervaZadniKg;
+  if (load === null)
+    return { label, loadKg: null, addedKg: added, limitKg: mez ?? null, state: "info", stateWord: "Nezjištěno", valueText: "–", detailText: nb(`Bez vážení po nápravách nevíme. Položky přidají ${znT(added)}.`) };
+  const nad = r.kontroly.some((k) => k.kod === (p ? "PREDNI_NAD" : "ZADNI_NAD"));
+  const malo = p && r.kontroly.some((k) => k.kod === "PREDNI_MALO");
+  const state = nad ? "block" : malo ? "warn" : mez === undefined || rez === null ? "info" : "ok";
+  const detail = mez === undefined || rez === null ? "Technický průkaz mez neuvádí." : rez >= 0 ? `mez ${kgT(mez)} · rezerva ${kgT(rez)}` : `mez ${kgT(mez)} · o ${kgT(-rez)} víc`;
+  return { label, loadKg: load, addedKg: added, limitKg: mez ?? null, state, stateWord: nb(STAV_SLOVO[state]), valueText: kgT(load), detailText: nb(detail) };
+}
+const pripadyHmotnosti: PripadUkazky[] = [
+  {
+    id: "ok",
+    nadpis: "Vážený vůz, všechno v mezích",
+    tp: { maxKg: 3500, maxPredniKg: 1850, maxZadniKg: 2000, rozvorMm: 4035 },
+    zaklad: { druh: "vazeni", predniKg: 1580, zadniKg: 1420 },
+    polozky: [
+      { id: "posadka", nazev: "Spolujezdec", kg: 75, mm: 400, ikona: IconFamily },
+      { id: "baterie", nazev: "Baterie", kg: 24, mm: 1800, ikona: IconBattery },
+      { id: "voda", nazev: "Voda 100 l", kg: 100, mm: 2300, ikona: IconDrop },
+      { id: "zavazadla", nazev: "Zavazadla", kg: 90, mm: 3600 },
+      { id: "kola", nazev: "Kola na nosiči", kg: 15, ks: 2, mm: 5385, ikona: IconEBike },
+    ],
+  },
+  {
+    id: "nad",
+    nadpis: "Elektrokola na nosiči: zadní náprava přes mez",
+    tp: { maxKg: 3500, maxPredniKg: 1850, maxZadniKg: 1650, rozvorMm: 3450 },
+    zaklad: { druh: "vazeni", predniKg: 1550, zadniKg: 1350 },
+    polozky: [
+      { id: "posadka", nazev: "Posádka vzadu", kg: 75, ks: 2, mm: 1500, ikona: IconFamily },
+      { id: "voda", nazev: "Voda 100 l", kg: 100, mm: 2000, ikona: IconDrop },
+      { id: "garaz", nazev: "Garáž: nářadí, stolek", kg: 120, mm: 3700 },
+      { id: "kola", nazev: "Elektrokola", kg: 28, ks: 2, mm: 4550, ikona: IconEBike },
+      { id: "nosic", nazev: "Nosič kol", kg: 20, mm: 4550 },
+    ],
+    aktivni: "kola",
+  },
+  {
+    id: "odhad",
+    nadpis: "Jen provozní hmotnost z TP: nápravy nezjištěné",
+    tp: { maxKg: 3500, maxPredniKg: 1850, maxZadniKg: 2000, rozvorMm: 4035 },
+    zaklad: { druh: "odhad", celkemKg: 2650 },
+    polozky: [
+      { id: "posadka", nazev: "Spolujezdec", kg: 75, mm: 400, ikona: IconFamily },
+      { id: "vestavba", nazev: "Vestavba (zvážené díly)", kg: 320, mm: 2400 },
+      { id: "voda", nazev: "Voda 100 l", kg: 100, mm: 2300, ikona: IconDrop },
+    ],
+  },
+];
+const hmotnost = pripadyHmotnosti.flatMap((c) => {
+  const r = hmotnostANapravy({ tp: c.tp, zaklad: c.zaklad, polozky: c.polozky.map((x) => ({ id: x.id, hmotnostKg: x.kg, ks: x.ks, polohaMm: x.mm })) });
+  if (r.stav !== "ok") return [];
+  const front = napravaUkazky(r, "predni", c.tp.maxPredniKg);
+  const rear = napravaUkazky(r, "zadni", c.tp.maxZadniKg);
+  const veta = (a: AxleReadout) => `${a.label} ${a.valueText}${a.limitKg !== null ? ` z ${kgT(a.limitKg)}` : ""}: ${a.stateWord.toLowerCase()}.`;
+  const items: AxleItem[] = c.polozky.map((x, i) => {
+    const v = r.polozky.find((q) => q.id === x.id)!;
+    const Ikona = x.ikona;
+    return {
+      id: x.id,
+      positionMm: x.mm,
+      label: nb(`${x.ks && x.ks > 1 ? `${x.ks}× ` : ""}${x.nazev}`),
+      valueText: kgT(v.celkemKg),
+      description: nb(`${x.nazev} ${kgT(v.celkemKg)}, ${formatDecimal(x.mm / 1000, 2)} m za přední nápravou; přední ${znT(v.predniKg)}, zadní ${znT(v.zadniKg)}.`),
+      icon: Ikona ? createElement(Ikona, { className: "cx-icon" }) : undefined,
+      mark: String(i + 1),
+    };
+  });
+  return [
+    {
+      id: c.id,
+      nadpis: c.nadpis,
+      aktivni: c.aktivni,
+      front,
+      rear,
+      items,
+      rozvor: c.tp.rozvorMm,
+      summary: nb(`${veta(front)} ${veta(rear)} Celkem ${kgT(r.celkemKg)} z ${kgT(c.tp.maxKg)}.`),
+      caption: nb(`Celkem ${kgT(r.celkemKg)} z ${kgT(c.tp.maxKg)}. Rozvor ${formatDecimal(c.tp.rozvorMm, 0)} mm. Polohy věcí jsou v měřítku, obrys vozu je jen schematický.`),
+    },
+  ];
+});
+const klicHmotnosti = { base: "Vůz při vážení", added: "Přidáno položkami", over: "Nad mezí", limit: "Mez z TP" };
+
+// Komponenty pro Stavbu (docs/design/STAVBA.md, oddíl 6): živé ukázky v ostrůvku StavbaDemo (engine hmotnosti
+// a kondenzace) a statický plán vody (engine planVody) a komiks. Vstupy jsou ukázková data, ne skutečný vůz;
+// λ a μ obkladu a fólie jsou jen ukázka (na webu je zadá uživatel), vlna podle K-IZOL-0016, fólie sd podle K-IZOL-0020.
+import { planVody } from "@caravanix/engine";
+import { Comic, WaterDays, type ComicPanel } from "@caravanix/ui";
+import { StavbaDemo, type StavbaDemoData } from "../../components/StavbaDemo.tsx";
+const stavbaDemo: StavbaDemoData = {
+  t: Object.fromEntries(
+    Object.entries({
+      "hm.priklady": "Příklady",
+      "hm.predni": "Přední náprava",
+      "hm.zadni": "Zadní náprava",
+      "hm.nezjisteno": "Nezjištěno",
+      "hm.rezerva": "mez {mez} · rezerva {r}",
+      "hm.nad": "mez {mez} · o {r} víc",
+      "hm.stav.ok": "V mezích",
+      "hm.stav.block": "Přetíženo",
+      "hm.stav.info": "Mez neznáme",
+      "hm.stav.warn": "Pozor",
+      "hm.celkem": "Celkem {c} z {max}",
+      "hm.obrazek": "Boční pohled: zatížení náprav",
+      "hm.popisVeci": "{n} {kg}, {m} za přední nápravou; přední {p}, zadní {z}.",
+      "hm.coVezete": "Co vezete",
+      "hm.tp": "Technický průkaz",
+      "hm.tpSouhrn": "{max} · rozvor {rozvor}",
+      "hm.tpText": "Na webu tu budou pole z technického průkazu (F.2, M, N) s nápovědou, kde je najdete.",
+      "hm.vecSouhrn": "Věcí: {n} · přidají {kg}",
+      "hm.meta": "{kg} za kus · {m} za přední nápravou",
+      "hm.rozlozeni": "přední {p} · zadní {z}",
+      "hm.zvazeno": "už zváženo, nepočítá se",
+      "hm.upravit": "Upravit",
+      "hm.zavrit": "Zavřít",
+      "hm.odebrat": "Odebrat",
+      "hm.ks": "Počet kusů",
+      "hm.ksMinus": "Ubrat kus",
+      "hm.ksPlus": "Přidat kus",
+      "hm.poloha": "Kde to ve voze je",
+      "hm.polohaText": "{m} za přední nápravou",
+      "hm.dopredu": "O 5 cm dopředu",
+      "hm.dozadu": "O 5 cm dozadu",
+      "hm.polohaNapoveda": "Změřte metrem podél boku vozu od středu předního kola.",
+      "hm.bylo": "Bylo ve voze při vážení",
+      "hm.odebrano": "Odebráno: {n}.",
+      "hm.vratit": "Vrátit",
+      "hm.dockHint": "Na mobilu: když výsledek odroluje z obrazovky, dole se ukáže lišta se stavem a tlačítkem Ukázat.",
+      "hm.dock": "Výsledek",
+      "hm.ukazat": "Ukázat",
+      "hm.ukazatAria": "Ukázat výsledek",
+      "iz.priklady": "Venku",
+      "iz.plech": "Plech karoserie",
+      "iz.obrazek": "Řez stěnou: teplota a rosný bod",
+      "iz.souhrn": "{stav}. Rosný bod {rb}, vnitřní povrch {povrch}, plech {plech}.",
+      "iz.stav.ok": "Stěna zůstane suchá",
+      "iz.stav.info": "Sráží se málo",
+      "iz.stav.warn": "Ve stěně se sráží voda",
+      "iz.stav.block": "Rosí se povrch",
+      "iz.uvnitr": "Uvnitř",
+      "iz.povrch": "Povrch",
+      "iz.u": "U",
+      "iz.uvnitrStrana": "Uvnitř {c}",
+      "iz.venkuStrana": "Venku {c}",
+      "iz.rosny": "Rosný bod {c}",
+      "iz.zona": "Tady se sráží voda",
+      "iz.zonaRiziko": "Chladnější než rosný bod",
+      "iz.kCurve": "Teplota ve stěně",
+      "iz.kDew": "Rosný bod vzduchu uvnitř",
+      "iz.kZona": "Sráží se voda",
+      "iz.kZonaRiziko": "Pod rosným bodem, pára sem nedojde",
+      "iz.vrstvy": "Vrstvy zevnitř ven",
+      "iz.popisek": "Zkuste posunout parozábranu tlačítkem Níž za izolaci. Tenké vrstvy jsou kvůli čitelnosti rozšířené.",
+      "iz.vys": "Výš",
+      "iz.niz": "Níž",
+    }).map(([k, v]) => [k, nb(v)]),
+  ),
+  pripady: [
+    {
+      id: "rodina",
+      nazev: "Dodávka s vestavbou",
+      popis: "Vážený vůz, posádka, voda, baterie a kola na nosiči.",
+      tp: { maxKg: 3500, maxPredniKg: 1850, maxZadniKg: 2000, rozvorMm: 4035 },
+      zaklad: { druh: "vazeni", predniKg: 1580, zadniKg: 1420 },
+      polozky: [
+        { id: "posadka", nazev: "Spolujezdec", kg: 75, mm: 400, ikona: "IconFamily" },
+        { id: "baterie", nazev: "Baterie", kg: 24, mm: 1800, ikona: "IconBattery" },
+        { id: "voda", nazev: "Voda 100 l", kg: 100, mm: 2300, ikona: "IconDrop" },
+        { id: "kola", nazev: "Kola na nosiči", kg: 15, ks: 2, mm: 5385, ikona: "IconEBike" },
+      ],
+    },
+    {
+      id: "kola",
+      nazev: "Elektrokola na nosiči",
+      popis: "Kratší vůz, garáž a dvě elektrokola za zadní nápravou.",
+      tp: { maxKg: 3500, maxPredniKg: 1850, maxZadniKg: 1650, rozvorMm: 3450 },
+      zaklad: { druh: "vazeni", predniKg: 1550, zadniKg: 1350 },
+      polozky: [
+        { id: "posadka", nazev: "Posádka vzadu", kg: 75, ks: 2, mm: 1500, ikona: "IconFamily" },
+        { id: "garaz", nazev: "Garáž: nářadí, stolek", kg: 120, mm: 3700, ikona: "IconTools" },
+        { id: "kola", nazev: "Elektrokola", kg: 28, ks: 2, mm: 4550, ikona: "IconEBike" },
+      ],
+    },
+  ],
+  vrstvy: [
+    { id: "obklad", nazev: "Obklad (překližka)", tloustkaMm: 9, lambda: 0.13, mu: 100, druh: "board" },
+    { id: "folie", nazev: "Parozábrana (hliníková fólie)", tloustkaMm: 0.15, lambda: 0.2, sdM: 4000, druh: "barrier" },
+    { id: "vlna", nazev: "Kamenná vlna", tloustkaMm: 50, lambda: 0.038, mu: 1, druh: "insulation" },
+  ],
+  podminky: [
+    { id: "zima", nazev: "Zima −10 °C", popis: "Uvnitř 20 °C a vlhkost 60 %, venku −10 °C.", vnitrniC: 20, vlhkostProc: 60, venkovniC: -10 },
+    { id: "podzim", nazev: "Podzim 5 °C", popis: "Uvnitř 20 °C a vlhkost 60 %, venku 5 °C.", vnitrniC: 20, vlhkostProc: 60, venkovniC: 5 },
+  ],
+};
+stavbaDemo.pripady = stavbaDemo.pripady.map((p) => ({ ...p, nazev: nb(p.nazev), popis: nb(p.popis) }));
+stavbaDemo.podminky = stavbaDemo.podminky.map((p) => ({ ...p, nazev: nb(p.nazev), popis: nb(p.popis) }));
+
+// Plán vody: týden a půl ve dvou (ukázková spotřeba), čísla z enginu planVody.
+const voda = planVody({
+  osoby: 2,
+  dni: 10,
+  pitiL: 2,
+  vareniL: 1,
+  nadobiL: 2,
+  mytiL: 3,
+  sprcha: { naOsobuDenne: 0.5, minut: 4, prutokLMin: 6 },
+  wc: { druh: "kazeta", splachnutiL: 0.5, splachnutiNaOsobuDenne: 5 },
+  nadrze: { cistaL: 100, sedaL: 80 },
+});
+const lT = (x: number) => `${formatDecimal(x, 0)} l`;
+const dnyT = (x: number | null) => (x === null ? "–" : `${formatDecimal(x, 1)}`);
+const vodaUkazka =
+  voda.stav === "ok"
+    ? (() => {
+        const kody = new Set(voda.polozky.map((p) => p.kod));
+        const posledni = voda.dnyPrubeh[voda.dnyPrubeh.length - 1]!;
+        const dolit = voda.dnyPrubeh.filter((d) => d.doliti).map((d) => d.den);
+        const vylit = voda.dnyPrubeh.filter((d) => d.vyliti).map((d) => d.den);
+        return {
+          tanks: [
+            {
+              label: "Čistá voda",
+              kind: "clean" as const,
+              level: posledni.cista,
+              valueText: lT(100),
+              detailText: nb(`vydrží ${dnyT(voda.dniCista)} dne, ${lT(voda.cistaDenneL)} za den`),
+              state: kody.has("VYSTACI") ? ("ok" as const) : ("info" as const),
+              stateWord: kody.has("VYSTACI") ? "Vystačí" : nb(`Doléváte ${voda.doliti}×`),
+            },
+            {
+              label: "Šedá voda",
+              kind: "grey" as const,
+              level: posledni.seda,
+              valueText: lT(80),
+              detailText: nb(`plná za ${dnyT(voda.dniSeda)} dne, ${lT(voda.sedaDenneL)} za den`),
+              state: kody.has("SEDA_DRIV") ? ("warn" as const) : ("ok" as const),
+              stateWord: kody.has("SEDA_DRIV") ? "Plná dřív než čistá" : "Stačí na čistou",
+            },
+          ],
+          days: voda.dnyPrubeh.map((d) => ({
+            label: String(d.den),
+            clean: d.cista,
+            grey: d.seda,
+            refill: d.doliti,
+            empty: d.vyliti,
+            description: nb(
+              `Den ${d.den}: ${d.doliti ? "dolít čistou, " : ""}${d.vyliti ? "vylít šedou, " : ""}na konci dne čistá ${formatDecimal(d.cista * 100, 0)} %, šedá ${formatDecimal(d.seda * 100, 0)} %.`,
+            ),
+          })),
+          eventsText: nb(`Dolít čistou: ${dolit.length ? dolit.join(", ") + ". den" : "nikdy"}. Vylít šedou: ${vylit.length ? vylit.join(", ") + ". den" : "nikdy"}.`),
+        };
+      })()
+    : null;
+
+// Komiks: zatím zástupné obrázky (políčka bez textu dodá ilustrátor, docs/design/STAVBA.md 5.4), bubliny jsou text.
+const komiksPanely: ComicPanel[] = [
+  { id: "1", src: "/obrazky/maskot/v2-1200.webp", srcSmall: "/obrazky/maskot/v2-600.webp", width: 1200, height: 908, alt: "Zástupný obrázek: maskot, usměvavá dodávka s měděným kufrem na střeše.", bubbles: [{ text: nb("Ještě kola a nářadí. Vejde se!"), who: "Maskot" }] },
+  { id: "2", src: "/obrazky/scena-alternator/v2-1200.webp", srcSmall: "/obrazky/scena-alternator/v2-600.webp", width: 1200, height: 908, alt: "Zástupný obrázek: dodávka na cestě.", bubbles: [{ text: nb("Celkem v pořádku, ale zadní náprava je přes.") }] },
+  { id: "3", src: "/obrazky/scena-zima/v2-1200.webp", srcSmall: "/obrazky/scena-zima/v2-600.webp", width: 1200, height: 908, alt: "Zástupný obrázek: dodávka v zimě.", bubbles: [{ text: nb("Co je daleko za nápravou, tlačí na zadní kola nejvíc a přední odlehčuje."), kind: "caption" as const }] },
+  { id: "4", src: "/obrazky/maskot/v2-1200.webp", srcSmall: "/obrazky/maskot/v2-600.webp", width: 1200, height: 908, alt: "Zástupný obrázek: spokojený maskot.", bubbles: [{ text: nb("Těžké věci mezi nápravy a k zemi. A pak zvážit."), who: "Maskot" }] },
+];
+
 const nav = [
   { href: "#barvy", label: t["nav.colors"] },
   { href: "#ikony", label: t["nav.icons"] },
   { href: "#podpis", label: t["nav.signature"] },
   { href: "#ovladani", label: t["nav.controls"] },
   { href: "#vybaveni", label: vybaveni.t.nav ?? "" },
+  { href: "#hmotnost", label: "Hmotnost" },
+  { href: "#stavba", label: "Stavba" },
   { href: "#vysledek", label: t["nav.result"] },
   { href: "#tabulka", label: t["nav.table"] },
   { href: "#sdileni", label: t["nav.share"] },
@@ -389,6 +669,74 @@ const typeRows = levels.map(([k, wgt]) => ({
       <p class="cx-muted">{vybaveni.t.lead}</p>
       <div class="demo-panel demo-panel--wide">
         <VybaveniDemo client:visible d={vybaveni} />
+      </div>
+    </section>
+
+    <section id="hmotnost" class="demo-sec" aria-labelledby="hmotnost-h">
+      <h2 id="hmotnost-h">Hmotnost a nápravy: boční pohled (AxleLoadView)</h2>
+      <p class="cx-muted">
+        Podpisový prvek stránky Hmotnost a nápravy. Tři ukázková zadání spočítal engine (hmotnostANapravy); komponenta jen kreslí: kola
+        v&nbsp;místě rozvoru, věci v&nbsp;místě své polohy, nad každou nápravou sloupec vůči mezi z&nbsp;TP a&nbsp;stav barvou, ikonou a&nbsp;slovem.
+      </p>
+      <div class="axv-demo">
+        {
+          hmotnost.map((h) => (
+            <div class="demo-panel axv-demo__panel">
+              <h3 class="demo-h3 demo-h3--top">{h.nadpis}</h3>
+              <AxleLoadView
+                label={`Boční pohled: zatížení náprav (${h.nadpis})`}
+                summary={h.summary}
+                wheelbaseMm={h.rozvor}
+                front={h.front}
+                rear={h.rear}
+                items={h.items}
+                itemsLabel="Co vezete"
+                activeId={h.aktivni}
+                keys={h.front.loadKg !== null ? klicHmotnosti : undefined}
+                caption={h.caption}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="stavba" class="demo-sec" aria-labelledby="stavba-h">
+      <h2 id="stavba-h">Stavba: mobil napřed, voda, izolace a komiks</h2>
+      <p class="cx-muted">
+        Komponenty z&nbsp;konceptu Stavby (docs/design/STAVBA.md, oddíl 6). Čísla počítá engine (hmotnost, kondenzace, plán vody), vstupy jsou
+        ukázková data. Úzký rámeček vlevo ukazuje stránku tak, jak ji uvidí telefon.
+      </p>
+      <div class="stavba-demo">
+        <div class="demo-panel stavba-demo__mobil">
+          <h3 class="demo-h3 demo-h3--top">Hmotnost na telefonu (ExamplePicker compact, FoldSection, ItemRow, UndoNotice, ResultDock)</h3>
+          <StavbaDemo client:visible d={stavbaDemo} cast="hmotnost" />
+        </div>
+        <div class="demo-panel stavba-demo__panel">
+          <h3 class="demo-h3 demo-h3--top">Řez stěnou (WallSection) a pořadí vrstev (ItemRow Výš / Níž)</h3>
+          <StavbaDemo client:visible d={stavbaDemo} cast="izolace" />
+        </div>
+        {
+          vodaUkazka ? (
+            <div class="demo-panel stavba-demo__panel">
+              <h3 class="demo-h3 demo-h3--top">Plán vody: nádrže a dny (WaterDays)</h3>
+              <WaterDays
+                label="Den po dni"
+                daysTitle="Den po dni (2 osoby, 10 dní, nádrže 100 l a 80 l)"
+                tanks={vodaUkazka.tanks}
+                days={vodaUkazka.days}
+                keys={{ clean: "Čistá na konci dne", grey: "Šedá na konci dne", refill: "Dolít čistou", empty: "Vylít šedou" }}
+                eventsText={vodaUkazka.eventsText}
+                caption="Hladiny v nádržích jsou na konci pobytu. Řádek pásu je týden."
+              />
+            </div>
+          ) : null
+        }
+      </div>
+      <div class="demo-panel stavba-demo__komiks">
+        <h3 class="demo-h3 demo-h3--top">Komiks (Comic)</h3>
+        <p class="cx-muted">Políčka jsou zatím zástupné obrázky; komiks bez textu v obrázku dodá ilustrátor. Bubliny jsou běžný text.</p>
+        <Comic title="Proč se přetížila zadní náprava?" label="Komiks o 4 políčkách" panels={komiksPanely} />
       </div>
     </section>
 
@@ -594,6 +942,73 @@ const typeRows = levels.map(([k, wgt]) => ({
   }
   .demo-panel--wide {
     max-width: 52rem;
+  }
+  /* Boční pohled ve dvou sloupcích jako v pravém sloupci stránky (asi 34 rem), na mobilu pod sebou. */
+  .axv-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr));
+    gap: var(--cx-space-5);
+    margin-top: var(--cx-space-5);
+  }
+  .axv-demo__panel {
+    max-width: none;
+    margin-top: 0;
+    min-width: 0;
+  }
+  /* Stavba: vlevo úzký „telefon“ (24 rem), vedle řez stěnou a plán vody; na mobilu pod sebou. */
+  .stavba-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: var(--cx-space-5);
+    align-items: start;
+    margin-top: var(--cx-space-5);
+  }
+  .stavba-demo__mobil {
+    min-width: 0;
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 0;
+    padding: clamp(0.75rem, 3vw, 1rem);
+  }
+  .stavba-demo__panel {
+    max-width: none;
+    margin-top: 0;
+    min-width: 0;
+  }
+  .stavba-demo__komiks {
+    max-width: none;
+  }
+  .demo :global(.sg-stavba) {
+    display: grid;
+    gap: var(--cx-space-4);
+    min-width: 0;
+  }
+  .demo :global(.sg-stavba__h) {
+    margin: 0;
+    font-size: var(--cx-fs-h3);
+  }
+  .demo :global(.sg-stavba__vysledek) {
+    display: grid;
+    gap: var(--cx-space-3);
+  }
+  .demo :global(.sg-stavba__seznam) {
+    display: grid;
+    gap: var(--cx-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .demo :global(.sg-stavba__check) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--cx-tap);
+    cursor: pointer;
+  }
+  .demo :global(.sg-stavba__check input) {
+    width: 1.4rem;
+    height: 1.4rem;
+    accent-color: var(--cx-accent);
   }
   .demo :global(.vyb) {
     display: grid;

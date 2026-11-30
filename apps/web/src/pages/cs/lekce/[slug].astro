@@ -18,7 +18,19 @@ const d = lekce.data;
 const krok = c.kroky.find((k) => k.lekce.includes(lekce.id))?.id;
 ---
 
-<Zaklad title={d.seoTitulek} description={d.popis} noindex>
+<Zaklad
+  title={d.seoTitulek}
+  description={d.popis}
+  noindex
+  ogType="article"
+  jsonLd={[
+    { "@context": "https://schema.org", "@type": "Article", headline: d.titulek, description: d.popis, inLanguage: "cs", mainEntityOfPage: Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined, publisher: { "@type": "Organization", name: "Caravanix" } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Caravanix", item: Astro.site ? new URL("/cs/", Astro.site).href : undefined },
+      { "@type": "ListItem", position: 2, name: d.titulek },
+    ] },
+  ]}
+>
   <article class="cx-wrap lekce">
     <Notice kind="warn" word={t["draft.word"]}>
       <p>{t["draft.text"]}</p>

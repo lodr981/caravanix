@@ -1,0 +1,1157 @@
+{
+  "skupina": "stellantis",
+  "datum": "2026-11-30",
+  "modely": [
+    {
+      "id": "ducato-x250",
+      "znacka": "Fiat",
+      "model": "Ducato",
+      "generace": "X250",
+      "od": 2006,
+      "do": 2014,
+      "dvojcata": [
+        "Citroën Jumper II",
+        "Peugeot Boxer II"
+      ],
+      "motory": [
+        "p22dte-2-2-hdi-multijet",
+        "fiat-2-3-multijet-f1ae",
+        "f1c-3-0-multijet-hdi"
+      ],
+      "poznamka": "Motory Euro 4 a 5, olej Fiat 9.55535 N2 nebo S1. Rozvod 2.3 je řemen, výměna nejpozději po 5 letech i bez nájezdu. Comfort-Matic od 2008.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+          "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+          "stav": "O"
+        },
+        {
+          "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+          "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+          "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Basisfahrzeuge von gebrauchten Wohnmobilen (cituje TÜV-Report, aktualizováno 25. 10. 2021)",
+          "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-maengelreport/",
+          "misto": "odstavec Fiat Ducato / Peugeot Boxer / Citroën Jumper (stáří 9-10 let)",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "ducato-x290",
+      "znacka": "Fiat",
+      "model": "Ducato",
+      "generace": "X290 (faceliftovaný X250 od 2014)",
+      "od": 2014,
+      "do": 2021,
+      "dvojcata": [
+        "Citroën Jumper II",
+        "Peugeot Boxer II"
+      ],
+      "motory": [
+        "fiat-2-0-multijet-115",
+        "fiat-2-3-multijet-f1ae",
+        "fiat-2-3-multijet-ii-f1agl",
+        "f1c-3-0-multijet-hdi"
+      ],
+      "poznamka": "Euro 5 až 6, od 2019 AdBlue u 2.3. Ducato 2016-2021 uvádí ADAC mezi nejhoršími v dodávkách.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+          "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+          "stav": "O"
+        },
+        {
+          "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+          "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+          "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Pannenstatistik 2026",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+          "misto": "kategorie Transporter/Vans: Fiat Ducato 2016-2021 a 2023 a Renault Master 2019 mezi nejhoršími; Boxer, Jumper, Jumpy/Expert, Movano v textu nejsou",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "ducato-2021",
+      "znacka": "Fiat",
+      "model": "Ducato",
+      "generace": "facelift 2021 a 2024",
+      "od": 2021,
+      "do": 0,
+      "dvojcata": [
+        "Citroën Jumper",
+        "Peugeot Boxer",
+        "Opel Movano"
+      ],
+      "motory": [
+        "dw12ru-2-2-multijet3-bluehdi"
+      ],
+      "poznamka": "Nový 2.2 Multijet3 nahradil 2.3, Euro 6d-Final, devítistupňový automat v nabídce. Druhý facelift 2024 podle zadání, v našich zdrojích potvrzen jen ADAC katalogem (model 07/2025). Elektrický e-Ducato jen zmíněn, údaje nenalezeny.",
+      "zdroje": [
+        {
+          "nazev": "SMMT: New Ducato launched with advanced diesel engine (2021, úryvek výsledku)",
+          "url": "https://www.smmt.co.uk/2021/06/new-ducato-launched-with-advanced-diesel-engine-in-vehicle-and-safety-technology/",
+          "misto": "úryvek: nový 2.2 Multijet3 nahrazuje 2.3, Euro 6d-Final",
+          "stav": "S"
+        },
+        {
+          "nazev": "ADAC Autokatalog: Ducato Kastenwagen 30 L1H1 180 Multijet3 Automatik (11/21-08/22)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/ducato/250-facelift-3/323803/",
+          "misto": "Allgemeine Daten: 2184 cm3, 132 kW, 450 Nm, kód motoru 46348913, AdBlue 19 l",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+          "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+          "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "jumper-boxer-x250",
+      "znacka": "Citroën / Peugeot",
+      "model": "Jumper / Boxer",
+      "generace": "II (X250)",
+      "od": 2006,
+      "do": 2014,
+      "dvojcata": [
+        "Fiat Ducato X250"
+      ],
+      "motory": [
+        "p22dte-2-2-hdi-multijet",
+        "f1c-3-0-multijet-hdi"
+      ],
+      "poznamka": "Motory 2.2 HDi a 3.0 HDi. Podle TÜV častěji netěsný olej než Ducato.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+          "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Basisfahrzeuge von gebrauchten Wohnmobilen (cituje TÜV-Report, aktualizováno 25. 10. 2021)",
+          "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-maengelreport/",
+          "misto": "odstavec Fiat Ducato / Peugeot Boxer / Citroën Jumper (stáří 9-10 let)",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "jumper-boxer-x290",
+      "znacka": "Citroën / Peugeot",
+      "model": "Jumper / Boxer",
+      "generace": "II (od 2014) a 2.2 BlueHDi od 2019",
+      "od": 2014,
+      "do": 2021,
+      "dvojcata": [
+        "Fiat Ducato X290"
+      ],
+      "motory": [
+        "p22dte-2-2-hdi-multijet",
+        "dw12ru-2-2-multijet3-bluehdi",
+        "psa-2-0-bluehdi-dw10f"
+      ],
+      "poznamka": "Ověřen jen Jumper (Haynes); Boxer stejné motory, vlastní stránka Haynes nebyla otevřena.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+          "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "movano-2021",
+      "znacka": "Opel",
+      "model": "Movano",
+      "generace": "C",
+      "od": 2021,
+      "do": 0,
+      "dvojcata": [
+        "Fiat Ducato",
+        "Citroën Jumper",
+        "Peugeot Boxer"
+      ],
+      "motory": [
+        "dw12ru-2-2-multijet3-bluehdi"
+      ],
+      "poznamka": "Dvojče od 2021; zahrnuto v svolávací akci vratného vedení paliva (kód KTY). Samostatné údaje o motorech nenalezeny.",
+      "zdroje": [
+        {
+          "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+          "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+          "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "jumpy-expert-scudo-2007",
+      "znacka": "Citroën / Peugeot / Fiat",
+      "model": "Jumpy / Expert / Scudo",
+      "generace": "II/III (2007-2016)",
+      "od": 2007,
+      "do": 2016,
+      "dvojcata": [],
+      "motory": [
+        "psa-1-6-hdi-dv6",
+        "psa-2-0-hdi-dw10"
+      ],
+      "poznamka": "Haynes udává různé intervaly rozvodu pro bratrské Jumpy (10 let) a Scudo (5 let).",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+          "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+          "stav": "O"
+        },
+        {
+          "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+          "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "jumpy-expert-scudo-2016",
+      "znacka": "Citroën / Peugeot / Fiat",
+      "model": "Jumpy / Expert / Scudo",
+      "generace": "IV (od 2016)",
+      "od": 2016,
+      "do": 0,
+      "dvojcata": [],
+      "motory": [
+        "psa-1-5-1-6-bluehdi",
+        "psa-2-0-bluehdi-dw10f"
+      ],
+      "poznamka": "Euro 6 BlueHDi. Svolávací akce AdBlue u vozů 07/2022 až 01/2024 (jen úryvek).",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+          "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto-motor-und-sport / web.de: svolávací akce Stellantis 2024-2025 (úryvek, KBA 15829R Jumpy / Spacetourer 07/2022-01/2024)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-stellantis-transporter-abgaswerte-sind-zu-hoch/",
+          "misto": "úryvek výsledku hledání; nutno ověřit v databázi KBA",
+          "stav": "S"
+        }
+      ]
+    }
+  ],
+  "motory": [
+    {
+      "id": "p22dte-2-2-hdi-multijet",
+      "nazev": "2.2 HDi / 2.2 Multijet (P22DTE, od cca 2011 PUMA-C s DPF)",
+      "kod": "P22DTE (4HU, 4HV, 4HM), PUMA-C (4HG, 4HH, 4HJ)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2006,
+      "do": 2016,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Haynes (Ducato i Jumper) u těchto motorů interval rozvodu neuvádí. Obchod nabízí sadu rozvodového řetězu pro Boxer 2.2 HDi 150 s intervalem 150 000 km, ale jen jako úryvek, ne od výrobce. Interval výrobce nenalezen.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Autodoc: sada rozvodového řetězu Boxer 2.2 HDi 150 4x4 (obchod, stránka vrátila 403, jen úryvek)",
+            "url": "https://www.autodoc.co.uk/car-parts/timing-chain-kit-15065/peugeot/boxer/boxer-box/139364-2-2-hdi-150-4x4",
+            "misto": "úryvek: řetěz, 150 000 km",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-S1"
+        ],
+        "viskozita": "5W-30",
+        "objemL": 0,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Fiat 2.2 Multijet 100 bez DPF: 40 000 km (Haynes). Boxer/Jumper P22DTE 40 000 km / 24 měs., varianta PUMA-C s FAP 48 000 km / 24 měs. (Haynes, Jumper). Obchod Augustin uvádí 45 000 km / 2 roky a S1 5W-30 pro Ducato 2.2 2006-2013; objem a specifikace pro PSA verzi nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Podle redakce promobil (2021) je u Ducata méně úniků oleje z motoru než u pohonů Peugeot a Citroën, bez čísel a bez uvedení konkrétního motoru; text to neuvádí jako údaj TÜV-Reportu.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "promobil: Basisfahrzeuge von gebrauchten Wohnmobilen (cituje TÜV-Report, aktualizováno 25. 10. 2021)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-maengelreport/",
+              "misto": "odstavec Fiat Ducato / Peugeot Boxer / Citroën Jumper (stáří 9-10 let)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "EGR: po výměně ventilu u 2.2 (2006-2014) se prý vrací kódy P0401/P0402. Výrobce dílů uvádí záměnu dvou podobných ventilů, zoxidované konektory a zastaralý software řídicí jednotky.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "Triscan: Be careful, EGR valves 2.2 TDCi/HDi 2006-2014 (Transit, Jumper, Boxer)",
+              "url": "https://triscan.dk/en/be-careful-egr-valves-22-tdci-hdi-2006-2014-transit-jumper-and-boxer",
+              "misto": "celý článek (výrobce náhradních dílů, ne nezávislý zdroj)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Téma z fór: bílý kouř při regeneraci DPF, pátý vstřikovač (řešení fórových příspěvků nejsou ověřená).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "frenchcarforum.co.uk: Boxer 2.2 HDI white smoke during regen (fórum, jen téma)",
+              "url": "https://frenchcarforum.co.uk/forum/viewtopic.php?p=737769",
+              "misto": "téma bílý kouř při regeneraci DPF",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Řetěz vydrží celý život motoru, takže se nemusí řešit.",
+          "pravda": "V otevřených servisních plánech (Haynes) není interval výměny řetězu u tohoto motoru uveden a obchody prodávají sady řetězu s intervalem 150 000 km. Z našich zdrojů nelze potvrdit ani vyvrátit; vhodné je ověřit u dílny podle kódu motoru.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+              "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+              "stav": "O"
+            },
+            {
+              "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+              "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+              "stav": "O"
+            },
+            {
+              "nazev": "Autodoc: sada rozvodového řetězu Boxer 2.2 HDi 150 4x4 (obchod, stránka vrátila 403, jen úryvek)",
+              "url": "https://www.autodoc.co.uk/car-parts/timing-chain-kit-15065/peugeot/boxer/boxer-box/139364-2-2-hdi-150-4x4",
+              "misto": "úryvek: řetěz, 150 000 km",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Po výměně EGR ventilu je chyba definitivně pryč.",
+          "pravda": "Výrobce náhradních dílů sám uvádí, že kódy P0401/P0402 po výměně často zůstávají (špatný typ ventilu, zoxidované konektory, starý software). Zdroj je výrobce dílů, ne nezávislý test.",
+          "zdroje": [
+            {
+              "nazev": "Triscan: Be careful, EGR valves 2.2 TDCi/HDi 2006-2014 (Transit, Jumper, Boxer)",
+              "url": "https://triscan.dk/en/be-careful-egr-valves-22-tdci-hdi-2006-2014-transit-jumper-and-boxer",
+              "misto": "celý článek (výrobce náhradních dílů, ne nezávislý zdroj)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiat-2-0-multijet-115",
+      "nazev": "2.0 Multijet 115 (Ducato)",
+      "kod": "250A1000 (do 2016), 250A2000 (od 2015)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "5",
+        "6"
+      ],
+      "od": 2011,
+      "do": 2019,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 144000,
+        "vymenaLet": 5,
+        "poznamka": "144 000 km / 60 měsíců; při těžkém provozu 48 měsíců (Haynes, údaje podle Fiat plánu).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-S1 (Euro 5)",
+          "Fiat 9.55535-DS1 (Euro 6)"
+        ],
+        "viskozita": "5W-30 (Euro 5), 0W-30 (Euro 6)",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Podle servisního ukazatele, nejpozději 24 měsíců (Haynes); obchod Augustin uvádí 45 000 km / 2 roky. Objem nenalezen.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "id": "fiat-2-3-multijet-f1ae",
+      "nazev": "2.3 Multijet (F1AE, Euro 4 a 5)",
+      "kod": "F1AE0481D, F1AE0481N, F1AE3481G, F1AE3481D, F1AE3481E",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "4",
+        "5"
+      ],
+      "od": 2006,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 180000,
+        "vymenaLet": 5,
+        "poznamka": "180 000 km / 60 měsíců (F1AE0481D, 0481N), 192 000 km / 60 měsíců (F1AE3481x); při těžkém provozu 48 měsíců. U F1AE0481D navíc kontrola napnutí po 90 000 km (Haynes). Redakce promobil radí výměnu nejpozději po 7 letech.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "promobil: Pflege für den Ducato-Dieselmotor (31. 3. 2025)",
+            "url": "https://www.promobil.de/tipps/werterhalt-im-wohnmobil-pflege-fuer-den-ducato-diesel-motor/",
+            "misto": "rady k DPF, palivovému filtru, rozvodovému řemenu (redakční rady, bez zdroje údajů)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-N2 (Euro 4)",
+          "Fiat 9.55535-S1 (Euro 5)"
+        ],
+        "viskozita": "5W-40 (Euro 4), 5W-30 (Euro 5)",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Orientačně 6-6,5 l (obchod Augustin; nutno ověřit v návodu). Novější varianty podle ukazatele po 48 000 km / 24 měs. (Haynes). Při velké zátěži nebo městském provozu dříve.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "DPF a EGR: u vozů jezdících krátké trasy a sezónně (obytné vozy) se filtr a ventil zanášejí; redakce promobil radí občas delší jízdu při 2 500-3 000 ot./min.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "promobil: Pflege für den Ducato-Dieselmotor (31. 3. 2025)",
+              "url": "https://www.promobil.de/tipps/werterhalt-im-wohnmobil-pflege-fuer-den-ducato-diesel-motor/",
+              "misto": "rady k DPF, palivovému filtru, rozvodovému řemenu (redakční rady, bez zdroje údajů)",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: Fiat Ducato Wohnmobil Basis typische Probleme (dílenský blog, jen úryvek)",
+              "url": "https://kfz-dietrich.com/blog/fiat-ducato-wohnmobil-basis-typische-probleme/",
+              "misto": "úryvek: 3.0 F1C řetěz, 2.3 EGR / DPF / těsnění vstřikovačů",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Automatizovaná převodovka Comfort-Matic (nabízená od 2008): drahé opravy spojky, uváděné čtenáři (4 300 až 4 900 EUR); promobil výslovně píše, že jde o jednotlivé případy, ne o statistiku.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Ducato Comfort-Matic, Leser berichten über teure Reparaturen",
+              "url": "https://www.promobil.de/werkstatt/ducato-comfort-matic-leser-berichten-von-teuren-pannen/",
+              "misto": "vyjádření Fiat Professional, případy čtenářů (anekdoty)",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Rozvodový řemen se řeší jen podle kilometrů, 10 let nevadí.",
+          "pravda": "Plány Fiat pro tyto motory stanoví výměnu nejpozději po 60 měsících (48 při těžkém provozu) bez ohledu na nájezd; diskuse na fórech se točí kolem výkladu poznámky 5 let / 96 měsíců.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+              "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+              "stav": "O"
+            },
+            {
+              "nazev": "fiatforum.com: 2019 Fiat Ducato 2.3 Multijet 130 timing belt schedule (jen téma)",
+              "url": "https://fiatforum.com/threads/2019-fiat-ducato-2-3-multijet-130-timing-belt-schedule.508877/latest",
+              "misto": "diskuse k výkladu 5 let / 96 měsíců",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Comfort-Matic je vždy porucha.",
+          "pravda": "promobil: čtenářské případy nejsou doklad obecné poruchovosti; Fiat Professional radí zacházet s ní jako s manuálem s automatizovanou spojkou (nezastavovat plynem do kopce, dlouho nemanévrovat).",
+          "zdroje": [
+            {
+              "nazev": "promobil: Ducato Comfort-Matic, Leser berichten über teure Reparaturen",
+              "url": "https://www.promobil.de/werkstatt/ducato-comfort-matic-leser-berichten-von-teuren-pannen/",
+              "misto": "vyjádření Fiat Professional, případy čtenářů (anekdoty)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiat-2-3-multijet-ii-f1agl",
+      "nazev": "2.3 Multijet II / III (F1AGL, Euro 6, od 2019 s AdBlue)",
+      "kod": "F1AGL4113, F1AGL4114, F1AGL4117, F1AGL411A, F1AGL411D, F1AGL411M",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "6"
+      ],
+      "od": 2015,
+      "do": 2021,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 192000,
+        "vymenaLet": 5,
+        "poznamka": "192 000 km / 60 měsíců; při těžkém provozu 48 měsíců (Haynes).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-DS1"
+        ],
+        "viskozita": "0W-30",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Podle servisního ukazatele, nejpozději 48 000 km nebo 2 roky (promobil, Haynes); Augustin 45 000 km / 2 roky. Orientačně 6-6,5 l (obchod, ověřit v návodu).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          },
+          {
+            "nazev": "promobil: Fragen zum Fiat Ducato als Wohnmobil-Basisfahrzeug (olej Euro 6)",
+            "url": "https://www.promobil.de/tipp/leserfrage-fiat-ducato-automatikgetriebe-service-euro-6-oelwechsel",
+            "misto": "odpověď o intervalu: podle ukazatele, nejpozději 48 000 km nebo 2 roky",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "ADAC Pannenstatistik 2026 řadí Ducato ročníků 2016-2021 a 2023 mezi nejhorší ve třídě dodávek; statistika neuvádí příčinu podle motoru. Celkově je nejčastější příčinou poruchy startovací baterie (45,4 %).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Pannenstatistik 2026",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+              "misto": "kategorie Transporter/Vans: Fiat Ducato 2016-2021 a 2023 a Renault Master 2019 mezi nejhoršími; Boxer, Jumper, Jumpy/Expert, Movano v textu nejsou",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Fóra: nouzový režim a kódy P0401/P0402/P0236/P0238 u Euro 6, technické bulletiny k DPF a vstřikovačům (nepodloženo).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "fiatforum.com: Ducato P0401 P0402 P0236 P0238 limp mode (fórum, jen téma)",
+              "url": "https://www.fiatforum.com/threads/ducato-p0401-p0402-p0236-p0238-and-limp-mode-its-2017-euro-6-egr-changed-what-do-i-check-next.491167/page-16",
+              "misto": "téma EGR / DPF / nouzový režim u Euro 6",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Ducato je podle ADAC nespolehlivé a Boxer/Jumper jsou na tom lépe.",
+          "pravda": "ADAC jmenuje Ducato (2016-2021, 2023) mezi nejhoršími v kategorii, Boxer, Jumper ani Movano v textu nejsou; to neznamená, že jsou lepší. Statistika zahrnuje jen zásahy pro členy ADAC.",
+          "zdroje": [
+            {
+              "nazev": "ADAC Pannenstatistik 2026",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+              "misto": "kategorie Transporter/Vans: Fiat Ducato 2016-2021 a 2023 a Renault Master 2019 mezi nejhoršími; Boxer, Jumper, Jumpy/Expert, Movano v textu nejsou",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1c-3-0-multijet-hdi",
+      "nazev": "3.0 Multijet / HDi (F1C)",
+      "kod": "F1CE0481D, F1CE3481DM, F1CE3481E, F1CE3481M, F1CE3481N",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "4",
+        "5"
+      ],
+      "od": 2006,
+      "do": 2016,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Haynes u 3.0 interval rozvodu neuvádí. Dílenský blog (jen úryvek) píše o řetězu s vyššími náklady na údržbu. Interval výrobce nenalezen.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "kfz-dietrich.com: Fiat Ducato Wohnmobil Basis typische Probleme (dílenský blog, jen úryvek)",
+            "url": "https://kfz-dietrich.com/blog/fiat-ducato-wohnmobil-basis-typische-probleme/",
+            "misto": "úryvek: 3.0 F1C řetěz, 2.3 EGR / DPF / těsnění vstřikovačů",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "Fiat 9.55535-N2 (Euro 4)",
+          "Fiat 9.55535-S1 (Euro 5)"
+        ],
+        "viskozita": "5W-40 (Euro 4), 5W-30 (Euro 5)",
+        "objemL": 0,
+        "intervalKm": 45000,
+        "intervalMesicu": 24,
+        "poznamka": "Orientačně 9,0-9,7 l (obchod Augustin, ověřit v návodu). Verze 3.0 160 s DPF (2010-2013): 32 000 km (Augustin). Haynes: 3.0 150/160 po 45 000 km, 3.0 180 podle ukazatele po 48 000 km / 24 měs.; Jumper/Boxer 3.0 HDi 40 000 nebo 48 000 km / 24 měs.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+            "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+            "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+            "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Podle dílenského blogu vyšší náklady na údržbu (řetěz). Statistika k motoru nenalezena.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: Fiat Ducato Wohnmobil Basis typische Probleme (dílenský blog, jen úryvek)",
+              "url": "https://kfz-dietrich.com/blog/fiat-ducato-wohnmobil-basis-typische-probleme/",
+              "misto": "úryvek: 3.0 F1C řetěz, 2.3 EGR / DPF / těsnění vstřikovačů",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Motor 3.0 s řetězem je bezúdržbový.",
+          "pravda": "Interval rozvodu se v otevřených plánech u 3.0 neuvádí; olej u verze s DPF má podle obchodu kratší interval 32 000 km. Rozvod z našich zdrojů nelze potvrdit.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2006-2015",
+              "misto": "tabulky olej a Additional operations (rozvodový řemen) podle motoru",
+              "stav": "O"
+            },
+            {
+              "nazev": "Augustin Group: Fiat Ducato 250 motor oil and filter (schválení výrobce)",
+              "url": "https://augustin-group.com/m/fiat-ducato-250-motoroil-oilfilter",
+              "misto": "tabulka motor / rok / specifikace Fiat 9.55535 / viskozita / interval",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dw12ru-2-2-multijet3-bluehdi",
+      "nazev": "2.2 Multijet3 (Ducato) / 2.2 BlueHDi (Boxer, Jumper, Movano)",
+      "kod": "DW12RUE (4HA, 4HK), DW12RUD (4HB, 4HJ), DW12RUC (4HC, 4HH); Ducato díly 46356294, 46356723, 46349131, 46348913",
+      "palivo": "nafta",
+      "objemCm3": 2184,
+      "vykonyKw": [
+        132
+      ],
+      "euro": [
+        "6"
+      ],
+      "od": 2019,
+      "do": 0,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 144000,
+        "vymenaLet": 5,
+        "poznamka": "Haynes se rozcházejí: Ducato DW12RU 144 000 km / 60 měs. (těžký provoz 60 000 km / 36 měs.), Ducato 46356294 a 46356723 150 000 km / 72 měs.; Jumper 2.2 BlueHDi DW12RU 150 000 km / 120 měs. Uvedena konzervativní hodnota; platí návod konkrétního vozu.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 24,
+        "poznamka": "Jumper 2.2 BlueHDi 50 000 km / 24 měs. (Haynes); Ducato podle ukazatele, max. 24 měs., bez pevného km. Specifikace a objem pro tuto generaci v otevřených zdrojích nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+            "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "AdBlue a SCR s DPF (AdBlue nádrž Ducato 180 k 19 l). Konkrétní poruchovost nenalezena.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog: Ducato Kastenwagen 30 L1H1 180 Multijet3 Automatik (11/21-08/22)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/ducato/250-facelift-3/323803/",
+              "misto": "Allgemeine Daten: 2184 cm3, 132 kW, 450 Nm, kód motoru 46348913, AdBlue 19 l",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Svolávací akce (2026): vratné vedení paliva u Ducato, Jumper, Boxer, Movano z roku 2024-2025 (vyrobeno v Itálii 6. 11. 2024 až 21. 7. 2025), únik paliva a riziko požáru; oprava 15 až 90 minut.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+              "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+              "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+              "stav": "O"
+            },
+            {
+              "nazev": "web.de: Rückruf Ducato, Jumper, Boxer, Movano, Kraftstoff (výsledek hledání, stránka neotevřena)",
+              "url": "https://web.de/magazine/auto/rueckruf-ducato-jumper-boxer-movano-kraftstoff-austreten-brandgefahr-42867870",
+              "misto": "KBA 17165R / 17167R / 17168R (údaj z úryvku výsledku hledání)",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "nedoporucit": {
+        "text": "Vůz z let 2024-2025 kupovat jen s potvrzenou provedenou svolávací akcí na vratné vedení paliva (kódy akce Ducato F52Y, Jumper GN3, Boxer MZA, Movano KTY).",
+        "zdroje": [
+          {
+            "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+            "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
+            "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
+            "stav": "O"
+          },
+          {
+            "nazev": "web.de: Rückruf Ducato, Jumper, Boxer, Movano, Kraftstoff (výsledek hledání, stránka neotevřena)",
+            "url": "https://web.de/magazine/auto/rueckruf-ducato-jumper-boxer-movano-kraftstoff-austreten-brandgefahr-42867870",
+            "misto": "KBA 17165R / 17167R / 17168R (údaj z úryvku výsledku hledání)",
+            "stav": "S"
+          }
+        ]
+      },
+      "myty": [
+        {
+          "tvrzeni": "Rozvodový řemen u BlueHDi vydrží 10 let, jak je psáno u PSA.",
+          "pravda": "Haynes pro Jumper uvádí 150 000 km / 120 měsíců, pro stejný kód motoru u Ducata 144 000 km / 60 měsíců. Rozdíl nelze vysvětlit z našich zdrojů; řiďte se návodem konkrétního vozu.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-ducato-2015-2025",
+              "misto": "tabulky Additional operations (rozvodový řemen) podle kódu motoru; olej podle servisního ukazatele, max. 24 měsíců (stránka načtena do znaku 100 000 z 101 547)",
+              "stav": "O"
+            },
+            {
+              "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+              "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psa-2-0-bluehdi-dw10f",
+      "nazev": "2.0 BlueHDi (Jumper, Boxer, Jumpy, Expert, Scudo)",
+      "kod": "DW10FUC (AHP), DW10FUD (AHN), DW10FUE (AHM) u Jumperu; DW10FE (AHK) u Jumpy/Expert",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "6"
+      ],
+      "od": 2016,
+      "do": 0,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 150000,
+        "vymenaLet": 10,
+        "poznamka": "150 000 km / 120 měsíců (Haynes: Jumper III DW10FUx, Jumpy IV DW10FC/DW10FDCU).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 50000,
+        "intervalMesicu": 24,
+        "poznamka": "Jumper 50 000 km / 24 měs.; Jumpy IV dle varianty 30 000 km / 12 měs. (normální provoz) nebo 40 000 až 50 000 km / 24 měs. (Haynes). Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumper-iii-2006-2025",
+            "misto": "tabulky podle kódu motoru, olej a Additional operations (stránka načtena do znaku 100 000 z 101 229)",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Svolávací akce Stellantis na AdBlue/SCR u Jumpy a Spacetourer vyrobených 07/2022 až 01/2024 (KBA 15829R, údaj jen z úryvku).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto-motor-und-sport / web.de: svolávací akce Stellantis 2024-2025 (úryvek, KBA 15829R Jumpy / Spacetourer 07/2022-01/2024)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-stellantis-transporter-abgaswerte-sind-zu-hoch/",
+              "misto": "úryvek výsledku hledání; nutno ověřit v databázi KBA",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "id": "psa-1-6-hdi-dv6",
+      "nazev": "1.6 HDi / Multijet (DV6, Jumpy, Expert, Scudo 2007-2016)",
+      "kod": "DV6UTED4 (9HU), DV6UC (9HM), DV6DUM (9HH)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2007,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 180000,
+        "vymenaLet": 5,
+        "poznamka": "Haynes se rozcházejí: Scudo 180 000 km / 60 měs.; Jumpy III 240 000 km / 120 měs. (9HU, 9HH do 6/2012) a 180 000 km / 120 měs. (9HH od 7/2012). Uvedena konzervativní hodnota.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 30000,
+        "intervalMesicu": 24,
+        "poznamka": "30 000 km, podle verze 12 nebo 24 měsíců (Haynes). Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": [
+        {
+          "tvrzeni": "Řemen u Jumpy/Expert se mění po 10 letech.",
+          "pravda": "Haynes pro Jumpy III uvádí 120 měsíců, pro bratrský Scudo se stejným motorem 60 měsíců. Rozpor nevysvětlíme; dodržet přísnější interval nebo zjistit u dealera podle VIN.",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+              "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+              "stav": "O"
+            },
+            {
+              "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+              "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psa-2-0-hdi-dw10",
+      "nazev": "2.0 HDi / Multijet (DW10, Jumpy, Expert, Scudo 2007-2016)",
+      "kod": "DW10UTED4 (RHK, RHG), DW10BTED4 (RHR), DW10CTED4 (AHZ, RHH)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2007,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 180000,
+        "vymenaLet": 5,
+        "poznamka": "Scudo 180 000 km / 60 měs.; Jumpy III DW10UTED4 (RHK) 240 000 km / 120 měs. (Haynes). Uvedena konzervativní hodnota.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 30000,
+        "intervalMesicu": 24,
+        "poznamka": "30 000 km, 24 měsíců od 2014 (Scudo), Jumpy III 24 měs. (Haynes). Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-fiat-scudo-2007-2025",
+            "misto": "tabulky olej a rozvodový řemen, jen normální provoz",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iii-2006-2015",
+            "misto": "tabulky olej a rozvodový řemen pro 1.6 HDi (DV6) a 2.0 HDi (DW10); stránka byla zkrácená",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "id": "psa-1-5-1-6-bluehdi",
+      "nazev": "1.5 / 1.6 BlueHDi (Jumpy, Expert, Scudo od 2016)",
+      "kod": "DV5RUC (YHV), DV5RUCD (YHR), DV6FCU (BHX), DV6FDU (BHS, BHV)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [
+        "6"
+      ],
+      "od": 2016,
+      "do": 0,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 200000,
+        "vymenaLet": 10,
+        "poznamka": "200 000 km / 120 měsíců (Haynes: Jumpy IV; stránka označuje motory jako HDi).",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Specifikace a objem nenalezeny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-citroen-jumpy-iv-2016-2025",
+            "misto": "tabulky Normal conditions / Maintenance system, olej a rozvodový řemen",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    }
+  ]
+}

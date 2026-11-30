@@ -199,3 +199,54 @@ export interface DoporuceniVyrobce {
 }
 
 export const doporuceniVyrobcu: Tabulka<DoporuceniVyrobce> = doporuceniJson as unknown as Tabulka<DoporuceniVyrobce>;
+
+// ---------------------------------------------------------------------------
+// Katalog dodávek 2006–2026 (Radek 30. 11. 2026): motory, rozvody, oleje, slabá místa, mýty.
+// Podklad: docs/obsah/dodavky/*.json (rešerše + ověření), sloučeno skriptem tools/dodavky.mjs.
+// ---------------------------------------------------------------------------
+
+import dodavkyJson from "./dodavky.json" with { type: "json" };
+
+export interface ZdrojDodavky {
+  nazev: string;
+  url: string;
+  misto?: string;
+  /** O = otevřeno, S = úryvek nebo sekundární zdroj, N = neotevřeno. */
+  stav: "O" | "S" | "N";
+}
+export interface ModelDodavky {
+  id: string;
+  skupina: string;
+  znacka: string;
+  model: string;
+  generace: string;
+  od: number;
+  do: number | null;
+  dvojcata: string[];
+  motory: string[];
+  poznamka?: string;
+  zdroje: ZdrojDodavky[];
+}
+export interface MotorDodavky {
+  id: string;
+  skupina: string;
+  nazev: string;
+  kod: string;
+  palivo: string;
+  objemCm3: number;
+  vykonyKw: number[];
+  euro: string[];
+  od: number;
+  do: number | null;
+  rozvod: { typ: string; vymenaKm: number; vymenaLet: number; poznamka?: string; zdroje: ZdrojDodavky[] };
+  olej: { specifikace: string[]; viskozita: string; objemL: number; intervalKm: number; intervalMesicu: number; poznamka?: string; zdroje: ZdrojDodavky[] };
+  pozor: { text: string; sila: "dolozeno" | "caste-potize" | "nedolozeno"; zdroje: ZdrojDodavky[] }[];
+  nedoporucit?: { text: string; zdroje: ZdrojDodavky[] };
+  myty: { tvrzeni: string; pravda: string; zdroje: ZdrojDodavky[] }[];
+}
+export interface KatalogDodavek {
+  datum: string;
+  modely: ModelDodavky[];
+  motory: MotorDodavky[];
+}
+export const dodavky: KatalogDodavek = dodavkyJson as unknown as KatalogDodavek;

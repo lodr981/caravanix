@@ -1,7 +1,7 @@
 ---
 titulek: "Z olova na lithium v hotovém obytňáku"
 seoTitulek: "Výměna olověné baterie za LiFePO4 v obytňáku – Caravanix"
-popis: "Co zkontrolovat, než v hotovém obytném voze vyměníte olověnou baterii za lithiovou LiFePO4: nabíječku v elektrobloku, solární regulátor, relé nebo booster, BMS v mrazu, pojistku u baterie a monitor stavu."
+popis: "Co zkontrolovat, než v hotovém obytném voze vyměníte olověnou baterii za lithiovou LiFePO4: nabíječku v elektrobloku, solární regulátor."
 mytus: "„Vyndám olovo, dám lithium a hotovo.“"
 zasada: "Lithiová baterie se do hotového vozu nemění kus za kus: každý nabíječ musí mít lithiový profil, z alternátoru se nabíjí přes booster, nabíjení v mrazu blokuje BMS a hned u baterie patří pojistka s dostatečnou vypínací schopností."
 karty: [K-LEKCE-0019, K-LEKCE-0001, K-LEKCE-0002, K-LEKCE-0003, K-LEKCE-0004, K-LEKCE-0005, K-LEKCE-0010]

@@ -6,6 +6,7 @@ import Zaklad from "../../layouts/Zaklad.astro";
 import Cesta from "../../components/cesta/Cesta.astro";
 import { Notice } from "@caravanix/ui";
 import ka from "../../../../../content/cs/kalkulacky-alfa.json";
+import { odkazyHtml } from "../../lib/odkazy.ts";
 
 interface Odkaz {
   href: string;
@@ -72,7 +73,7 @@ const pocet = t.temata.reduce((a, x) => a + x.otazky.length, 0);
             <details class="faq-otazka" id={q.id}>
               <summary>{q.otazka}</summary>
               <div class="faq-odpoved">
-                <p>{q.odpoved}</p>
+                <p set:html={odkazyHtml(q.odpoved, Astro.url.pathname)} />
                 {q.odkazy && q.odkazy.length > 0 && (
                   <ul>
                     {q.odkazy.map((o) => (

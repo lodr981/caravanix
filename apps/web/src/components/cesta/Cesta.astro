@@ -3,7 +3,8 @@
 // pozice "nahore": krokovník s aktuálním krokem; "dole": další odkazy kroku, lekce a tlačítko na další krok.
 import { IconArrowRight } from "@caravanix/ui";
 import { getCollection } from "astro:content";
-import c from "../../../../../content/cs/cesta.json";
+import ce from "../../../../../content/cs/cesta.json";
+import cs from "../../../../../content/cs/cesta-stavba.json";
 
 interface Props {
   /** Id kroku; bez něj se krok najde podle adresy stránky. */
@@ -11,8 +12,11 @@ interface Props {
   pozice: "nahore" | "dole";
   /** Lekce, na které se blok zobrazuje (nenabízí sama sebe). */
   lekce?: string;
+  /** Která cesta: elektřina (výchozí) nebo stavba vozu (docs/design/STAVBA.md). */
+  cesta?: "elektrina" | "stavba";
 }
 const { pozice } = Astro.props;
+const c = Astro.props.cesta === "stavba" ? cs : ce;
 const cesta = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const kroky = c.kroky;
 const i = Math.max(
@@ -36,6 +40,8 @@ const odkazy = ((aktualni as { dalsiOdkazy?: { href: string; text: string }[] })
       <p class="cesta__nadpis">
         <span>{c.nadpis}</span>
         <span class="cx-muted">{fill(c.krok, { n: String(i + 1), celkem: String(kroky.length) })}</span>
+        <span class="cesta__ted">{aktualni.nazev}</span>
+        <a class="cesta__vse" href="#cesta-dole">{(c as { vsechnyKroky?: string }).vsechnyKroky}</a>
       </p>
       <ol class="cesta__kroky">
         {kroky.map((k, j) => (
@@ -49,7 +55,7 @@ const odkazy = ((aktualni as { dalsiOdkazy?: { href: string; text: string }[] })
       </ol>
     </nav>
   ) : (
-    <aside class="cx-wrap cesta-dole" aria-label={c.nadpis}>
+    <aside class="cx-wrap cesta-dole" id="cesta-dole" aria-label={c.nadpis}>
       {odkazy.length > 0 && (
         <div>
           <h2>{c.souvisi}</h2>
@@ -94,6 +100,26 @@ const odkazy = ((aktualni as { dalsiOdkazy?: { href: string; text: string }[] })
     display: grid;
     gap: var(--cx-space-2);
     margin-block: var(--cx-space-5);
+  }
+  /* Na telefonu jeden řádek: cesta, krok, název kroku a odkaz na všechny kroky dole (docs/design/STAVBA.md, oddíl 1). */
+  .cesta__ted,
+  .cesta__vse {
+    display: none;
+  }
+  @media (max-width: 40rem) {
+    .cesta .cesta__kroky {
+      display: none;
+    }
+    .cesta .cesta__ted {
+      display: inline;
+      font-weight: 600;
+    }
+    .cesta .cesta__vse {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-left: auto;
+    }
   }
   .cesta__nadpis {
     margin: 0;

@@ -1,0 +1,204 @@
+/* Plánovač vody (docs/design/STAVBA.md, oddíly 2 a 4.1). Mobil napřed: příklady, výsledek, zadání ve sbalitelných
+   oddílech, kontroly a Předat dál. Od 64 rem dva sloupce: zadání vlevo, výsledek vpravo (lepivý od výšky 50 rem).
+   Jen tokeny, tmavý režim řeší tokeny. */
+.vd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-6);
+  min-width: 0;
+}
+.vd-telo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-7);
+  min-width: 0;
+}
+.vd-vysledek,
+.vd-dole,
+.vd-zadani {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+}
+.vd-dole {
+  gap: var(--cx-space-7);
+}
+.vd-zadani {
+  gap: var(--cx-space-3);
+}
+.vd-zadani__nadpis,
+.vd-predat h2,
+.vd .kontroly-sekce h2 {
+  margin: 0;
+}
+.vd-vysledek {
+  gap: var(--cx-space-5);
+}
+/* Druhá karta pod displejem: nádrže, pás dnů a rozpad (podpisový prvek ve světlé kartě). */
+.vd-prubeh {
+  display: grid;
+  gap: var(--cx-space-6);
+  min-width: 0;
+  padding: clamp(0.75rem, 3.5vw, 1.75rem);
+  border: 1px solid var(--cx-line);
+  border-radius: var(--cx-radius-lg);
+  background: var(--cx-surface);
+}
+.vd-prubeh__nadpis {
+  margin: 0;
+  font-size: var(--cx-fs-h3);
+}
+
+/* Osoby a dny vedle sebe, na úzkém okně pod sebou. */
+.vd-dvojice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: var(--cx-space-4);
+}
+.vd-mrizka {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-4);
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .vd-mrizka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.vd-radek {
+  min-width: 0;
+  padding-bottom: var(--cx-space-2);
+  border-bottom: 1px solid var(--cx-line);
+}
+.vd-radek .cx-label {
+  font-weight: 600;
+}
+.vd-radek .cx-slider__step {
+  min-width: 4.25rem;
+}
+.vd-podnadpis {
+  display: flex;
+  align-items: center;
+  gap: var(--cx-space-2);
+  margin: var(--cx-space-3) 0 0;
+  font-size: var(--cx-fs-body);
+}
+.vd-podnadpis .cx-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--cx-water);
+}
+
+/* Kam voda jde */
+.vd-kam {
+  display: grid;
+  gap: var(--cx-space-3);
+  min-width: 0;
+}
+.vd-kam > * {
+  margin: 0;
+}
+.vd-kam__nadpis {
+  font-size: var(--cx-fs-body);
+}
+
+/* Předat dál */
+.vd-predat {
+  display: grid;
+  gap: var(--cx-space-4);
+  min-width: 0;
+}
+.vd-predat > p {
+  margin: 0;
+}
+.vd-predat__kg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--cx-space-3);
+  margin: 0;
+}
+.vd-predat__kg > div {
+  display: grid;
+  gap: var(--cx-space-1);
+  padding: var(--cx-space-3) var(--cx-space-4);
+  border: 1px solid var(--cx-line);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface);
+}
+.vd-predat__kg dt {
+  color: var(--cx-muted);
+}
+.vd-predat__kg dd {
+  margin: 0;
+  font-size: var(--cx-fs-h3);
+  font-weight: 700;
+}
+.vd-predat__cerpadlo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cx-space-2);
+}
+.vd-predat__cerpadlo .cx-icon {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  color: var(--cx-water);
+}
+.vd-predat__odkazy .cx-btn {
+  min-height: var(--cx-tap);
+}
+@media (max-width: 30rem) {
+  .vd-predat__odkazy .cx-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.vd-podklad {
+  margin: 0;
+}
+
+/* Komiks pod oběma sloupci (stránka). */
+.vd-komiks {
+  display: grid;
+  gap: var(--cx-space-4);
+  margin-top: var(--cx-space-7);
+  min-width: 0;
+}
+.vd-komiks > h2 {
+  margin: 0;
+}
+
+/* Desktop: dva sloupce 1,1 fr / 1 fr, zadání vlevo, výsledek vpravo. */
+@media (min-width: 64rem) {
+  .vd-telo {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--cx-space-7);
+  }
+  .vd-dole {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  /* Sloupec výsledku přes celou výšku zadání, ať displej drží na místě až do konce zadání. */
+  .vd-vysledek {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+  }
+}
+/* Lepivý je jen displej se stavem a hlavním číslem (karta dnů pod ním je delší než okno). */
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .vd-displej {
+    position: sticky;
+    z-index: 2;
+    top: var(--cx-space-4);
+  }
+}
+@media print {
+  .vd-displej {
+    position: static;
+  }
+}

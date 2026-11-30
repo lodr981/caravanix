@@ -140,7 +140,7 @@
   "bo.ah": "to je asi {ah} Ah",
   "bo.LITHIUM_BOOSTER": "Lithiovou baterii nabíjejte z alternátoru vždy přes booster, nikdy napřímo. Booster omezí proud, aby se alternátor nepřetížil, a vyrovná nízké a kolísavé napětí chytrého alternátoru.",
   "bo.predpoklad": "Odhad podle návodů výrobců boosterů a měření. Do 90 % nabití počítáme s průměrem podle stylu jízdy, nad 90 % jen s 20 % jmenovitého proudu. Za jízdy booster napájí i zapnuté spotřebiče, třeba lednici, a do baterie pak dojde méně. Skutečnost závisí na voze, počasí a nastavení boosteru.",
-  "so.title": "Zapojení solárních panelů do série nebo paralelně – Caravanix",
+  "so.title": "Solární panely do série, nebo paralelně – Caravanix",
   "so.description": "Spočítejte napětí panelů v mrazu a proud pole. Zjistěte, jestli zapojení do série nebo paralelně vydrží regulátor MPPT.",
   "so.h1": "Zapojení solárních panelů",
   "so.lead": "Série sčítá napětí, paralelní zapojení proud. Kalkulačka ověří, že napětí v mrazu nepřekročí maximum regulátoru.",
@@ -433,7 +433,7 @@
   "sb.zroutiNote": "Zaškrtnutím u spotřebiče výše ho pro tento výpočet zapnete nebo vypnete. Podrobně (sezóny, střída, použití) je spočítáte v kalkulačce spotřebičů.",
   "sp.vareniPolozka": "Vaření",
   "lf.title": "Nastavení nabíjení LiFePO4 v obytné dodávce – Caravanix",
-  "lf.description": "Jaké napětí absorpce a floatu nastavit v solárním regulátoru, boosteru a nabíječce pro lithiovou baterii LiFePO4, co s teplotní kompenzací, mrazem a vyvažováním.",
+  "lf.description": "Jaké napětí absorpce a floatu nastavit v regulátoru, boosteru a nabíječce pro baterii LiFePO4, co s teplotní kompenzací, mrazem a vyvažováním.",
   "lf.h1": "Nastavení nabíjení LiFePO4",
   "lf.lead": "Zadejte baterii a nabíječe. Dostanete hodnoty, které nastavíte v každém nabíječi, a kontrolní seznam, na co nezapomenout. Hodnoty z datasheetu vaší baterie mají vždy přednost.",
   "lf.h2baterie": "Baterie",
@@ -525,5 +525,6 @@
   "pole.datasheet.floatV": "udržovací napětí",
   "pole.datasheet.maxNabijeciA": "největší nabíjecí proud",
   "pole.datasheet.trvalyProudA": "trvalý vybíjecí proud",
-  "pole.datasheet.minTeplotaNabijeniC": "nejnižší teplota nabíjení"
+  "pole.datasheet.minTeplotaNabijeniC": "nejnižší teplota nabíjení",
+  "spol.draftTextKratky": "Zkušební verze: výsledek berte jako podklad."
 }

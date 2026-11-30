@@ -1,0 +1,562 @@
+{
+  "skupina": "renault",
+  "datum": "2026-11-30",
+  "modely": [
+    {
+      "id": "master-ii",
+      "znacka": "Renault",
+      "model": "Master",
+      "generace": "II",
+      "od": 0,
+      "do": 2010,
+      "dvojcata": [
+        "Opel Movano A",
+        "Nissan Interstar"
+      ],
+      "motory": [
+        "renault-g9u"
+      ],
+      "poznamka": "Pro vestavbu: starší generace, nejčastěji 2.5 dCi G9U s řemenem. Konec 2010 podle zadání; začátek generace nezjištěn. Dvojčata z obecné znalosti, nepotvrzena otevřeným zdrojem.",
+      "zdroje": [
+        {
+          "nazev": "cararac.com: motorový olej Renault Master (tabulka objemů)",
+          "url": "https://cararac.com/engine_oil/renault/master.html",
+          "misto": "tabulka M9T 8 l, G9U 7,5 l",
+          "stav": "S"
+        },
+        {
+          "nazev": "carwiki.de: Zahnriemenwechsel Renault Master (úryvek, stránka vrátila 403)",
+          "url": "https://carwiki.de/zahnriemenwechsel-renault-master/",
+          "misto": "úryvek: 160 000 km nebo 6 let, podle řady",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "id": "master-iii",
+      "znacka": "Renault",
+      "model": "Master",
+      "generace": "III",
+      "od": 2010,
+      "do": 2024,
+      "dvojcata": [
+        "Opel Movano B (do 2021)",
+        "Nissan NV400"
+      ],
+      "motory": [
+        "renault-m9t"
+      ],
+      "poznamka": "Pro vestavbu: nejrozšířenější Master v bazarech, motor 2.3 dCi M9T. Dvojčata Movano B a NV400 sdílejí motor M9T. Rez, únik oleje a závady brzd od šestého roku (TÜV-report); svolávací akce palivové hadice 14121R.",
+      "zdroje": [
+        {
+          "nazev": "mymotorlist.com: Renault M9T (úryvek výsledků hledání)",
+          "url": "https://mymotorlist.com/engines/renault/m9t/",
+          "misto": "úryvek: M9T od 2010 v Master 3, Movano B, NV400",
+          "stav": "S"
+        },
+        {
+          "nazev": "auto motor und sport: Renault Master Rückruf, KBA 14121R",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-renault-master-brandgefahr/",
+          "misto": "celý článek (22. 8. 2024)",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+          "stav": "O"
+        },
+        {
+          "nazev": "Renault návod k obsluze Master 3 phase 1",
+          "url": "https://www.user-manual.renault.com/nb/node/20287",
+          "misto": "kapitola technické údaje: motor M9T, 2 299 cm3",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "master-iv",
+      "znacka": "Renault",
+      "model": "Master",
+      "generace": "IV",
+      "od": 2024,
+      "do": 0,
+      "dvojcata": [],
+      "motory": [
+        "renault-2-0-blue-dci"
+      ],
+      "poznamka": "Naftové verze 2,0 l ve výkonech 77 až 125 kW; ADAC uvádí 150 k = 110 kW. K prodejnímu startu a emisní normě nenalezen jistý údaj (Euro 6e potvrzeno jen u Master III facelift).",
+      "zdroje": [
+        {
+          "nazev": "mobile.de: Renault Master (IV) (úryvek výsledků hledání)",
+          "url": "https://www.mobile.de/auto/renault/master/iv/modell/",
+          "misto": "úryvek: 2,0 l diesel 77-125 kW, jaro 2024",
+          "stav": "S"
+        },
+        {
+          "nazev": "ADAC Autokatalog Renault Master IV Blue dCi 150 (úryvek)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/master/iv/336012/",
+          "misto": "úryvek: 110 kW / 150 PS, od 09/2024",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "id": "trafic-ii",
+      "znacka": "Renault",
+      "model": "Trafic",
+      "generace": "II",
+      "od": 2001,
+      "do": 2014,
+      "dvojcata": [
+        "Opel Vivaro A"
+      ],
+      "motory": [
+        "renault-m9r"
+      ],
+      "poznamka": "Mezi motory se v katalogu ADAC objevuje i 1,9 dCi (verze 2001 až 2006); podrobnosti k Trafic II jsem z otevřených zdrojů nezískal. Dvojčata z obecné znalosti.",
+      "zdroje": []
+    },
+    {
+      "id": "trafic-iii",
+      "znacka": "Renault",
+      "model": "Trafic",
+      "generace": "III",
+      "od": 2014,
+      "do": 0,
+      "dvojcata": [
+        "Opel Vivaro B (do 2019)",
+        "Fiat Talento"
+      ],
+      "motory": [
+        "renault-r9m",
+        "renault-m9r"
+      ],
+      "poznamka": "Motory 1.6 dCi (R9M) 90 až 145 k a 2.0 dCi (M9R) 110, 120, 130 k podle Haynes plánu. Dvojčata z obecné znalosti.",
+      "zdroje": [
+        {
+          "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+          "misto": "tabulky R9M a M9R",
+          "stav": "S"
+        },
+        {
+          "nazev": "ADAC Autokatalog Renault Trafic III (úryvek, svolávací akce ruční brzda)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/trafic/iii/243135",
+          "misto": "úryvek: svolávací akce lanka parkovací brzdy, vodítko pásu, štítek tlaku",
+          "stav": "S"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+          "stav": "O"
+        }
+      ]
+    }
+  ],
+  "motory": [
+    {
+      "id": "renault-g9u",
+      "nazev": "2.5 dCi (G9U)",
+      "kod": "G9U (650, 750, 754, 632 s DPF)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": 2010,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Sekundární zdroj (úryvek portálu carwiki) uvádí pro Master podle řady 160 000 km nebo 6 let; fórum z roku 2012 totéž, fórum z roku 2008 starší hodnotu 80 000 až 120 000 km a nejpozději 5 let. Hodnoty se liší a z dokumentace Renaultu nejsou potvrzeny, proto pole nechávám prázdné. Napínací kladky a vodní pumpu se vyplatí měnit společně.",
+        "zdroje": [
+          {
+            "nazev": "carwiki.de: Zahnriemenwechsel Renault Master (úryvek, stránka vrátila 403)",
+            "url": "https://carwiki.de/zahnriemenwechsel-renault-master/",
+            "misto": "úryvek: 160 000 km nebo 6 let, podle řady",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "5W-30, 5W-40 nebo 15W-40 (seznam z tabulky)",
+        "objemL": 7.5,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Objem 7,5 l a viskozity z tabulky sekundárního zdroje (Master 2.5, 1989 až 2010). Specifikace RN a interval nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "cararac.com: motorový olej Renault Master (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/renault/master.html",
+            "misto": "tabulka M9T 8 l, G9U 7,5 l",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Po výměně motoru ztráta výkonu, chybové kódy vstřikování, AGR a nastartování u Nissanu Interstar 2.5 dCi: jednotlivé zprávy z fór, nelze zobecnit.",
+          "sila": "nedolozeno",
+          "zdroje": []
+        },
+        {
+          "text": "Únik oleje, rez a závady brzd u starších Masterů se v TÜV-reportu objevují od šestého roku.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Renault Master nerezaví / rezaví víc než ostatní.",
+          "pravda": "TÜV-report 2025 (podle ams) u Masteru od šestého roku uvádí pravidelně únik oleje, závady brzd a řízení a rez; u Sprinteru, Vita a Traficu koroze zmíněna není. Starší výklad promobilu (TÜV-report, stav 2021) rez u Masteru nezmiňuje.",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            },
+            {
+              "nazev": "promobil: Basisfahrzeuge gebrauchter Wohnmobile (TÜV-Report, aktualizace 25. 10. 2021)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "oddíly Mercedes Sprinter, Renault Master",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renault-m9t",
+      "nazev": "2.3 dCi (M9T)",
+      "kod": "M9T (např. 676, 670, 870, 690, 890, 704, 726)",
+      "palivo": "nafta",
+      "objemCm3": 2299,
+      "vykonyKw": [],
+      "euro": [
+        "4",
+        "5",
+        "6"
+      ],
+      "od": 2010,
+      "do": 0,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz místo dřívějšího řemene (popis fanouškovského webu, Euro 4 až 6). Pevný výměnný interval nenalezen. Výkon uváděný webem se v textu liší (100 až 150 vs. 100 až 180 k), proto výkony nevyplňuji.",
+        "zdroje": [
+          {
+            "nazev": "planeterenault.com: M9T 2.3 dCi (fanouškovský web)",
+            "url": "https://www.planeterenault.com/1-gamme/45-moteurs/5122-m9t-2-3-dci/",
+            "misto": "popis motoru: řetěz, Euro 4-6, použití",
+            "stav": "S"
+          },
+          {
+            "nazev": "mymotorlist.com: Renault M9T (úryvek výsledků hledání)",
+            "url": "https://mymotorlist.com/engines/renault/m9t/",
+            "misto": "úryvek: M9T od 2010 v Master 3, Movano B, NV400",
+            "stav": "S"
+          },
+          {
+            "nazev": "Renault návod k obsluze Master 3 phase 1",
+            "url": "https://www.user-manual.renault.com/nb/node/20287",
+            "misto": "kapitola technické údaje: motor M9T, 2 299 cm3",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 8,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Výměna oleje a filtru při každém servisu: užitkové vozy 40 000 km / 24 měsíců, osobní verze 30 000 km / 24 měsíců (Haynes plán, ne přímo Renault). Objem 8 l z tabulky sekundárního zdroje. Specifikaci RN0720 (nízkopopelnatý olej 5W-30 pro DPF) uvádějí neotevřené úryvky; nevyplňuji, dokud ji neověří návod Renaultu.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Renault Master III 2010-2024 Maintenance Plans (plán nepochází přímo od Renaultu)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-master-iii-2010-2024",
+            "misto": "úvodní tabulky M9T, interval 40 000 km / 24 měsíců",
+            "stav": "S"
+          },
+          {
+            "nazev": "cararac.com: motorový olej Renault Master (tabulka objemů)",
+            "url": "https://cararac.com/engine_oil/renault/master.html",
+            "misto": "tabulka M9T 8 l, G9U 7,5 l",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Palivová hadice se může třít o kabelový svazek (nafta, v nejhorším případě požár): KBA 14121R, Master III vyrobené 23. 9. 2014 až 27. 9. 2023 v Batilly, 80 173 vozů celosvětově, 3 913 v Německu.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Renault Master Rückruf, KBA 14121R",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-renault-master-brandgefahr/",
+              "misto": "celý článek (22. 8. 2024)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Palivové potrubí u M9T může být odřené: Rakousko, výroba 2. 1. 2018 až 24. 4. 2019, 221 vozů; oprava asi 35 minut.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ÖAMTC: Renault Master, Probleme mit der Kraftstoffleitung (M9T, 2018-2019)",
+              "url": "https://www.oeamtc.at/rueckrufaktionen/renault-master-probleme-mit-der-kraftstoffleitung-59835955",
+              "misto": "celá stránka (19. 4. 2023)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Možný únik oleje trhlinou v přívodním olejovém potrubí turbodmychadla u Master 3 (v Rakousku 5 vozů, oprava asi 2,5 h).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ÖAMTC: Renault Master 3, möglicher Ölverlust durch Rissbildung (Turbo-Ölversorgungsleitung)",
+              "url": "https://www.oeamtc.at/rueckrufaktionen/renault-master-3-moeglicher-oelverlust-durch-rissbildung-18346356/print",
+              "misto": "celá stránka",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Únik oleje, závady brzd a řízení a rez od šestého roku (TÜV-report 2025 o Masteru).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "nedoporucit": {
+        "text": "ADAC Pannenstatistik 2026 uvádí Renault Master (ročník 2019) mezi nejhoršími ve třídě transportérů (hodnocení pro celý vůz, ne jen motor). K tomu jsou doložené svolávací akce palivové hadice (KBA 14121R, 2014 až 2023). U ojetiny z těchto ročníků ověřit provedení akcí podle VIN.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Pannenstatistik 2026",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/unfall/adac-pannenstatistik/",
+            "misto": "Modellvergleich: Sieger & Verlierer, Transporter/Vans",
+            "stav": "O"
+          },
+          {
+            "nazev": "auto motor und sport: Renault Master Rückruf, KBA 14121R",
+            "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-renault-master-brandgefahr/",
+            "misto": "celý článek (22. 8. 2024)",
+            "stav": "O"
+          }
+        ]
+      },
+      "myty": [
+        {
+          "tvrzeni": "Řetěz u 2.3 dCi (M9T) je bezúdržbový, vydrží celý život motoru.",
+          "pravda": "Výrobní popis uvádí řetěz místo dřívějšího řemene (a ušetřené náklady na údržbu), pevný výměnný interval v našich zdrojích není. Haynes plán uvádí jen výměnu oleje a filtru při každém servisu; kontrola rozvodu nevidíme v otevřené části. Hodnotu, kdy řetěz vyměnit, nelze z dostupných zdrojů potvrdit.",
+          "zdroje": [
+            {
+              "nazev": "planeterenault.com: M9T 2.3 dCi (fanouškovský web)",
+              "url": "https://www.planeterenault.com/1-gamme/45-moteurs/5122-m9t-2-3-dci/",
+              "misto": "popis motoru: řetěz, Euro 4-6, použití",
+              "stav": "S"
+            },
+            {
+              "nazev": "Haynes: Renault Master III 2010-2024 Maintenance Plans (plán nepochází přímo od Renaultu)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-master-iii-2010-2024",
+              "misto": "úvodní tabulky M9T, interval 40 000 km / 24 měsíců",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Renault 40 000 km nebo 2 roky mezi výměnami oleje je v pořádku i pro kamper s krátkými jízdami.",
+          "pravda": "Interval 40 000 km / 24 měsíců pro užitkové vozy uvádí servisní plán (Haynes, ne přímo Renault); ten sám říká, že skutečný interval závisí na podmínkách provozu a že rozhodují technické příručky. Servisní zdroj k Trafic III zároveň uvádí jiný údaj 20 000 km / 12 měsíců pro určité výbavy (zdroje se liší).",
+          "zdroje": [
+            {
+              "nazev": "Haynes: Renault Master III 2010-2024 Maintenance Plans (plán nepochází přímo od Renaultu)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-master-iii-2010-2024",
+              "misto": "úvodní tabulky M9T, interval 40 000 km / 24 měsíců",
+              "stav": "S"
+            },
+            {
+              "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+              "misto": "tabulky R9M a M9R",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Renault Master nerezaví / rezaví víc než ostatní.",
+          "pravda": "TÜV-report 2025 (podle ams) u Masteru od šestého roku uvádí pravidelně únik oleje, závady brzd a řízení a rez; u Sprinteru, Vita a Traficu koroze zmíněna není. Starší výklad promobilu (TÜV-report, stav 2021) rez u Masteru nezmiňuje.",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            },
+            {
+              "nazev": "promobil: Basisfahrzeuge gebrauchter Wohnmobile (TÜV-Report, aktualizace 25. 10. 2021)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "oddíly Mercedes Sprinter, Renault Master",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renault-m9r",
+      "nazev": "2.0 dCi (M9R)",
+      "kod": "M9R",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 0,
+      "do": 0,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Pozn. fanouškovský web uvádí, že M9T z M9R vychází; rozvod M9R nezjištěn.",
+        "zdroje": [
+          {
+            "nazev": "planeterenault.com: M9T 2.3 dCi (fanouškovský web)",
+            "url": "https://www.planeterenault.com/1-gamme/45-moteurs/5122-m9t-2-3-dci/",
+            "misto": "popis motoru: řetěz, Euro 4-6, použití",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Trafic III s 2.0 dCi (110, 120, 130 k): olej a filtr při každém servisu, v tabulkách většinou od 40 000 km / 24 měsíců, u některých výbav a fází po 30 000 km (Haynes plán). Objem a specifikace nezjištěny.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+            "misto": "tabulky R9M a M9R",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "id": "renault-r9m",
+      "nazev": "1.6 dCi (R9M, Energy / twin turbo)",
+      "kod": "R9M (např. R9M A4)",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [],
+      "euro": [],
+      "od": 2014,
+      "do": 0,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řetěz nebo řemen se mi nepodařilo z otevřeného zdroje potvrdit.",
+        "zdroje": []
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 7.4,
+        "intervalKm": 40000,
+        "intervalMesicu": 24,
+        "poznamka": "Trafic III 1.6 dCi: Haynes plán uvádí olej a filtr při každém servisu od 40 000 km / 24 měsíců; opravárenský web uvádí RN0720 a 7,4 l pro verzi 140 (ENERGY) a pro některé výbavy 20 000 km / 12 měsíců, takže zdroje se rozcházejí. Objem 7,4 l a specifikace jen z neotevřeného úryvku; 6 až 6,9 l pro slabší verze rovněž.",
+        "zdroje": [
+          {
+            "nazev": "Haynes: Renault Trafic III 2014-2025 Maintenance Plans (plán nepochází přímo od Renaultu)",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-renault-trafic-iii-2014-2025",
+            "misto": "tabulky R9M a M9R",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Svolávací akce Trafic III (2014 až 2019): lanka parkovací brzdy, vodítko pásu, štítek tlaku pneumatik (úryvek stránky ADAC); k motoru R9M žádná akce nenalezena.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog Renault Trafic III (úryvek, svolávací akce ruční brzda)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/trafic/iii/243135",
+              "misto": "úryvek: svolávací akce lanka parkovací brzdy, vodítko pásu, štítek tlaku",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Od pátého roku přibývá závad brzdových vedení a tyčí řízení, ve věku 9 až 10 let má asi 8 % Traficů únik oleje (TÜV-report 2025).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter (TÜV Nutzfahrzeug-Report 2025)",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "oddíly Mercedes-Benz Sprinter, Vito, Renault Master, Renault Trafic",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "id": "renault-2-0-blue-dci",
+      "nazev": "2.0 Blue dCi",
+      "kod": "",
+      "palivo": "nafta",
+      "objemCm3": 0,
+      "vykonyKw": [
+        77,
+        125
+      ],
+      "euro": [],
+      "od": 2024,
+      "do": 0,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Nezjištěno (Master IV od jara 2024, ve zdrojích bez údajů o rozvodu).",
+        "zdroje": []
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno.",
+        "zdroje": []
+      },
+      "pozor": [],
+      "myty": []
+    }
+  ]
+}

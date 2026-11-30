@@ -1,0 +1,1519 @@
+{
+  "skupina": "volkswagen",
+  "datum": "2026-11-30",
+  "modely": [
+    {
+      "id": "transporter-t5",
+      "znacka": "Volkswagen",
+      "model": "Transporter / Multivan / California",
+      "generace": "T5 (T5.1 2003-2009, T5.2 facelift 2009-2015)",
+      "od": 2003,
+      "do": 2015,
+      "dvojcata": [],
+      "motory": [
+        "vw-1-9-tdi-pd",
+        "vw-2-5-tdi-r5-pd",
+        "vw-2-0-tdi-ea189-t5",
+        "vw-2-0-bitdi-cfca"
+      ],
+      "poznamka": "ADAC: ochrana proti korozi se proti předchůdci výrazně zlepšila; doporučuje facelift s DSG, protože je robustnější než měničová automatika. Časté nálezy na STK: brzdy, koroze výfuku, elektrika. ADAC Pannenstatistik: střední pole, mladší ročníky lepší (36,2 poruch na 1 000 u ročníku 2003, 22,3 u 2015).",
+      "zdroje": [
+        {
+          "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+          "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+          "stav": "O"
+        },
+        {
+          "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+          "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+          "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+          "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "transporter-t6",
+      "znacka": "Volkswagen",
+      "model": "Transporter / Multivan / California",
+      "generace": "T6",
+      "od": 2015,
+      "do": 2019,
+      "dvojcata": [],
+      "motory": [
+        "vw-2-0-tdi-ea288-t6",
+        "vw-2-0-bitdi-ea288-t6",
+        "vw-2-0-tsi-t6"
+      ],
+      "poznamka": "Dílna: 7stupňová DQ500, olej v převodovce po 60 000 km. Rückruf zámků dveří (2021).",
+      "zdroje": [
+        {
+          "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+          "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+          "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+          "stav": "O"
+        },
+        {
+          "nazev": "autohaus.de: KBA überwacht VW T6-Rückruf (Türen)",
+          "url": "https://www.autohaus.de/nachrichten/autohersteller/kba-ueberwacht-vw-t6-rueckruf-tueren-koennten-bei-fahrt-aufgehen-2941181",
+          "misto": "jen úryvek: Bowdenzüge zámků, 67 000 vozidel v D",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "id": "transporter-t61",
+      "znacka": "Volkswagen",
+      "model": "Transporter / Multivan / California",
+      "generace": "T6.1",
+      "od": 2019,
+      "do": 2024,
+      "dvojcata": [],
+      "motory": [
+        "vw-2-0-tdi-ea288-t6",
+        "vw-2-0-bitdi-ea288-t6",
+        "vw-2-0-tsi-t6"
+      ],
+      "poznamka": "Facelift 2019: elektromechanické řízení, mnoho řídicích jednotek a dva SCR katalyzátory (u 204 PS Twindosing). Údaje o T6 a T6.1 jsou u motorů sloučeny.",
+      "zdroje": [
+        {
+          "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+          "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+          "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+          "stav": "O"
+        },
+        {
+          "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter",
+          "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+          "misto": "odstavce VW Transporter a VW Crafter",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "multivan-t7",
+      "znacka": "Volkswagen",
+      "model": "Multivan",
+      "generace": "T7",
+      "od": 2021,
+      "do": 0,
+      "dvojcata": [],
+      "motory": [
+        "vw-t7-tdi",
+        "vw-t7-tsi-ehybrid"
+      ],
+      "poznamka": "Jen DSG, žádná manuální převodovka. ADAC: slabším místem elektronika (infotainment), startovací baterie. Zdroj k stavu 28. 8. 2026.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+          "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "transporter-2024",
+      "znacka": "Volkswagen",
+      "model": "Transporter (nový)",
+      "generace": "od 2024",
+      "od": 2024,
+      "do": 0,
+      "dvojcata": [
+        "Ford Transit Custom (druhá generace)"
+      ],
+      "motory": [],
+      "poznamka": "Vývojově dvojče Transitu Customu. Máme jen úryvek: PHEV 2,5 l benzin + elektromotor, systémový výkon 171 kW (údaj z katalogu Fordu); motory VW jsme neotevřeli.",
+      "zdroje": [
+        {
+          "nazev": "ADAC Autokatalog Ford Transit Custom 2.5 Duratec PHEV (dvojče nového Transporteru)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/transit-custom/2generation/335499",
+          "misto": "jen úryvek z výsledků hledání: PHEV 2,5 l, 171 kW systémový výkon",
+          "stav": "S"
+        }
+      ]
+    },
+    {
+      "id": "crafter-1",
+      "znacka": "Volkswagen",
+      "model": "Crafter",
+      "generace": "I (2E/2F)",
+      "od": 2006,
+      "do": 2016,
+      "dvojcata": [
+        "Mercedes-Benz Sprinter W906 (stavba většinou shodná, jiné motory, přední část a světla)"
+      ],
+      "motory": [
+        "vw-crafter-2-5-tdi",
+        "vw-crafter-2-0-tdi-ea189"
+      ],
+      "poznamka": "2.5 TDI do cca 2012, od 2011 2.0 TDI. TÜV-Report: po 9 až 10 letech 49,1 % bez závad, starší kusy rezivějí na zádi.",
+      "zdroje": [
+        {
+          "nazev": "Wikipedie (de): VW Crafter",
+          "url": "https://de.wikipedia.org/wiki/VW_Crafter",
+          "misto": "tabulky motorů Crafter I a II, shoda se Sprinterem W906",
+          "stav": "O"
+        },
+        {
+          "nazev": "promobil: Sprinter, Ducato & Co. (TÜV-Report, Basisfahrzeuge)",
+          "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+          "misto": "odstavec VW Crafter",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+          "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "crafter-2",
+      "znacka": "Volkswagen",
+      "model": "Crafter",
+      "generace": "II (SY/SZ)",
+      "od": 2017,
+      "do": 0,
+      "dvojcata": [],
+      "motory": [
+        "vw-crafter-2-0-tdi-ea288"
+      ],
+      "poznamka": "Verze s pohonem předních kol (75 a 90 kW), zadních kol (103 kW a výš); k dispozici i e-Crafter.",
+      "zdroje": [
+        {
+          "nazev": "Wikipedie (de): VW Crafter",
+          "url": "https://de.wikipedia.org/wiki/VW_Crafter",
+          "misto": "tabulky motorů Crafter I a II, shoda se Sprinterem W906",
+          "stav": "O"
+        },
+        {
+          "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+          "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+          "stav": "O"
+        }
+      ]
+    },
+    {
+      "id": "caddy",
+      "znacka": "Volkswagen",
+      "model": "Caddy",
+      "generace": "bez rozboru (stručně)",
+      "od": 0,
+      "do": 0,
+      "dvojcata": [],
+      "motory": [],
+      "poznamka": "Caddy jsme v rozpočtu nerozebírali; vhodné jako samostatné zadání.",
+      "zdroje": []
+    }
+  ],
+  "motory": [
+    {
+      "id": "vw-1-9-tdi-pd",
+      "nazev": "1.9 TDI Pumpe-Düse",
+      "kod": "AXC, AXB (bez DPF); BRR, BRS (s DPF)",
+      "palivo": "nafta",
+      "objemCm3": 1896,
+      "vykonyKw": [
+        62,
+        63,
+        75,
+        77
+      ],
+      "euro": [],
+      "od": 2003,
+      "do": 2009,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Zdroje si odporují a výrobce jsme neotevřeli: dílenské portály 90 000 až 120 000 km; Haynes (cituje VW, jen úryvek) přibližně 96 000 km u AXB/AXC a 120 000 km u BRR/BRS. Řiďte se servisní knížkou a stářím řemenu; vyměňuje se i vodní pumpa a kladky.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T5",
+            "url": "https://www.repareo.de/zahnriemenwechsel-t5/",
+            "misto": "tabulka motorů (portál dílen, sekundární; u 1.9 TDI si odporuje 90 000 / 120 000 km)",
+            "stav": "S"
+          },
+          {
+            "nazev": "Haynes (UK): VW T5 routine maintenance 2003-2015",
+            "url": "https://haynes.com/en-gb/tips-tutorials/volkswagen-transporter-t5-routine-maintenance-2003-2015",
+            "misto": "jen úryvek z výsledků hledání: 1.9 TDI AXB/AXC ~60 000 mil, BRR/BRS ~75 000 mil, olej 7,4 l u 2.5",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikaci, objem a interval pro 1.9 TDI jsme z otevřeného zdroje výrobce nezískali. Haynes (úryvek) uvádí viskozitu 5W-40 pro 1.9 i 2.5 TDI, nepotvrzeno. U motorů s DPF platí obecně nutnost oleje typu low SAPS; u Pumpe-Düse ovlivňuje specifikaci oleje vstřikovací systém.",
+        "zdroje": [
+          {
+            "nazev": "oilspecifications.org: VW motor oil specifications explained",
+            "url": "https://oilspecifications.org/articles/vw-motor-oil-specifications-explained",
+            "misto": "odstavce DPF a Pumpe-Düse (sekundární, 508 00 nepokrývá)",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Verze BRR/BRS s DPF: při převážně krátkých jízdách hrozí drahé problémy s filtrem.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "1.9 TDI je nezničitelný a dá 400 000 km bez starostí.",
+          "pravda": "AutoBild ho jmenuje mezi nejspolehlivějšími a uvádí běžných cca 400 000 km, ale u verzí s DPF varuje před krátkými jízdami a řemen je nutné vyměnit včas.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-2-5-tdi-r5-pd",
+      "nazev": "2.5 TDI R5 Pumpe-Düse",
+      "kod": "AXD, AXE (bez DPF); BNZ, BPC (s DPF)",
+      "palivo": "nafta",
+      "objemCm3": 2461,
+      "vykonyKw": [
+        96,
+        128
+      ],
+      "euro": [],
+      "od": 2003,
+      "do": 2009,
+      "rozvod": {
+        "typ": "kola",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Motor nemá řemen ani řetěz, rozvod je řešen ozubenými koly (Stirnradtrieb). Řemen s intervalem 90 000 až 120 000 km patří pětiválci T4, ne T5. AutoBild uvádí slabinu pohonu olejového čerpadla.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+            "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+            "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+            "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 506 01 (bez DPF)",
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "0W-30 (506 01); 5W-30 (507 00)",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikace a viskozity podle nezávislé dílny a AutoBildu. Objem cca 7,4 l uvádí jen sekundární zdroj (Haynes, portál dílen), neověřeno. AutoBild i dílna doporučují výměnu oleje a filtru nejpozději po 15 000 km; výrobní longlife interval jsme z otevřeného zdroje výrobce nezískali.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+            "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+            "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+            "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+            "stav": "O"
+          },
+          {
+            "nazev": "Haynes (UK): VW T5 routine maintenance 2003-2015",
+            "url": "https://haynes.com/en-gb/tips-tutorials/volkswagen-transporter-t5-routine-maintenance-2003-2015",
+            "misto": "jen úryvek z výsledků hledání: 1.9 TDI AXB/AXC ~60 000 mil, BRR/BRS ~75 000 mil, olej 7,4 l u 2.5",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Opotřebená vačka a hydraulická zdvihátka (příznak: dunivé klepání ze sání, ztráta výkonu); dílna jako hlavní příčinu uvádí špatný olej.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rozpadající se plazmový povlak válců u raných kusů; ADAC doporučuje pozdní pětiválec od roku 2007.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Pohon olejového čerpadla a nestabilní jednotky Pumpe-Düse; opravy rychle čtyřmístné.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW Bus T5 gebraucht kaufen",
+              "url": "https://www.autobild.de/artikel/vw-bus-t5-bulli-gebraucht-kaufen-28528785.html",
+              "misto": "tabulka motorů, Schwachstellen, Empfehlungen",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Zanesené lamely VTG turba, netěsné vstřikovače a plný DPF vedou k nouzovému režimu.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 06/2008: pětiválcový diesel, riziko úniku paliva (vyrobeno 12. 3. až 8. 4. 2008), výměna palivového vedení zdarma.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Pětiválec má řemen jako T4 a řemen se musí měnit po 90 000 km.",
+          "pravda": "V T5 je rozvod ozubenými koly bez řemene a řetězu; řemen s intervalem platí pro 2.5 TDI v T4.",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Longlife interval (30 000 km) u 2.5 TDI stačí.",
+          "pravda": "Nezávislá dílna i AutoBild doporučují nejvýše 15 000 km a správnou normu (506 01 bez DPF, 507 00 s DPF); nejtypičtější škody na vačce dílna spojuje se špatným olejem a ucpaným filtrem. Téma se na fórech opakuje (motor-talk), z fóra nic nepřebíráme.",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            },
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "motor-talk.de: Longlife beim 2,5TDI (fórum)",
+              "url": "https://www.motor-talk.de/forum/longlife-beim-2-5tdi-t1111969.html",
+              "misto": "jen výsledek hledání, vlákno neotevřeno (403); použito jen jako téma fóra, ne jako fakt",
+              "stav": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-2-0-tdi-ea189-t5",
+      "nazev": "2.0 TDI Common Rail (EA189) monoturbo",
+      "kod": "CAAA, CAAB, CAAD, CAAC, CCHA",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        62,
+        75,
+        84,
+        103
+      ],
+      "euro": [],
+      "od": 2009,
+      "do": 2015,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 0,
+        "poznamka": "Orientačně 210 000 km podle nezávislé dílny (zpravidla, podle ročníku a zátěže) a portálu dílen, neověřeno u VW. Doporučuje se současně vodní pumpa. Limit v letech nezjištěn.",
+        "zdroje": [
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+            "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+            "stav": "O"
+          },
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T5",
+            "url": "https://www.repareo.de/zahnriemenwechsel-t5/",
+            "misto": "tabulka motorů (portál dílen, sekundární; u 1.9 TDI si odporuje 90 000 / 120 000 km)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Specifikace jen z portálu dílen u T6 (pevný interval 12 měs. / 20 000 km, flexibilní 24 měs. / 30 000 km); pro T5.2 jsme z otevřeného zdroje výrobce nezískali.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 23M4 (Crafter a T5, ročníky 2009 až 2015, 295 744 vozidel v Německu): úprava řízení teploty AGR softwarem. ADAC k dopadu na spotřebu či životnost nic neuvádí.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Netěsný chladič AGR (úbytek chladicí kapaliny bez stopy), koksování AGR, citlivé vstřikovače, DPF při krátkých jízdách.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T4/T5 Zahnriemen, Turbo, AGR",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t4-t5-zahnriemen-turbolader-agr-werkstatt/",
+              "misto": "oddíly Rozvod, Nockenwelle 2.5 TDI, AGR (nezávislá dílna, ne výrobce)",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Mechanicky robustní; opakovaně se nacházejí pórovitá membrána VTG, jednotka AGR ventilu, klínový řemen s napínákem a pravá hnací hřídel.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Modely od 2012 mají podle AutoBildu nejhrubší chyby vyřešené; ADAC označuje 2.0 TDI 140 PS za motor bez nápadných slabin.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            },
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Software update po dieselgate motor zničí nebo zvedne spotřebu.",
+          "pravda": "ADAC ve stránce, kterou jsme otevřeli, žádné údaje o dopadu na spotřebu a životnost neuvádí; z našich zdrojů tvrzení nelze ani potvrdit, ani vyvrátit.",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "tvrzeni": "Moderní 2.0 TDI (CR) je bez problémů, potíže jsou jen u BiTDI.",
+          "pravda": "AutoBild ji nazývá nejlepším kompromisem, ale uvádí netěsný AGR chladič, citlivé vstřikovače a DPF při krátkých jízdách.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-2-0-bitdi-cfca",
+      "nazev": "2.0 BiTDI (T5.2)",
+      "kod": "CFCA",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        132
+      ],
+      "euro": [],
+      "od": 2009,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 0,
+        "poznamka": "Orientačně 210 000 km podle portálu dílen (tabulka T6 uvádí CFCA), neověřeno u VW.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "AutoBild a auto motor und sport doporučují výměnu nejpozději po 15 000 km a jen schválený olej; kratší interval než výrobní není předpis, ale doporučení tisku. Specifikace jen z portálu dílen.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "auto motor und sport: CFCA-Motor-Probleme",
+            "url": "https://www.auto-motor-und-sport.de/tech-zukunft/cfca-motor-probleme-worauf-beim-kauf-von-vw-t5-t6-achten/",
+            "misto": "příčiny, doporučení (AGR chladič, interval oleje 15 000 km)",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+            "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+            "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Chladič AGR (korodující lamely) propouští olej a chladicí kapalinu do sání; následkem vysoká spotřeba oleje (dílna uvádí nad 0,5 l/1 000 km), poškozené písty, hlava, turbo. Škody často pod 100 000 km.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            },
+            {
+              "nazev": "auto motor und sport: CFCA-Motor-Probleme",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/cfca-motor-probleme-worauf-beim-kauf-von-vw-t5-t6-achten/",
+              "misto": "příčiny, doporučení (AGR chladič, interval oleje 15 000 km)",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            },
+            {
+              "nazev": "auto motor und sport: Teure Motorschäden an VW T5/T6",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/motorschaden-vw-t5-t6-abgasrueckfuehrung/",
+              "misto": "příčiny (AGR, DPF), doporučení",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Znalecké posudky u soudů v Mnichově a Ellwangenu připisují poškození T5 chladiči AGR, soud v Celle mluví o konstrukční vadě. U vylepšeného dílu pro T6 VW podle AutoBildu náklady zpravidla nehradí; právník považuje podíl VW 50 až 80 % za reálný.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Varovný signál: tlak oleje při volnoběhu pod 1 bar a rostoucí spotřeba oleje.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+              "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+              "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "nedoporucit": {
+        "text": "ADAC BiTDI 180 PS nedoporučuje kvůli vadné AGR jednotce; AutoBild: bez dodatečných opatření (olejový chladič, lepší olejové čerpadlo, AGR chladič s označením D) varuje 'Finger weg'. Náklady opravy podle AutoBildu: materiál zhruba 10 800 € (údaj VW) až 12 800 €, celkem až 20 000 €.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+            "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 gebraucht, diese Motoren meiden",
+            "url": "https://www.autobild.de/artikel/vw-t5-gebraucht-diese-motoren-sollte-man-besser-meiden-4200f92-28528785.html",
+            "misto": "oddíly o 2.5 TDI, 1.9 TDI, 2.0 TDI CR, Bi-Turbo",
+            "stav": "O"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+            "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+            "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+            "stav": "O"
+          }
+        ]
+      },
+      "myty": [
+        {
+          "tvrzeni": "Opravená AGR jednotka a časté výměny oleje problém odstraní.",
+          "pravda": "Opatření (AGR chladič D, kratší interval, kontrola DPF) riziko snižují, ale podle tisku jde o konstrukční slabinu; u vylepšeného dílu pro T6 VW podle AutoBildu náklady zpravidla nehradí.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            },
+            {
+              "nazev": "auto motor und sport: Teure Motorschäden an VW T5/T6",
+              "url": "https://www.auto-motor-und-sport.de/tech-zukunft/motorschaden-vw-t5-t6-abgasrueckfuehrung/",
+              "misto": "příčiny (AGR, DPF), doporučení",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-2-0-tdi-ea288-t6",
+      "nazev": "2.0 TDI (EA288) monoturbo",
+      "kod": "CXGA, CXGB, CXHA, CXFA (T6); DNAA (T6.1)",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        62,
+        75,
+        110
+      ],
+      "euro": [],
+      "od": 2015,
+      "do": 2024,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 10,
+        "poznamka": "Orientačně 210 000 km nebo 10 let (co nastane dřív) podle nezávislé dílny pro EA288 (jen úryvek) a 210 000 km podle portálu dílen pro T6; neověřeno u VW. V prašném prostředí portál dílen doporučuje 120 000 km.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "kfz-dietrich.com: Zahnriemenwechsel Kosten, Intervall",
+            "url": "https://kfz-dietrich.com/blog/zahnriemenwechsel-kosten-intervall-symptome/",
+            "misto": "1.6/2.0 TDI EA288 210 000 km nebo 10 let (jen úryvek z výsledků hledání)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 20000,
+        "intervalMesicu": 12,
+        "poznamka": "Eurol (dodavatel oleje, 110 kW 4Motion DPF 2020-2024, CXFA/CXHA/DNAA): servisní náplň 6,4 až 7,4 l; režim Normal 20 000 km / 12 měsíců, režim Flexible nejvýše 40 000 km / 24 měsíců (údaj v poli = Normal). Portál dílen u T6 uvádí flexibilní 30 000 km / 24 měsíců, rozpor. Specifikace 507 00 z portálu dílen (u verzí bez DPF 505 01); Eurol specifikaci neuvádí. DQ500: olej v převodovce po 60 000 km (dílna).",
+        "zdroje": [
+          {
+            "nazev": "Eurol Oil advice: Transporter T6 2.0 TDI 110 kW 4Motion DPF 2020-2024",
+            "url": "https://www.eurol.com/en/shop/productadvice/light-commercial-vehicles-7-5t/volkswagen-vw-eu/transporter-t6-sg-sf-sh-sj-2015-2024/transporter-t6-2-0-tdi-110-kw-4motion-dpf-2020-2024",
+            "misto": "Capacity, Service interval Normal/Flexible, kódy CXFA CXHA DNAA (dodavatel oleje, nezávazné)",
+            "stav": "O"
+          },
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+            "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+            "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Vodou chlazený AGR chladič a chladič plnicího vzduchu: úbytek chladicí kapaliny; kontrola dávkování AdBlue a žhavicích svíček se senzorem tlaku ve válci 3.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "DQ500 (mokrá spojka): klepání dvouhmotového setrvačníku na volnoběh a chybné senzory tlaku spojky (kódy P1735/P1736) lze zaměnit za opotřebení lamel.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 01/2020: 2.0 TDI 103 kW s DSG, chybné řazení může způsobit překročení NOx, oprava přeprogramováním (ADAC uvádí 8 744 vozidel).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW Transporter T5",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-152/",
+              "misto": "oddíly Empfehlung, Schwächen, Pannenstatistik, Rückrufe",
+              "stav": "O"
+            },
+            {
+              "nazev": "PC-Welt: Rückruf VW Bus, falsche Abgaswerte (KBA 8215, 2020)",
+              "url": "https://www.pcwelt.de/article/1183802/rueckruf-vw-bus-muss-in-die-werkstatt-wegen-falscher-abgaswerte.html",
+              "misto": "jen úryvek z výsledků hledání: 103 kW + DQ500, 8 730 vozidel",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 2021: zámky dveří T6 v mrazu, výměna Bowdenových lanek (cca 67 000 vozidel v Německu).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "autohaus.de: KBA überwacht VW T6-Rückruf (Türen)",
+              "url": "https://www.autohaus.de/nachrichten/autohersteller/kba-ueberwacht-vw-t6-rueckruf-tueren-koennten-bei-fahrt-aufgehen-2941181",
+              "misto": "jen úryvek: Bowdenzüge zámků, 67 000 vozidel v D",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "TÜV-Report: Transporter od šesti let výrazné slabiny; nejčastěji zadní osvětlení (13,3 %), únik oleje (7,6 %), nápravy a řízení.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Typische TÜV-Mängel dieser 11 Transporter",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/sprinter-crafter-transit-und-co-typische-tuev-maengel-dieser-11-transporter/",
+              "misto": "odstavce VW Transporter a VW Crafter",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "T6 s 2.0 TDI má stejné problémy jako T5 BiTDI.",
+          "pravda": "Monoturbo EA288 ve zdrojích nevykazuje nic srovnatelného s CFCA; vážné případy jsou u BiTDI (CXEB, CXEC).",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            },
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-2-0-bitdi-ea288-t6",
+      "nazev": "2.0 BiTDI (EA288)",
+      "kod": "CXEB, CXEC (T6); DMZA (T6.1)",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        147,
+        150
+      ],
+      "euro": [],
+      "od": 2016,
+      "do": 2024,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 210000,
+        "vymenaLet": 0,
+        "poznamka": "Orientačně 210 000 km podle portálu dílen (CXEB), neověřeno u VW.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [
+          "VW 507 00 (s DPF)"
+        ],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Jen sekundární zdroj (portál dílen). Pro T6 doporučuje tisk zkrácený interval 15 000 km.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          },
+          {
+            "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+            "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+            "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "CXEB (T6, 2016 až konec 2018): AGR modul se poruchuje a pomalu ubývá chladicí kapalina; VW uvádí střední jednociferné procento poškození, příčina není jednotná (VW jmenuje kvalitu oleje, prodloužené intervaly, kvalitu nafty).",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Prasklé nerezové trubky AGR (pach výfuku v kabině), zvýšená spotřeba oleje při dlouhé plné zátěži, kontrola trhlin v hlavě válců.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "kfz-dietrich.com: VW Transporter T5/T6 typische Probleme",
+              "url": "https://kfz-dietrich.com/blog/vw-transporter-t5-t6-typische-probleme-odis/",
+              "misto": "oddíly podle motorů, DSG, DPF, AdBlue (nezávislá dílna)",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "CXEC (T6.1): kapalina v olejovém okruhu, VW uvádí pod 1 promile.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "DZMA (T6.1, Euro 6): poškození ložisek pro konstrukci olejového čerpadla, někdy před 100 000 km (jeden zdroj, bez čísel).",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "U T6 BiTDI se problémy z T5 už vyřešily.",
+          "pravda": "Podle AutoBildu jsou škody i u CXEB a CXEC, jen s nižším podílem; právník považuje u T6 úhradu 50 až 80 % VW za reálnou, u T5 zbývá jen žaloba.",
+          "zdroje": [
+            {
+              "nazev": "AUTO BILD: VW T5 und T6 Motor-Probleme",
+              "url": "https://www.autobild.de/artikel/vw-t5-und-t6-motor-probleme-28040351.html",
+              "misto": "tabulka CFCA, CXEB, CXEC, DZMA; oddíly Příčiny a Co dělat",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-2-0-tsi-t6",
+      "nazev": "2.0 TSI",
+      "kod": "CJKA (Multivan T6); u ostatních neuvedeno",
+      "palivo": "benzin",
+      "objemCm3": 1984,
+      "vykonyKw": [
+        110,
+        150
+      ],
+      "euro": [],
+      "od": 2015,
+      "do": 2024,
+      "rozvod": {
+        "typ": "retez",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Portál dílen: řetěz, interval neznámý.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Zahnriemenwechsel VW T6",
+            "url": "https://www.repareo.de/zahnriemenwechsel-vw-t6",
+            "misto": "tabulky Pritsche/Kasten/Bus/Multivan (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "5W-30",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "SAE 5W-30 jen z portálu dílen; specifikace VW nezjištěna.",
+        "zdroje": [
+          {
+            "nazev": "repareo.de: Ölwechsel VW T6",
+            "url": "https://www.repareo.de/oelwechsel-vw-t6/",
+            "misto": "tabulka Freigaben a Ölmengen, intervaly (portál dílen, sekundární)",
+            "stav": "S"
+          }
+        ]
+      },
+      "pozor": [],
+      "myty": []
+    },
+    {
+      "id": "vw-t7-tdi",
+      "nazev": "2.0 TDI (T7; od 2024 EA288 evo)",
+      "kod": "nezjištěno",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        110
+      ],
+      "euro": [],
+      "od": 2022,
+      "do": 2025,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "ADAC uvádí cenu výměny 1 160 € v značkové dílně, ale neříká, zda je řemen nebo řetěz, ani interval.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Servis Wartung 1 po 30 000 km / 24 měsících (ADAC, cena 540 až 600 €). Specifikaci oleje (508 00?) jsme nezjistili.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 07/2025: spolujezdecký airbag se při aktivaci může roztrhnout (6 790 vozidel, i jiné řady, výroba 17. 5. 2022 až 27. 5. 2025).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+              "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "id": "vw-t7-tsi-ehybrid",
+      "nazev": "1.5 TSI, 2.0 TSI, 1.4/1.5 eHybrid (T7)",
+      "kod": "nezjištěno",
+      "palivo": "benzin / plug-in hybrid",
+      "objemCm3": 0,
+      "vykonyKw": [
+        100,
+        150,
+        160,
+        180
+      ],
+      "euro": [],
+      "od": 2021,
+      "do": 2025,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Nezjištěno (ADAC uvádí ceny, ne typ rozvodu).",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno. Přehled: 1.5 TSI 100 kW jen 2021-2023, 2.0 TSI 150 kW, 1.4 eHybrid 160 kW (systémový, 2021-2023), 1.5 eHybrid 180 kW (2024-2025, jako jediný s elektromotorem na zadní nápravě). Všechny verze mají DSG.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+            "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "1.5 TSI: ADAC píše o slabších jízdních výkonech, při plném naložení bus působí podmotorovaně.",
+          "sila": "caste-potize",
+          "zdroje": [
+            {
+              "nazev": "ADAC Gebrauchtwageninfo VW T7 Multivan (stav 28. 8. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwageninfos/vw-nutzfahrzeuge-transporter-561/",
+              "misto": "tabulka motorů, Empfehlung, Pannenstatistik, Rückrufe, Wartung 1",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "eHybrid: rückruf 2022 kvůli požáru (izolační podložka na vysokonapěťovém rozvaděči) a airbagy hlavy (KBA 011862, cca 4 182 vozidel v D); jen úryvek z výsledků hledání.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "auto motor und sport: Rückruf VW T7 Brandgefahr",
+              "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-vw-t7-brandgefahr-beim-bulli/",
+              "misto": "jen úryvek z výsledků hledání",
+              "stav": "S"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "id": "vw-crafter-2-5-tdi",
+      "nazev": "2.5 TDI R5 (Crafter I)",
+      "kod": "BJJ/CEBA 65 kW; BJK/CEBB 80 kW; BJL/CECA 100 kW; BJM/CECB 120 kW",
+      "palivo": "nafta",
+      "objemCm3": 2461,
+      "vykonyKw": [
+        65,
+        80,
+        100,
+        120
+      ],
+      "euro": [
+        "4",
+        "5"
+      ],
+      "od": 2006,
+      "do": 2012,
+      "rozvod": {
+        "typ": "",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Typ rozvodu jsme nepotvrdili. Sekundární zdroje (úryvek carwiki, katalogy dílů) naznačují řemen s intervalem 100 000 až 210 000 km (portál dílen 200 000 km); řetěz není doložen ani vyloučen.",
+        "zdroje": [
+          {
+            "nazev": "carwiki.de: Zahnriemenwechsel VW Crafter",
+            "url": "https://carwiki.de/?p=149879",
+            "misto": "jen úryvek: 100 000 až 210 000 km; stránka vrátila 403",
+            "stav": "S"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno z otevřeného zdroje. Portál dílen uvádí 507 00 u verzí s DPF, ale objem 7,4 a 9,6 l si odporuje.",
+        "zdroje": []
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 11/2020: překročení emisních limitů u pětiválcového TDI (2008-2013), oprava přeprogramováním řídicí jednotky.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "TÜV-Report: starší Crafter rezne na zádi; po 9 až 10 letech 49,1 % bez závad, časté opotřebené klouby řízení a porézní brzdová vedení.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Sprinter, Ducato & Co. (TÜV-Report, Basisfahrzeuge)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "odstavec VW Crafter",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    },
+    {
+      "id": "vw-crafter-2-0-tdi-ea189",
+      "nazev": "2.0 TDI CR (Crafter I)",
+      "kod": "CKTB 80 kW; CSLB 84 kW; CKTC 100 kW; CKUC 105 kW; CKUB 120 kW",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        80,
+        84,
+        100,
+        105,
+        120
+      ],
+      "euro": [
+        "5"
+      ],
+      "od": 2011,
+      "do": 2016,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Řemen potvrzuje ADAC u CKTC. Interval jsme z otevřeného zdroje nezískali.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+            "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "ADAC stránka údaje o oleji neuvádí.",
+        "zdroje": [
+          {
+            "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+            "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+            "stav": "O"
+          }
+        ]
+      },
+      "pozor": [
+        {
+          "text": "Rückruf 23M4 / 09/2024: Crafter a T5 2009-2015, 295 744 vozidel v D; úprava řízení teploty AGR softwarem. Zařazení CKTB mezi EA189 jen z názvu stránky ve výsledcích hledání.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            },
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            },
+            {
+              "nazev": "mymotorlist.com: Volkswagen CKTB (EA189)",
+              "url": "https://mymotorlist.com/engines/volkswagen/ea189/cktb/",
+              "misto": "jen adresa a název ve výsledcích hledání: CKTB zařazen do EA189",
+              "stav": "S"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 02/2017: NOx čištění 2,0 l, software rozšiřuje teplotní okno a zvyšuje spotřebu AdBlue (zdarma).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 09/2018: kardanový hřídel může prasknout, doporučeno omezit rychlost na 130 km/h (verze se dvojmontáží, krátký rozvor, 2016-2018).",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": [
+        {
+          "tvrzeni": "Dieselgate EA189 je jen papírový problém, motor je v pořádku.",
+          "pravda": "Pro Crafter a T5 platí rückruf 23M4 (software AGR); co to znamená pro životnost, ADAC neuvádí. Doporučuje se ověřit, zda je akce provedena (VIN u dealera, KBA).",
+          "zdroje": [
+            {
+              "nazev": "ADAC: Dieselskandal VW (aktualizace 7. 1. 2026)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/abgasskandal-rechte/vw/",
+              "misto": "Rückruf 23M4 Crafter a T5 2009-2015, 295 744 vozidel v D",
+              "stav": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-crafter-2-0-tdi-ea288",
+      "nazev": "2.0 TDI SCR (Crafter II)",
+      "kod": "nezjištěno",
+      "palivo": "nafta",
+      "objemCm3": 1968,
+      "vykonyKw": [
+        75,
+        90,
+        103,
+        130
+      ],
+      "euro": [
+        "6"
+      ],
+      "od": 2017,
+      "do": 0,
+      "rozvod": {
+        "typ": "remen",
+        "vymenaKm": 0,
+        "vymenaLet": 0,
+        "poznamka": "Wikipedie: ozubený řemen. Interval nezjištěn.",
+        "zdroje": [
+          {
+            "nazev": "Wikipedie (de): VW Crafter",
+            "url": "https://de.wikipedia.org/wiki/VW_Crafter",
+            "misto": "tabulky motorů Crafter I a II, shoda se Sprinterem W906",
+            "stav": "O"
+          }
+        ]
+      },
+      "olej": {
+        "specifikace": [],
+        "viskozita": "",
+        "objemL": 0,
+        "intervalKm": 0,
+        "intervalMesicu": 0,
+        "poznamka": "Nezjištěno.",
+        "zdroje": []
+      },
+      "pozor": [
+        {
+          "text": "ADAC Pannenstatistik (Crafter/Grand California): 18,3 poruch na 1 000 vozů u ročníku 2017, 6,2 u ročníku 2023; nejčastěji startovací baterie a zapalování.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "TÜV-Report: nová generace má častější úniky oleje na pohonné soustavě než předchůdce.",
+          "sila": "dolozeno",
+          "zdroje": [
+            {
+              "nazev": "promobil: Sprinter, Ducato & Co. (TÜV-Report, Basisfahrzeuge)",
+              "url": "https://www.promobil.de/kaufberatung/basisfahrzeug-gebrauchte-wohnmobile-dekra-maengelreport",
+              "misto": "odstavec VW Crafter",
+              "stav": "O"
+            }
+          ]
+        },
+        {
+          "text": "Rückruf 10/2020 (lepení bočních a zadních skel) a 04/2018 (šrouby tažného zařízení, 339 vozidel); jen z úryvku výsledků hledání. Na uvedené stránce ADAC (Crafter 2011-2016) tyto akce nejsou, nepotvrzeno.",
+          "sila": "nedolozeno",
+          "zdroje": [
+            {
+              "nazev": "ADAC Autokatalog VW Crafter 35 Kombi 2.0 TDI (07/11-11/16)",
+              "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/crafter/i-facelift/229031/",
+              "misto": "motor CKTC, Zahnriemen, Rückrufe 2017-2024, Pannenstatistik 2016-2023",
+              "stav": "O"
+            }
+          ]
+        }
+      ],
+      "myty": []
+    }
+  ]
+}

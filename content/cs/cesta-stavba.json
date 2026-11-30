@@ -1,0 +1,59 @@
+{
+  "nadpis": "Stavba vozu",
+  "krok": "krok {n} z {celkem}",
+  "dalsi": "Další krok: {nazev}",
+  "lekce": "K tomuto kroku si přečtěte",
+  "souvisi": "Další kalkulačky k tomuto kroku",
+  "kroky": [
+    {
+      "id": "dodavka",
+      "href": "/cs/dodavky/",
+      "nazev": "Dodávka",
+      "otazka": "Jakou dodávku koupit a na co si u motoru dát pozor?",
+      "lekce": [],
+      "stranky": [
+        "/cs/dodavky/"
+      ]
+    },
+    {
+      "id": "izolace",
+      "href": "/cs/kalkulacka-izolace/",
+      "nazev": "Izolace",
+      "otazka": "Jak izolovat, aby za obkladem nekapala voda?",
+      "lekce": [
+        "izolace-dodavky",
+        "kondenzace-a-rosny-bod"
+      ],
+      "stranky": [
+        "/cs/kalkulacka-izolace/"
+      ]
+    },
+    {
+      "id": "voda",
+      "href": "/cs/plan-vody/",
+      "nazev": "Voda",
+      "otazka": "Kolik vody vozit a kam s tou použitou?",
+      "lekce": [
+        "voda-v-dodavce",
+        "cisteni-a-dezinfekce-vody",
+        "zazimovani-vody"
+      ],
+      "stranky": [
+        "/cs/plan-vody/"
+      ]
+    },
+    {
+      "id": "hmotnost",
+      "href": "/cs/hmotnost-a-napravy/",
+      "nazev": "Hmotnost",
+      "otazka": "Vejdete se do 3,5 t a neunesete víc, než smí náprava?",
+      "lekce": [
+        "hmotnost-a-limit-3-5-t"
+      ],
+      "stranky": [
+        "/cs/hmotnost-a-napravy/"
+      ]
+    }
+  ],
+  "vsechnyKroky": "Všechny kroky"
+}

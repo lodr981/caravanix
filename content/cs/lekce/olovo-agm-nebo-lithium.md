@@ -1,7 +1,7 @@
 ---
 titulek: "Olovo, AGM, gel, nebo lithium?"
-seoTitulek: "Olověná, AGM, gelová, nebo lithiová baterie do obytňáku – Caravanix"
-popis: "Srovnání olověné, AGM, gelové a lithiové baterie LiFePO4 pro obytnou dodávku: kolik z nich využijete, kolik vydrží cyklů, hmotnost, zima, nabíjení a cena za cyklus. Komu se lithium vyplatí a komu stačí olovo."
+seoTitulek: "Olovo, AGM, gel, nebo lithium do obytňáku – Caravanix"
+popis: "Srovnání olověné, AGM, gelové a lithiové baterie LiFePO4 pro obytnou dodávku: kolik z nich využijete, kolik vydrží cyklů, hmotnost, zima."
 mytus: "„Ampérhodiny jako ampérhodiny, vezmu nejlevnější baterii.“"
 zasada: "Rozhoduje, kolik z baterie skutečně využijete a kolik cyklů vydrží. Olovo stárne tím rychleji, čím hlouběji ho vybíjíte a čím déle stojí vybité; lithium snese hluboké vybíjení, ale potřebuje lithiový profil, booster a ochranu proti nabíjení v mrazu."
 karty: [K-LEKCE-0032, K-LEKCE-0033, K-LEKCE-0017, K-LEKCE-0002, K-LEKCE-0003, K-LEKCE-0019, K-LEKCE-0001, K-LEKCE-0010, K-LEKCE-0005]

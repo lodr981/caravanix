@@ -19,17 +19,23 @@ export type ExamplePickerProps = {
   /** Příklad, kterému odpovídá aktuální zadání (zvýrazní se a má aria-pressed). */
   activeId?: string | null;
   onSelect: (id: string) => void;
+  /**
+   * Kompaktní řada pro mobil (docs/design/STAVBA.md, oddíl 2): čipy jen s názvem, které se zalamují (nikdy se
+   * neposouvají do strany); popis vybraného příkladu je jednou pod řadou.
+   */
+  compact?: boolean;
 };
 
 /**
  * Typické příklady: řada velkých tlačítek nad formulářem. Jedno klepnutí nastaví celé zadání kalkulačky.
  * Když žádné příklady nejsou, nevykreslí nic.
  */
-export function ExamplePicker({ title, hint, items, activeId, onSelect }: ExamplePickerProps) {
-  const id = `cx-ex${useId().replace(/:/g, "")}`;
+export function ExamplePicker({ title, hint, items, activeId, onSelect, compact }: ExamplePickerProps) {
+  const id = `cx-ex${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   if (!items.length) return null;
+  const active = items.find((it) => it.id === activeId);
   return (
-    <section className="cx-examples" aria-labelledby={`${id}-t`}>
+    <section className={`cx-examples${compact ? " cx-examples--compact" : ""}`} aria-labelledby={`${id}-t`}>
       <div className="cx-examples__head">
         <h2 className="cx-examples__title" id={`${id}-t`}>
           {title}
@@ -38,25 +44,31 @@ export function ExamplePicker({ title, hint, items, activeId, onSelect }: Exampl
       </div>
       <ul className="cx-examples__list">
         {items.map((it) => {
-          const active = it.id === activeId;
+          const on = it.id === activeId;
           return (
             <li key={it.id}>
               <button
                 type="button"
-                className={`cx-example${active ? " cx-example--active" : ""}`}
-                aria-pressed={active}
+                className={`cx-example${on ? " cx-example--active" : ""}`}
+                aria-pressed={on}
+                aria-describedby={compact && on && active?.description ? `${id}-d` : undefined}
                 onClick={() => onSelect(it.id)}
               >
                 {it.icon ? <span className="cx-example__icon">{it.icon}</span> : null}
                 <span className="cx-example__text">
                   <span className="cx-example__label">{it.label}</span>
-                  {it.description ? <span className="cx-example__desc">{it.description}</span> : null}
+                  {!compact && it.description ? <span className="cx-example__desc">{it.description}</span> : null}
                 </span>
               </button>
             </li>
           );
         })}
       </ul>
+      {compact && active?.description ? (
+        <p className="cx-examples__desc" id={`${id}-d`}>
+          {active.description}
+        </p>
+      ) : null}
     </section>
   );
 }

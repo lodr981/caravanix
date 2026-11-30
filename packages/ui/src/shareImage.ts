@@ -2,6 +2,7 @@
 // Čistá funkce: dostane už naformátované texty z výsledku enginu, vrací SVG řetězec.
 // Stejná funkce slouží v prohlížeči (obrázek ke stažení a sdílení) i při sestavení (náhledy odkazů).
 import { color } from "./tokens.ts";
+import { logoShapes } from "./logo.ts";
 
 export interface ShareValue {
   label: string;
@@ -38,9 +39,7 @@ export function shareImageSvg(d: ShareImageInput): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="${c.displayBg}"/>
 <rect x="0" y="0" width="1200" height="8" fill="${c.copper}"/>
-<circle cx="96" cy="84" r="18" fill="none" stroke="${c.displayAccent}" stroke-width="5"/>
-<circle cx="96" cy="84" r="6" fill="${c.displayAccent}"/>
-<text x="128" y="96" font-size="34" font-weight="700" fill="${c.displayText}" font-family="${FONT}">${esc(d.brand)}</text>
+<g transform="translate(80 60) scale(1.18)" aria-label="${esc(d.brand)}">${logoShapes("full", c.displayText, c.displayAccent)}</g>
 <text x="1120" y="96" font-size="28" text-anchor="end" fill="${c.displayMuted}" font-family="${FONT}">${esc(d.title)}</text>
 <text x="80" y="168" font-size="28" fill="${c.displayMuted}" font-family="${FONT}">${esc(d.inputs)}</text>
 <text x="80" y="232" font-size="30" fill="${c.displayMuted}" font-family="${FONT}">${esc(d.primary.label)}</text>

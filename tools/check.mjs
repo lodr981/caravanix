@@ -6,6 +6,7 @@ const run = (cmd) => spawnSync(cmd, { shell: true, stdio: "inherit" }).status ==
 const gates = [
   { name: "Testy enginu a dat (vitest)", run: () => run("npx vitest run") },
   { name: "Build webu", run: () => run("npm run build") },
+  { name: "Odkazy uvnitř webu", run: () => run("node tools/odkazy.mjs") },
   { name: "Karty tvrzení (K6)", run: null },
   { name: "Licence závislostí (MPL 2.0 jen ve vývoji)", run: () => run("node tools/licence.mjs") },
   { name: "Evidence licencí assetů", run: null },

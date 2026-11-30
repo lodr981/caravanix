@@ -1,0 +1,250 @@
+/* Izolace a kondenzace (docs/design/STAVBA.md, oddíly 2 a 4.2): mobil napřed, jen tokeny z packages/ui.
+   Pořadí na telefonu: příklady → displej → řez stěnou → zadání → kontroly → cesty → předat dál.
+   Od 64 rem dva sloupce: zadání vlevo, displej vpravo (lepivý jen při výšce okna od 50 rem). */
+.iz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-5);
+}
+.iz > *,
+.iz__zbytek > * {
+  min-width: 0;
+}
+.iz__zbytek {
+  display: grid;
+  gap: var(--cx-space-7);
+  align-content: start;
+}
+.iz h2 {
+  margin: 0;
+}
+@media (min-width: 64rem) {
+  .iz {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "priklady vysledek"
+      "zbytek vysledek";
+    column-gap: var(--cx-space-7);
+    align-items: start;
+  }
+  .iz__priklady {
+    grid-area: priklady;
+  }
+  .iz__vysledek {
+    grid-area: vysledek;
+  }
+  .iz__zbytek {
+    grid-area: zbytek;
+  }
+}
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .iz__vysledek {
+    position: sticky;
+    top: var(--cx-space-4);
+    /* pojistka: delší souhrn se nesmí schovat pod spodní okraj okna */
+    max-height: calc(100vh - 2 * var(--cx-space-4));
+    overflow-y: auto;
+  }
+}
+/* na desktopu čtyři vedlejší hodnoty vedle sebe po dvou, ale s menším odstupem */
+@media (min-width: 64rem) {
+  .iz .cx-display__grid {
+    margin-top: var(--cx-space-4);
+    padding-top: var(--cx-space-3);
+  }
+}
+
+/* Displej: čtyři vedlejší hodnoty 2 × 2 i na telefonu, ať je stav blíž hlavnímu číslu (jednotka se zalomí pod číslo).
+   Při 200 % (pod 20 rem) zase pod sebou. */
+.iz .cx-display__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cx-space-4) var(--cx-space-4);
+}
+@media (max-width: 20rem) {
+  .iz .cx-display__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* zadání: oddíly pod sebou */
+.iz-zadani {
+  display: grid;
+  gap: var(--cx-space-3);
+}
+.iz-zadani .cx-fold__body {
+  display: grid;
+  gap: var(--cx-space-4);
+}
+.iz-zadani .cx-fold__body > * {
+  margin: 0;
+}
+.iz-mrizka {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cx-space-4);
+}
+@media (min-width: 40rem) and (max-width: 63.99rem), (min-width: 80rem) {
+  .iz-mrizka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.iz-pole {
+  min-width: 0;
+}
+
+/* vrstvy zevnitř ven */
+.iz-vrstvy {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cx-space-2);
+}
+.iz-vrstvy > li {
+  min-width: 0;
+}
+.iz-swatch {
+  width: 2.25rem;
+  height: 1.75rem;
+}
+.iz-editor {
+  display: grid;
+  gap: var(--cx-space-4);
+}
+.iz-editor > * {
+  margin: 0;
+}
+.iz-editor__mrizka {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  gap: var(--cx-space-4);
+  align-items: start;
+}
+.iz-editor__teplota {
+  font-weight: 600;
+}
+
+/* kontroly: bezpečnostní pravidla třídy A se štítem a rámečkem (pořád info, ne varování) */
+.kontrola.iz-kontrola--bezpecnost {
+  border-left-color: var(--cx-warn-fg);
+  background: var(--cx-surface);
+  box-shadow: inset 0 0 0 1px var(--cx-line);
+}
+.kontrola.iz-kontrola--bezpecnost .kontrola__druh {
+  color: var(--cx-warn-fg);
+}
+
+/* dvě osvědčené cesty */
+.iz-cesty {
+  display: grid;
+  gap: var(--cx-space-4);
+}
+.iz-cesty > * {
+  margin: 0;
+}
+.iz-cesty__mrizka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--cx-space-3);
+}
+.iz-cesta {
+  display: grid;
+  gap: var(--cx-space-2);
+  align-content: start;
+  padding: var(--cx-space-4);
+  border: 1px solid var(--cx-line);
+  border-top: 4px solid var(--cx-copper);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface);
+}
+.iz-cesta h3,
+.iz-cesta p {
+  margin: 0;
+}
+.iz-cesta h3 {
+  font-size: var(--cx-fs-h3);
+}
+.iz-chyby {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--cx-space-2);
+}
+.iz-proc {
+  display: grid;
+  gap: var(--cx-space-3);
+  max-width: 40rem;
+}
+.iz-proc p {
+  margin: 0;
+}
+
+/* předat dál */
+.iz-predat {
+  display: grid;
+  gap: var(--cx-space-4);
+}
+.iz-predat > * {
+  margin: 0;
+}
+.iz-predat__seznam {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cx-space-3);
+}
+.iz-predat__polozka {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--cx-space-3);
+  padding: var(--cx-space-4);
+  border: 1px solid var(--cx-line);
+  border-radius: var(--cx-radius-md);
+  background: var(--cx-surface);
+}
+.iz-predat__polozka > div {
+  display: grid;
+  gap: var(--cx-space-2);
+  justify-items: start;
+  min-width: 0;
+}
+.iz-predat__polozka h3,
+.iz-predat__polozka p {
+  margin: 0;
+}
+.iz-predat__polozka h3 {
+  font-size: var(--cx-fs-h3);
+}
+.iz-predat__ikona {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--cx-accent-text);
+}
+@media (max-width: 20rem) {
+  .iz-predat__polozka {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* komiks pod oběma sloupci (stránka) */
+.iz-komiks {
+  display: grid;
+  gap: var(--cx-space-4);
+  margin-top: var(--cx-space-7);
+}
+.iz-komiks h2 {
+  margin: 0;
+}
+
+@media print {
+  .iz__vysledek {
+    position: static;
+  }
+  .iz-zadani .cx-btn,
+  .cx-picker {
+    display: none;
+  }
+}

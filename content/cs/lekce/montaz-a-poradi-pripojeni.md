@@ -1,7 +1,7 @@
 ---
 titulek: "Co zapojit první a co naposled?"
-seoTitulek: "Montáž elektriky v obytné dodávce: pořadí připojení – Caravanix"
-popis: "Montáž 12V elektroinstalace v obytné dodávce krok za krokem: co se zapojuje první a co naposledy, kdy odpojit panely, proč jiskří při připojení měniče a co zkontrolovat před prvním zapnutím."
+seoTitulek: "Montáž elektriky v dodávce: pořadí zapojení – Caravanix"
+popis: "Montáž 12V elektroinstalace v obytné dodávce krok za krokem: co se zapojuje první a co naposledy, kdy odpojit panely."
 mytus: "„Baterii připojím hned na začátku, ať průběžně vidím, co funguje.“"
 zasada: "Všechno se montuje bez napětí a baterie se připojí až nakonec. Solární regulátor se připojuje nejdřív k baterii, potom k panelům. Před prvním zapnutím zkontrolujte polaritu, pojistky a utažení spojů."
 karty: [K-LEKCE-0041, K-LEKCE-0040, K-LEKCE-0004, K-LEKCE-0006, K-LEKCE-0042, K-LEKCE-0005, K-VODIC-0013, K-LEKCE-0027, K-VODIC-0021, K-VODIC-0024, K-LEKCE-0019]

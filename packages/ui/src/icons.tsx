@@ -5,8 +5,8 @@
 // (assets/bold), bez závislosti. Bold má na mřížce 256 tah 24 jednotek, tedy 2,25 px na mřížce 24.
 // Vlastní ikony oboru (baterie, booster, MPPT, pojistka, měnič, lednice, kabel) a spotřebiče, které Phosphor
 // nemá (bojler, topení, vařiče, čerpadlo, mikrovlnka, konvice, odvlhčovač, CPAP, antény, deka, klimatizace,
-// plynová lahev, chladicí box, bodovka, LED pásek, zásuvky, vyhřívání nádrže, hlásič, fritéza)
-// jsou kreslené na mřížce 24 stejným tahem 2,25 se zaoblenými konci a rohy, s okrajem asi 2 px jako Phosphor.
+// plynová lahev, chladicí box, bodovka, LED pásek, zásuvky, vyhřívání nádrže, hlásič, fritéza) a ikony Stavby
+// (hmotnost, voda, izolace, vybavení vozu) jsou kreslené na mřížce 24 stejným tahem 2,25 se zaoblenými konci a rohy, s okrajem asi 2 px jako Phosphor.
 // Malé symboly paliva (kapka, plamen) uvnitř obrysu jsou plné, bez tahu, aby si zachovaly špičku.
 import type { ReactElement, SVGProps } from "react";
 
@@ -69,6 +69,10 @@ export const IconMoon = ph(
 export const IconMinus = ph("M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z");
 export const IconPlus = ph(
   "M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z",
+);
+/** Hledání (magnifying-glass, bold). */
+export const IconSearch = ph(
+  "M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z",
 );
 export const IconArrowRight = ph(
   "M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z",
@@ -470,13 +474,150 @@ export const IconAirFryer = (p: IconProps) =>
     <circle key="o" cx="12" cy="6.75" r="1.6" />,
   ]);
 
-/** Značka Caravanixu: řez vodičem (prstenec izolace a měděné jádro). */
-export const Logo = (p: IconProps) => (
-  <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" {...p}>
-    <circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
-    <circle cx="16" cy="16" r="6.5" fill="var(--cx-copper)" />
-  </svg>
-);
+// ---------- Vlastní ikony Stavby: hmotnost, voda, izolace (docs/design/STAVBA.md, oddíl 5.4) ----------
+
+/** Nápravová váha (ikona Hmotnosti): dodávka stojí na vážní plošině. */
+export const IconScale = (p: IconProps) =>
+  base(p, [
+    <path key="v" d="M2.5 21.5 4 18h16l1.5 3.5Z" />,
+    <path key="d" d="M5.75 14.5H4V7a2 2 0 0 1 2-2h8.5L20 10v4.5h-1.75M10.25 14.5H14" />,
+    <circle key="k1" cx="8" cy="14.5" r="2.25" />,
+    <circle key="k2" cx="16.25" cy="14.5" r="2.25" />,
+  ]);
+/** Stěna po vrstvách (ikona Izolace): plech, izolace (klikatá čára) a obklad. */
+export const IconWallLayers = (p: IconProps) =>
+  base(p, [
+    <path key="p" d="M3.5 2.5v19" />,
+    <path key="i" d="M7.5 2.5l5 2.375-5 2.375 5 2.375-5 2.375 5 2.375-5 2.375 5 2.375-5 2.375" />,
+    <rect key="o" x="16" y="2.5" width="5.5" height="19" rx="1" />,
+  ]);
+/** Postel: čelo, matrace s polštářem a nohy. */
+export const IconBed = (p: IconProps) =>
+  base(p, [
+    <path key="r" d="M2.5 5v15M21.5 12.5V20M2.5 12.5h19M2.5 16.5h19" />,
+    <rect key="p" x="5.5" y="8.25" width="5.5" height="4.25" rx="1.5" />,
+  ]);
+/** Kuchyňská linka: pracovní deska s baterií a skříňka se dvěma dvířky. */
+export const IconKitchenUnit = (p: IconProps) =>
+  base(p, [
+    <path key="d" d="M2.5 10.5h19M4 10.5v11h16v-11M12 10.5v11" />,
+    <path key="b" d="M15.5 10.5V6a2.25 2.25 0 0 1 4.5 0v1" />,
+    <circle key="u1" {...solid} cx="9" cy="14" r="1" />,
+    <circle key="u2" {...solid} cx="15" cy="14" r="1" />,
+  ]);
+/** Skříň: dvoudveřová skříň s úchytkami a nožkami. */
+export const IconWardrobe = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="4.5" y="2.5" width="15" height="16.5" rx="1.5" />,
+    <path key="d" d="M12 2.5V19M9.5 9.5V12M14.5 9.5V12M7 19v2.5M17 19v2.5" />,
+  ]);
+/** Okno: zaoblený rám s příčkami. */
+export const IconWindow = (p: IconProps) =>
+  base(p, [<rect key="r" x="2.5" y="5" width="19" height="14" rx="3" />, <path key="p" d="M12 5v14M2.5 12h19" />]);
+/** Střešní okno: rám na střeše a odklopené okno s příčkami. */
+export const IconRoofWindow = (p: IconProps) =>
+  base(p, [
+    <path key="s" d="M2.5 20h19M5.5 20v-2.5h13V20" />,
+    <path key="o" d="M18.5 17.5 13 6.5H4l1.5 11M8.5 6.5l1.75 11M4.75 12h11" />,
+  ]);
+/** Nosič kol: kolo na liště nosiče se stojinou. */
+export const IconBikeRack = (p: IconProps) =>
+  base(p, [
+    <path key="n" d="M2.5 21h19M2.5 21V9.5" />,
+    <circle key="k1" cx="9" cy="15.75" r="3.5" />,
+    <circle key="k2" cx="18" cy="15.75" r="3.5" />,
+    <path key="r" d="M9 15.75 11.5 10H16l2 5.75M11.5 10l1.75 5.75H9M13.25 15.75 16 10M11.5 10V8M10.25 8h2.5M16 10l-.5-2h1.75" />,
+  ]);
+/** Zavazadlo: kufr s rukojetí a dvěma popruhy. */
+export const IconLuggage = (p: IconProps) =>
+  base(p, [
+    <rect key="r" x="2.5" y="7" width="19" height="13.5" rx="2" />,
+    <path key="u" d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2" />,
+    <path key="p" d="M7 7v13.5M17 7v13.5" />,
+  ]);
+/** Kanystr na vodu: kanystr s rukojetí, víčkem a kapkou. */
+export const IconWaterCanister = (p: IconProps) =>
+  base(p, [
+    <rect key="t" x="4.5" y="6.5" width="15" height="15" rx="2.5" />,
+    <path key="u" d="M7 6.5V4.25A1.75 1.75 0 0 1 8.75 2.5h2a1.75 1.75 0 0 1 1.75 1.75V6.5M15.5 6.5v-3h3v3" />,
+    <path key="k" {...solid} d="M12 11c-1.8 2.2-2.7 3.7-2.7 5a2.7 2.7 0 0 0 5.4 0c0-1.3-.9-2.8-2.7-5Z" />,
+  ]);
+/** Šedá voda: nádrž s hladinou a výpustí, ze které kape. */
+export const IconGreyWater = (p: IconProps) =>
+  base(p, [
+    <rect key="n" x="2.5" y="2.5" width="19" height="11.5" rx="2.5" />,
+    <path key="h" d="M6 8.5c1-.8 2-.8 3 0s2 .8 3 0 2-.8 3 0 2 .8 3 0" />,
+    <path key="v" d="M12 14v1.5" />,
+    <path key="k" {...solid} d="M12 17.25c-.95 1.2-1.5 2-1.5 2.75a1.5 1.5 0 0 0 3 0c0-.75-.55-1.55-1.5-2.75Z" />,
+  ]);
+/** Teploměr: trubička s baňkou a stupnicí. */
+export const IconThermometer = (p: IconProps) =>
+  base(p, [
+    <path key="t" d="M8 13.5V5.5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0Z" />,
+    <circle key="b" {...solid} cx="10" cy="17" r="1.6" />,
+    <path key="s" d="M15.5 5.5h3M15.5 9h3M15.5 12.5h3" />,
+  ]);
+/** Vlhkost: kapka se znakem procent. */
+export const IconHumidity = (p: IconProps) =>
+  base(p, [
+    <path key="k" d="M12 2.5c-3.6 4.3-6.25 8-6.25 11.75a6.25 6.25 0 0 0 12.5 0C18.25 10.5 15.6 6.8 12 2.5Z" />,
+    <path key="l" d="M14.25 11.5 9.75 17.5" />,
+    <circle key="t1" {...solid} cx="10" cy="12.25" r="1.1" />,
+    <circle key="t2" {...solid} cx="14" cy="16.75" r="1.1" />,
+  ]);
+/** Rosný bod: teploměr a kapka, která se srazí. */
+export const IconDewPoint = (p: IconProps) =>
+  base(p, [
+    <path key="t" d="M4.5 12.5V5a2 2 0 0 1 4 0v7.5a4 4 0 1 1-4 0Z" />,
+    <circle key="b" {...solid} cx="6.5" cy="16" r="1.5" />,
+    <path key="k" d="M17.75 9c-2.35 2.85-3.5 4.75-3.5 6.75a3.5 3.5 0 0 0 7 0c0-2-1.15-3.9-3.5-6.75Z" />,
+  ]);
+/** Markýza: stěna vozu, stříška s lemem a podpěra. */
+export const IconAwning = (p: IconProps) =>
+  base(p, [
+    <path key="s" d="M2.5 2.5v19M19.5 12.5v9" />,
+    <path key="m" d="M2.5 5H18l3.5 5h-19" />,
+    <path
+      key="l"
+      d="M2.5 10a2.375 2.375 0 0 0 4.75 0 2.375 2.375 0 0 0 4.75 0 2.375 2.375 0 0 0 4.75 0 2.375 2.375 0 0 0 4.75 0"
+    />,
+  ]);
+/** Tažné zařízení: držák, rameno a koule. */
+export const IconTowBar = (p: IconProps) =>
+  base(p, [
+    <rect key="d" x="2.5" y="12" width="3.5" height="8.5" rx="1" />,
+    <path key="r" d="M6 16.5h7a3 3 0 0 0 3-3V10" />,
+    <circle key="k" cx="16" cy="6.5" r="3.5" />,
+  ]);
+/** Střešní box: box na patkách na střeše dodávky. */
+export const IconRoofBox = (p: IconProps) =>
+  base(p, [
+    <rect key="b" x="4" y="3.5" width="11" height="4" rx="2" />,
+    <path key="p" d="M7 7.5V11M12.5 7.5V11" />,
+    <path key="d" d="M5.75 19H3.5v-6a2 2 0 0 1 2-2h9l5.5 4.5V19h-1.75M10.25 19H14" />,
+    <circle key="k1" cx="8" cy="19" r="2.25" />,
+    <circle key="k2" cx="16.25" cy="19" r="2.25" />,
+  ]);
+/** Nádobí: talíř a vidlička. */
+export const IconDishes = (p: IconProps) =>
+  base(p, [
+    <circle key="t" cx="8.25" cy="12" r="5.75" />,
+    <circle key="s" cx="8.25" cy="12" r="2.25" />,
+    <path key="v" d="M17.25 2.5V7a2 2 0 0 0 4 0V2.5M19.25 2.5v19" />,
+  ]);
+/** Izolace v roli: srolovaný pás (válec s čelem). */
+export const IconInsulationRoll = (p: IconProps) =>
+  base(p, [
+    <circle key="c" cx="8" cy="12" r="5.5" />,
+    <circle key="j" cx="8" cy="12" r="1.75" />,
+    <path key="t" d="M8 6.5h11a2.5 5.5 0 0 1 0 11H8" />,
+  ]);
+/** Stavba (ikona cesty Stavba): kladivo. */
+export const IconBuild = (p: IconProps) =>
+  base(p, [
+    <path key="n" d="M4.5 19.5 13 11" />,
+    <rect key="h" x="9" y="7.25" width="11" height="4.5" rx="1.25" transform="rotate(45 14.5 9.5)" />,
+  ]);
 
 /** Přehled sady pro /styleguide: název, komponenta a původ. */
 export const ICON_SET: { name: string; Icon: (p: IconProps) => ReactElement; source: "phosphor" | "vlastni" }[] = [
@@ -491,6 +632,7 @@ export const ICON_SET: { name: string; Icon: (p: IconProps) => ReactElement; sou
   { name: "IconMinus", Icon: IconMinus, source: "phosphor" },
   { name: "IconPlus", Icon: IconPlus, source: "phosphor" },
   { name: "IconArrowRight", Icon: IconArrowRight, source: "phosphor" },
+  { name: "IconSearch", Icon: IconSearch, source: "phosphor" },
   { name: "IconSolarPanel", Icon: IconSolarPanel, source: "phosphor" },
   { name: "IconPlug", Icon: IconPlug, source: "phosphor" },
   { name: "IconVan", Icon: IconVan, source: "phosphor" },
@@ -560,4 +702,25 @@ export const ICON_SET: { name: string; Icon: (p: IconProps) => ReactElement; sou
   { name: "IconTankHeater", Icon: IconTankHeater, source: "vlastni" },
   { name: "IconAlarmSensor", Icon: IconAlarmSensor, source: "vlastni" },
   { name: "IconAirFryer", Icon: IconAirFryer, source: "vlastni" },
+  // Stavba: hmotnost, voda, izolace
+  { name: "IconScale", Icon: IconScale, source: "vlastni" },
+  { name: "IconWallLayers", Icon: IconWallLayers, source: "vlastni" },
+  { name: "IconBed", Icon: IconBed, source: "vlastni" },
+  { name: "IconKitchenUnit", Icon: IconKitchenUnit, source: "vlastni" },
+  { name: "IconWardrobe", Icon: IconWardrobe, source: "vlastni" },
+  { name: "IconWindow", Icon: IconWindow, source: "vlastni" },
+  { name: "IconRoofWindow", Icon: IconRoofWindow, source: "vlastni" },
+  { name: "IconBikeRack", Icon: IconBikeRack, source: "vlastni" },
+  { name: "IconLuggage", Icon: IconLuggage, source: "vlastni" },
+  { name: "IconWaterCanister", Icon: IconWaterCanister, source: "vlastni" },
+  { name: "IconGreyWater", Icon: IconGreyWater, source: "vlastni" },
+  { name: "IconThermometer", Icon: IconThermometer, source: "vlastni" },
+  { name: "IconHumidity", Icon: IconHumidity, source: "vlastni" },
+  { name: "IconDewPoint", Icon: IconDewPoint, source: "vlastni" },
+  { name: "IconAwning", Icon: IconAwning, source: "vlastni" },
+  { name: "IconTowBar", Icon: IconTowBar, source: "vlastni" },
+  { name: "IconRoofBox", Icon: IconRoofBox, source: "vlastni" },
+  { name: "IconDishes", Icon: IconDishes, source: "vlastni" },
+  { name: "IconInsulationRoll", Icon: IconInsulationRoll, source: "vlastni" },
+  { name: "IconBuild", Icon: IconBuild, source: "vlastni" },
 ];
