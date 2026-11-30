@@ -3,7 +3,7 @@
 // na jednom místě. Před vydáním se odstraní (docs/design/KOMPONENTY.md). Má noindex a nevede na ni žádný odkaz.
 // Čísla ve výsledku jsou ukázková data ze style tile; podpisový prvek 1 kreslí výstup enginu.
 import Zaklad from "../../layouts/Zaklad.astro";
-import { BarList, ICON_SET, TankGauge, color, motion, radius, space, typography } from "@caravanix/ui";
+import { BarList, ICON_SET, Logo, TankGauge, color, motion, radius, space, typography } from "@caravanix/ui";
 import { navrhVodice, type VstupVodice } from "@caravanix/engine";
 import { RezKabelu, ZatizeniKabelu } from "../../components/VizualizaceKabelu.tsx";
 import tk from "../../../../../content/cs/kalkulacka-prurezu.json";
@@ -495,6 +495,7 @@ const komiksPanely: ComicPanel[] = [
 ];
 
 const nav = [
+  { href: "#logo", label: t["nav.logo"] },
   { href: "#barvy", label: t["nav.colors"] },
   { href: "#ikony", label: t["nav.icons"] },
   { href: "#podpis", label: t["nav.signature"] },
@@ -559,6 +560,41 @@ const typeRows = levels.map(([k, wgt]) => ({
       <h1>{t.title}</h1>
       <p class="cx-lead cx-muted">{t.lead}</p>
     </header>
+
+    <section id="logo" class="demo-sec" aria-labelledby="logo-h">
+      <h2 id="logo-h">{t["logo.title"]}</h2>
+      <p class="cx-muted">{t["logo.lead"]}</p>
+      <ul class="loga">
+        <li class="loga__item loga__item--full">
+          <span class="loga__plocha"><Logo title={w["site.name"]} className="loga__velke" /></span>
+          <span class="loga__nazev">{t["logo.full"]}</span>
+          <span class="loga__pozn">{t["logo.fullNote"]}</span>
+        </li>
+        <li class="loga__item">
+          <span class="loga__plocha"><Logo variant="mark" size={48} /></span>
+          <span class="loga__nazev">{t["logo.mark"]}</span>
+          <span class="loga__pozn">{t["logo.markNote"]}</span>
+        </li>
+        <li class="loga__item">
+          <span class="loga__plocha"><Logo variant="icon" size={32} /></span>
+          <span class="loga__nazev">{t["logo.icon32"]}</span>
+          <span class="loga__pozn">{t["logo.iconNote"]}</span>
+        </li>
+        <li class="loga__item">
+          <span class="loga__plocha"><Logo variant="icon" size={16} /></span>
+          <span class="loga__nazev">{t["logo.icon16"]}</span>
+          <span class="loga__pozn">{t["logo.iconNote"]}</span>
+        </li>
+      </ul>
+      <h3 class="demo-h3">{t["logo.display"]}</h3>
+      <div class="cx-display loga__displej">
+        <Logo className="loga__na-displeji" />
+        <Logo variant="mark" size={48} />
+        <Logo variant="icon" size={32} />
+        <Logo variant="icon" size={16} />
+      </div>
+      <p class="cx-muted loga__pravidla">{t["logo.rules"]}</p>
+    </section>
 
     <section id="barvy" class="demo-sec" aria-labelledby="barvy-h">
       <h2 id="barvy-h">{t["colors.title"]}</h2>
@@ -884,6 +920,66 @@ const typeRows = levels.map(([k, wgt]) => ({
     padding-block: var(--cx-space-1);
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+  /* Logo: čtyři velikosti na ploše stránky a totéž na tmavém displeji (docs/design/logo/LOGO.md). */
+  .loga {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+    gap: var(--cx-space-3);
+    margin: var(--cx-space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .loga__item {
+    display: grid;
+    align-content: start;
+    gap: var(--cx-space-1);
+    min-width: 0;
+    padding: var(--cx-space-4);
+    border: 1px solid var(--cx-line);
+    border-radius: var(--cx-radius-md);
+    background: var(--cx-surface);
+  }
+  .loga__item--full {
+    grid-column: 1 / -1;
+  }
+  .loga__plocha {
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    margin-bottom: var(--cx-space-2);
+    color: var(--cx-text);
+  }
+  .loga__item--full .loga__plocha {
+    min-height: 0;
+    padding-block: var(--cx-space-5);
+  }
+  .loga :global(.loga__velke) {
+    display: block;
+    width: min(100%, 30rem);
+    height: auto;
+  }
+  .loga__nazev {
+    font-weight: 600;
+  }
+  .loga__pozn {
+    color: var(--cx-muted);
+    font-size: var(--cx-fs-small);
+  }
+  .loga__displej {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cx-space-5) var(--cx-space-6);
+    margin-top: var(--cx-space-3);
+  }
+  .loga__displej :global(.loga__na-displeji) {
+    display: block;
+    width: min(100%, 16rem);
+    height: auto;
+  }
+  .loga__pravidla {
+    margin-top: var(--cx-space-4);
   }
   .icons {
     display: grid;

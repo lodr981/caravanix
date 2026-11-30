@@ -73,6 +73,25 @@ const k = (x: string) => ((texty ?? t) as Record<string, string>)[`${prefix}.${x
   .kalk-uvod h1 {
     margin-block: var(--cx-space-5) var(--cx-space-3);
   }
+  /* Telefon: nahoře jen to nutné a těsně pod sebou, ať je výsledek co nejblíž prvnímu displeji (STAVBA.md, oddíl 2). */
+  @media (max-width: 39.99rem) {
+    .kalk-uvod {
+      padding-block: var(--cx-space-4) var(--cx-space-4);
+    }
+    .kalk-uvod h1 {
+      margin-block: var(--cx-space-3) var(--cx-space-2);
+    }
+    .kalk-uvod .cx-lead {
+      margin-block: 0;
+    }
+    .kalk-stitek {
+      margin-bottom: var(--cx-space-1);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--cx-radius-md);
+      font-size: var(--cx-fs-small);
+      line-height: 1.35;
+    }
+  }
   .kalk-telo {
     padding-bottom: var(--cx-space-7);
   }

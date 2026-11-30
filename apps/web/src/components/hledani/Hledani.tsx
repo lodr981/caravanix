@@ -81,6 +81,8 @@ export function Hledani({ t, rezim }: Props) {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
       if (cil && (cil.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(cil.tagName))) return;
       e.preventDefault();
+      // Na telefonu a tabletu je pole schované za tlačítkem Hledat: nejdřív panel otevřít (Zaklad.astro).
+      document.dispatchEvent(new Event("cx-hledani-otevrit"));
       vstup.current?.focus();
     };
     document.addEventListener("keydown", onKey);

@@ -1,5 +1,5 @@
 // Společné části kalkulaček alfy: stav v URL (sdílení odkazem), číselné pole, formátování, hlášky, sdílení.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   Button,
   ExamplePicker,
@@ -284,9 +284,57 @@ async function kartaPng(svg: string): Promise<Blob | null> {
   return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
 }
 
-/** Sdílení: odkaz na výsledek a obrázek výsledku (uložit, nebo poslat přes systémové sdílení). */
+/**
+ * Sdílení: „Poslat“ odkaz přes systémové sdílení (WhatsApp, zprávy…, jen kde ho zařízení má), kopírování odkazu
+ * a obrázek výsledku. Když schránka nebo sdílení selže (zablokovaná schránka ve vestavěném prohlížeči), ukáže
+ * adresu v poli, označenou k ručnímu zkopírování. Tlačítko Poslat a texty náhrady jen tehdy, když stránka má
+ * jejich texty (content/cs, klíče spol.*).
+ */
 export function Sdileni({ t, karta }: { t: Texts; karta?: KartaVysledku | null }) {
-  const [stav, setStav] = useState<"" | "odkaz" | "obrazek" | "chyba">("");
+  const [stav, setStav] = useState<"" | "odkaz" | "obrazek" | "chyba" | "rucne">("");
+  const [adresa, setAdresa] = useState("");
+  const [rucneOk, setRucneOk] = useState(false);
+  const [pokus, setPokus] = useState(0);
+  const pole = useRef<HTMLInputElement>(null);
+  const idPole = `cx-sd${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  /** Náhrada za schránku: adresa v poli k ručnímu zkopírování (pole se po vykreslení označí). */
+  const rucne = () => {
+    setAdresa(location.href);
+    setRucneOk(false);
+    setPokus((n) => n + 1);
+    setStav("rucne");
+  };
+  useEffect(() => {
+    if (stav !== "rucne" || !pole.current) return;
+    pole.current.focus();
+    pole.current.select();
+    // Starší cesta kopírování z označeného pole: projde i tam, kde je Clipboard API zakázané.
+    try {
+      setRucneOk(document.execCommand("copy"));
+    } catch {
+      setRucneOk(false);
+    }
+  }, [stav, adresa, pokus]);
+  const kopirovat = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("schranka");
+      await navigator.clipboard.writeText(location.href);
+      setStav("odkaz");
+    } catch {
+      rucne();
+    }
+  };
+  const poslat = async () => {
+    const text = karta
+      ? fill(t["spol.poslatText"], { co: karta.title, vysledek: [karta.primary.label, karta.primary.value, karta.primary.unit].filter(Boolean).join(NBSP) })
+      : "";
+    try {
+      await navigator.share({ title: karta?.title ?? document.title, ...(text ? { text } : {}), url: location.href });
+      setStav("");
+    } catch (e) {
+      if ((e as Error)?.name !== "AbortError") rucne();
+    }
+  };
   const obrazek = async (sdilet: boolean) => {
     if (!karta) return;
     try {
@@ -308,47 +356,66 @@ export function Sdileni({ t, karta }: { t: Texts; karta?: KartaVysledku | null }
       if ((e as Error)?.name !== "AbortError") setStav("chyba");
     }
   };
+  const [lzeSdilet, setLzeSdilet] = useState(false);
   const [lzeSdiletSoubor, setLzeSdiletSoubor] = useState(false);
   useEffect(() => {
     try {
+      setLzeSdilet(typeof navigator.share === "function");
       setLzeSdiletSoubor(!!navigator.canShare?.({ files: [new File([""], "x.png", { type: "image/png" })] }));
     } catch {
       setLzeSdiletSoubor(false);
     }
   }, []);
+  const poslatTlacitko = lzeSdilet && !!t["spol.poslat"];
   return (
     <>
       <div className="cx-btns">
+        {poslatTlacitko ? (
+          <Button icon={<IconShare className="cx-icon" />} onClick={poslat}>
+            {t["spol.poslat"]}
+          </Button>
+        ) : null}
+        <Button variant="secondary" icon={<IconLink className="cx-icon" />} onClick={kopirovat}>
+          {t["spol.kopirovat"]}
+        </Button>
         {karta && lzeSdiletSoubor ? (
-          <Button icon={<IconShare className="cx-icon" />} onClick={() => obrazek(true)}>
+          <Button variant="quiet" onClick={() => obrazek(true)}>
             {t["spol.sdiletObrazek"]}
           </Button>
         ) : null}
-        <Button
-          variant="secondary"
-          icon={<IconLink className="cx-icon" />}
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(location.href);
-              setStav("odkaz");
-            } catch {
-              setStav("chyba");
-            }
-          }}
-        >
-          {t["spol.kopirovat"]}
-        </Button>
         {karta ? (
-          <Button variant="secondary" onClick={() => obrazek(false)}>
+          <Button variant="quiet" onClick={() => obrazek(false)}>
             {t["spol.ulozitObrazek"]}
           </Button>
         ) : null}
       </div>
+      {poslatTlacitko && t["spol.poslatHint"] ? <p className="cx-hint">{t["spol.poslatHint"]}</p> : null}
       <div role="status">
-        {stav === "odkaz" ? <Hlaska kind="ok" word={t["spol.ok"]!}>{t["spol.zkopirovano"]}</Hlaska> : null}
+        {stav === "odkaz" || (stav === "rucne" && rucneOk) ? <Hlaska kind="ok" word={t["spol.ok"]!}>{t["spol.zkopirovano"]}</Hlaska> : null}
         {stav === "obrazek" ? <Hlaska kind="ok" word={t["spol.ok"]!}>{t["spol.obrazekHotovo"]}</Hlaska> : null}
         {stav === "chyba" ? <Hlaska kind="warn" word={t["spol.pozor"]!}>{t["spol.sdileniChyba"]}</Hlaska> : null}
+        {stav === "rucne" && !rucneOk ? <Hlaska kind="warn" word={t["spol.rucneSlovo"] ?? t["spol.pozor"]!}>{t["spol.rucne"] ?? t["spol.sdileniChyba"]}</Hlaska> : null}
       </div>
+      {stav === "rucne" ? (
+        <div className="cx-field cx-textfield">
+          <label className="cx-label" htmlFor={idPole}>
+            {t["spol.rucneLabel"] ?? t["spol.kopirovat"]}
+          </label>
+          <div className="cx-input cx-input--text">
+            <input
+              ref={pole}
+              id={idPole}
+              type="url"
+              readOnly
+              value={adresa}
+              autoComplete="off"
+              spellCheck={false}
+              onFocus={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()}
+            />
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

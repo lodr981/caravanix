@@ -42,6 +42,8 @@ const nav: NavItem[] = (Astro.props.nav ?? [
 }));
 import { Hledani } from "../components/hledani/Hledani.tsx";
 import th from "../../../../content/cs/hledat.json";
+// Pole hledání pod hlavičkou všude kromě stránky výsledků (ta má vlastní velké pole).
+const sHledanim = !Astro.url.pathname.startsWith("/cs/hledat");
 ---
 
 <!doctype html>
@@ -79,14 +81,44 @@ import th from "../../../../content/cs/hledat.json";
       brandLabel={t["header.brandLabel"]}
       nav={nav}
       navLabel={t["header.navLabel"]}
-      theme={{ toDark: t["theme.toDark"], toLight: t["theme.toLight"] }}
+      theme={{ toDark: t["theme.toDark"], toLight: t["theme.toLight"], toDarkShort: t["theme.toDarkShort"], toLightShort: t["theme.toLightShort"] }}
+      search={sHledanim ? { label: t["header.hledat"], controls: "hledani-lista" } : undefined}
       skip={{ href: "#obsah", label: t["a11y.skip"] }}
     />
-    {!Astro.url.pathname.startsWith("/cs/hledat") && (
-      <div class="cx-wrap cx-hledani-lista">
+    {sHledanim && (
+      <div class="cx-wrap cx-hledani-lista" id="hledani-lista">
         <Hledani client:idle t={th} rezim="hlavicka" />
       </div>
     )}
+    {
+      /* Telefon a tablet: tlačítko Hledat v hlavičce rozbalí panel s polem a dá mu fokus; nic se nezavírá samo.
+         Bez JavaScriptu je tlačítko skryté a panel vidět (třída cx-js chybí). Hledani.tsx otevře panel klávesou „/“. */
+      sHledanim && (
+        <script is:inline>
+          (function () {
+            var d = document;
+            function nastav(otevrit, fokus) {
+              var p = d.getElementById("hledani-lista");
+              var b = d.querySelector("[data-cx-search-toggle]");
+              if (!p) return;
+              p.classList.toggle("je-otevreno", otevrit);
+              if (b) b.setAttribute("aria-expanded", otevrit ? "true" : "false");
+              if (otevrit && fokus) {
+                var i = p.querySelector("input");
+                if (i) i.focus();
+              }
+            }
+            d.addEventListener("click", function (e) {
+              var b = e.target && e.target.closest ? e.target.closest("[data-cx-search-toggle]") : null;
+              if (b) nastav(b.getAttribute("aria-expanded") !== "true", true);
+            });
+            d.addEventListener("cx-hledani-otevrit", function () {
+              nastav(true, false);
+            });
+          })();
+        </script>
+      )
+    }
     <main id="obsah" tabindex="-1">
       <slot />
     </main>
@@ -97,6 +129,16 @@ import th from "../../../../content/cs/hledat.json";
 <style is:global>
   .cx-hledani-lista {
     padding-block: 0.5rem 0.25rem;
+  }
+  /* Pod 64 rem je pole schované za tlačítkem Hledat v hlavičce (šetří výšku prvního displeje telefonu). */
+  @media (max-width: 63.99rem) {
+    .cx-js .cx-hledani-lista:not(.je-otevreno) {
+      display: none;
+    }
+    .cx-hledani-lista.je-otevreno {
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--cx-line);
+    }
   }
   .cx-hledani-lista .hl {
     max-width: 40rem;

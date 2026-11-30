@@ -3,5 +3,10 @@
   "draft.text": "Stránka je ve zkušebním provozu a text ještě kontrolujeme. Berte ho jako podklad, ne jako revizi.",
   "kalkulacka": "Spočítat v kalkulačce",
   "karty": "Čísla a bezpečnostní pravidla v lekci mají doložený zdroj. Označení podkladů:",
-  "mytus.label": "Častý omyl:"
+  "mytus.label": "Častý omyl:",
+  "prehled.title": "Příručky Caravanixu: elektřina a stavba vozu",
+  "prehled.description": "Všechny příručky k vestavbě obytné dodávky: elektřina 12 a 230 V, izolace, voda, hmotnost a schválení přestavby.",
+  "prehled.h1": "Příručky",
+  "prehled.elektrina": "Elektřina",
+  "prehled.stavba": "Stavba vozu"
 }

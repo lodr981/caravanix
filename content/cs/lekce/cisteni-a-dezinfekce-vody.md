@@ -7,6 +7,7 @@ zasada: "Okruh nejdřív vypusťte a vyčistěte, pak dezinfikujte přípravkem
 karty: [K-VODA-0001, K-VODA-0002, K-VODA-0003, K-VODA-0004, K-VODA-0005, K-VODA-0006, K-VODA-0007, K-VODA-0016]
 poradi: 33
 tema: stavba
+obrazek: { cesta: "scena-voda/v1", alt: "Usměvavá dodávka stojí u kamenné studánky, ze které teče voda do hrnku." }
 ---
 V nádrži a hadicích stojí voda a stojící voda se bakteriím líbí. Na stěnách nádrže a hadic se časem usadí povlak z mikroorganismů (biofilm), kterému se úplně vyhnout nedá. Tahle příručka popíše postup, na kterém se ověřené zdroje shodují, a vysvětlí, co do vody přidávat a co ne. Konkrétní dávky čisticích přípravků tu záměrně nenajdete: platí etiketa.
 
@@ -22,11 +23,12 @@ Vodu, která v nádrži zůstala z minula, nepijte. Vypusťte ji a okruh prop
 
 1. **Vypusťte nádrž a celý okruh.** Čerpadlo vypněte, ať zbytečně neběží naprázdno.
 2. **Vyčistěte nádrž mechanicky.** Přes servisní víko ji vymyjte hadrem nebo kartáčem. Usazeniny bývají rezavé nebo písčité. Konzervace i dezinfekce fungují jen v čisté nádrži.
-3. **Dezinfikujte přípravkem podle jeho návodu.** Přípravek dejte do nádrže, doplňte vodu a pusťte roztok ke každému odběrnému místu: studená i teplá větev a sprcha, bojler jen tehdy, když to jeho výrobce dovoluje. Nechte působit dobu z etikety.
-4. **Důkladně propláchněte čistou vodou.** Zbytky přípravku zůstávají v ohybech hadic. Sprchovou hlavici nechte vykapat. Když etiketa výslovně říká, že proplachovat netřeba, řiďte se jí.
-5. **Zkontrolujte těsnost.** Pusťte čerpadlo a projděte šroubení.
-6. **Vypláchněte i plnicí hadici** a uložte ji suchou, ne na zemi.
-7. **Zapište si datum.** Deník s datem čištění a dezinfekce doporučuje provozovatelům vozů i německý zdravotní úřad.
+3. **Vyčistěte sítko, perlátory a sprchovou hlavici.** Sítko před čerpadlem vyšroubujte a vypláchněte. Perlátory z kohoutků a sprchovou hlavici odšroubujte, usazený vodní kámen a povlak z nich vykartáčujte a nasaďte je zpátky, ať jimi při dezinfekci proteče i roztok.
+4. **Dezinfikujte přípravkem podle jeho návodu.** Přípravek dejte do nádrže, doplňte vodu a pusťte roztok ke každému odběrnému místu: studená i teplá větev a sprcha, bojler jen tehdy, když to jeho výrobce dovoluje. Nechte působit dobu z etikety.
+5. **Důkladně propláchněte čistou vodou.** Zbytky přípravku zůstávají v ohybech hadic. Sprchovou hlavici nechte vykapat. Když etiketa výslovně říká, že proplachovat netřeba, řiďte se jí.
+6. **Zkontrolujte těsnost.** Pusťte čerpadlo a projděte šroubení.
+7. **Vypláchněte i plnicí hadici** a uložte ji suchou, ne na zemi.
+8. **Zapište si datum.** Deník s datem čištění a dezinfekce doporučuje provozovatelům vozů i německý zdravotní úřad.
 
 Dezinfekce není soutěž. Švýcarský autoklub radí ji nepřehánět a spíš vodu ředit a dobře proplachovat. Chemie podle potřeby, proplachování vždy.
 
@@ -40,7 +42,7 @@ To jsou dvě různé věci.
 
 **Konzervace stříbrem** udrží čistou vodu déle čerstvou. Jeden výrobce uvádí 1 ml tekutého přípravku na 10 l, působení 120 minut a konzervaci až na 6 měsíců. Platí to jen pro čirou vodu pitné kvality v čisté nádrži. Stříbro vodu jen konzervuje, nedezinfikuje. Zkaženou nebo zakalenou vodu pitnou neudělá. Zda je stříbro jako přísada do pitné vody povolené, se německé zdroje rozcházejí, českou úpravu jsme nezjistili.
 
-**Dezinfekce chlorem** zárodky zabíjí. Jeden výrobce tablet s chlorovou látkou a stříbrem uvádí 1 tabletu na 1 l čiré vody: 10 minut rozpouštět, protřepat a nechat působit dalších 20 minut. Ve velmi studené vodě nebo při podezření na prvoky giardie aspoň 2 hodiny. Zakalenou vodu nejdřív přefiltrujte.
+**Dezinfekce chlorem** zárodky zabíjí. Jeden výrobce tablet s chlorovou látkou a stříbrem uvádí 1 tabletu na 1 l čiré vody (úprava vody k pití v lahvi, ne dezinfekce celé nádrže): 10 minut rozpouštět, protřepat a nechat působit dalších 20 minut. Ve velmi studené vodě nebo při podezření na prvoky giardie aspoň 2 hodiny. Zakalenou vodu nejdřív přefiltrujte.
 
 U chlorových přípravků platí dvě pravidla:
 
@@ -56,6 +58,7 @@ Legionely jsou bakterie, které se množí ve vodě o teplotě 25–50 °C, te
 ## Časté chyby
 
 - Dezinfekce bez předchozího mechanického čištění.
+- Zapomenuté sítko před čerpadlem, perlátory a sprchová hlavice.
 - Stříbro do zakalené nebo zkažené vody v naději, že ji spraví.
 - Dávka „od oka“ nebo podle jiného přípravku.
 - Neproplachovat, takže zbytky přípravku zůstanou v ohybech.

@@ -23,7 +23,9 @@ Když hrozí mráz a vůz netopíte, nebo když ho delší dobu nepoužíváte.
 5. **Vypusťte rozvod** vypouštěcími ventily teplé a studené větve.
 6. **Čerpadlo nechte krátce běžet nasucho**, aby z něj vytekl zbytek vody, ale jen když to výrobce čerpadla dovoluje. Jeden výrobce u svých tlakových čerpadel chod nasucho výslovně uvádí, jinému typu by mohl uškodit. U ponorného čerpadla stáhněte výtlačnou hadici a čerpadlo vytáhněte a vytřepejte.
 7. **Rozvod vyfoukněte** vzduchem o nízkém tlaku.
-8. **Nechte všechno otevřené**: kohoutky, ventily i víko nádrže, aby okruh vyschl.
+8. **Vyprázdněte sítko a filtry.** Pouzdro sítka a vodního filtru před čerpadlem vyšroubujte a vyprázdněte, vložku filtru vyjměte.
+9. **Vypusťte sprchy.** Sprchovou hadici položte na dno vaničky, ať z ní voda vyteče, a vypusťte i venkovní sprchu.
+10. **Nechte všechno otevřené**: kohoutky, ventily i víko nádrže, aby okruh vyschl.
 
 ## Bojler a pojistný ventil
 
@@ -53,6 +55,7 @@ U nemrznoucích směsí určených pro pitnou vodu jsme ověřený pokyn výrob
 ## Časté chyby
 
 - Vypuštěná nádrž, ale plný bojler.
+- Voda zapomenutá v sítku, filtru, sprchové hadici nebo venkovní sprše.
 - Ucpaný vývod pojistného ventilu bojleru.
 - Čerpadlo, které jede nasucho dlouho, nebo typ, který chod nasucho nesnese.
 - Kohoutky a ventily po vypuštění zase zavřené, takže okruh nevyschne.

@@ -1,7 +1,7 @@
 // Plánovač vody (docs/KALKULACKY_ALFA.md, kapitola R a doplněk R; docs/design/STAVBA.md, oddíly 2 a 4.1).
 // Počítá engine planVody; komponenta jen skládá zadání, displej, průběh po dnech (WaterDays), rozpad a kontroly.
 // Výchozí spotřebu nevymýšlí: začíná prvním příkladem z content/cs/voda.json („upravte podle sebe“).
-import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { HUSTOTA_VODY_KG_L, planVody, type KodVody, type PolozkaVody, type VstupVody } from "@caravanix/engine";
 import {
   ExamplePicker,
@@ -9,6 +9,7 @@ import {
   IconArrowRight,
   IconBlock,
   IconDrop,
+  IconGreyWater,
   IconInfo,
   IconOk,
   IconPump,
@@ -26,7 +27,7 @@ import {
   type SegmentPart,
   type WaterTank,
 } from "@caravanix/ui";
-import { ChybaVstupu, CisloPosuvnik, NBSP, Sdileni, cislo, dnu, fill, fmt, stavZPrikladu, useStavVUrl, useUlozDoCesty, type Priklad, type Texts } from "./spolecne.tsx";
+import { ChybaVstupu, CisloPosuvnik, Hlaska, NBSP, Sdileni, cislo, dnu, fill, fmt, stavZPrikladu, useStavVUrl, useUlozDoCesty, type Priklad, type Texts } from "./spolecne.tsx";
 import { ctiVybavu, ulozVybavu, type PolozkaVybavy } from "../vybava/stav.ts";
 import "../Kontroly.css";
 import "./KalkVoda.css";
@@ -38,6 +39,8 @@ const IKONA_DRUHU = { blok: IconBlock, varovani: IconWarn, ok: IconOk, info: Ico
 const TVAR = {
   os: 1,
   dn: 1,
+  /** Pojedu v mrazu: jen tip k zamrzání nádrží a ventilů (S10), do výpočtu nevstupuje. */
+  mr: false as boolean,
   /** Spotřeba na osobu a den [l]. */
   pi: 0,
   va: 0,
@@ -139,6 +142,11 @@ export function KalkVoda({
   const [maCerpadlo, setMaCerpadlo] = useState(false);
   useEffect(() => setMaCerpadlo(!!ctiVybavu()?.v.p.some(jeCerpadlo)), []);
   const hodinCerpadla = ok?.cerpadloMinDenne != null ? formatDecimal(ok.cerpadloMinDenne / 60, 3).replace(/\s/g, "") : null;
+  /** Minuty chodu čerpadla pro laika: celé minuty se správným tvarem (1 minutu, 2–4 minuty, 5 minut). */
+  const minut = (x: number) => {
+    const n = Math.max(1, Math.round(x));
+    return `${n}${NBSP}${t[n === 1 ? "vd.min1" : n >= 2 && n <= 4 ? "vd.min2" : "vd.min5"]}`;
+  };
   /** Odkaz Předat dál: nejdřív uloží cestu (i u nezměněného příkladu, uživatel o předání požádal), pak přejde. */
   const predat = (pred?: () => void) => (e: MouseEvent<HTMLAnchorElement>) => {
     pred?.();
@@ -174,6 +182,25 @@ export function KalkVoda({
         bezSede ? t["vd.vylitiBez"] : vylitiDny.length ? fill(t["vd.vylitiN"], { n: String(vylitiDny.length), dny: seznamDnu(vylitiDny) }) : t["vd.vyliti0"]
       }`
     : "";
+
+  const termin = (dny: number[]) => (dny.length ? fill(t["vd.terminDny"], { n: String(dny.length), dny: seznamDnu(dny) }) : t["vd.terminNe"]);
+  const terminy = ok ? (
+    <>
+      <span className="vd-termin">
+        <IconDrop className="cx-icon" />
+        <span>
+          <b>{t["vd.terminDolit"]}</b> {termin(dolitiDny)}
+        </span>
+      </span>
+      <span className="vd-termin">
+        <IconGreyWater className="cx-icon" />
+        <span>
+          <b>{t["vd.terminVylit"]}</b> {bezSede ? t["vd.terminBezSede"] : termin(vylitiDny)}
+        </span>
+      </span>
+    </>
+  ) : null;
+  const zazimovani = lekce.find((x) => x.id === "zazimovani-vody");
 
   const text = (p: PolozkaVody) => {
     const h = p.hodnoty ?? {};
@@ -284,7 +311,12 @@ export function KalkVoda({
         { label: t["vd.zaDen"], value: fmt(ok.cistaDenneL, 0), unit: "l", note: fill(t["vd.zaDenNote"], { l: litry(ok.naOsobuDenneL) }) },
       ]}
       status={{ kind, word }}
-      summary={fill(t[s.lah ? "vd.souhrnLahve" : "vd.souhrn"], { dni: celeDny(s.dn), l: litry(ok.naCestuL) })}
+      summary={
+        <>
+          {fill(t[s.lah ? "vd.souhrnLahve" : "vd.souhrn"], { dni: celeDny(s.dn), l: litry(ok.naCestuL) })}
+          {terminy}
+        </>
+      }
     />
   ) : (
     <section className="cx-result" id="vd-vysledek" aria-labelledby="vd-vysledek-title">
@@ -335,8 +367,54 @@ export function KalkVoda({
     ? fill(t["vd.f.cerpadloSouhrn"], { p: `${fmt(cerpadlo.prutokLMin, 1)}${NBSP}l/min`, a: `${fmt(cerpadlo.proudA, 1)}${NBSP}A` })
     : t["vd.f.cerpadloZadne"];
 
+  // Kdo a jak dlouho (osoby, dny, mráz): na úzkém okně otevřený hned pod výsledkem, od 64 rem nahoře v zadání vedle
+  // výsledku (pod lepivým displejem by zapadl). Vykresluje se na obou místech, CSS ukáže jen jedno (druhé je display: none,
+  // takže není ve čtečce ani v pořadí fokusu).
+  const kdo = (uroven: 2 | 3) => (
+    <FoldSection level={uroven} title={t["vd.f.kdo"]} summary={`${osob(s.os)} · ${celeDny(s.dn)}${s.mr ? t["vd.f.kdoMraz"] : ""}`} defaultOpen openWide>
+      <div className="vd-dvojice">
+        <Stepper label={t["vd.osoby"]} value={s.os} onChange={(os) => set({ os })} min={1} max={12} decLabel={t["vd.osobyMene"]!} incLabel={t["vd.osobyVice"]!} />
+        <Stepper label={t["vd.dni"]} value={s.dn} onChange={(dn) => set({ dn })} min={1} max={60} decLabel={t["vd.dniMene"]!} incLabel={t["vd.dniVice"]!} />
+      </div>
+      <p className="cx-hint">{t["vd.kdoHint"]}</p>
+      <label className="kalk-check">
+        <input type="checkbox" checked={s.mr} onChange={(e) => set({ mr: e.target.checked })} />
+        <span>{t["vd.mraz"]}</span>
+      </label>
+      {s.mr ? (
+        <Hlaska kind="warn" word={t["vd.mrazSlovo"]!}>
+          {t["vd.mrazTip"]}
+          {zazimovani ? (
+            <>
+              {" "}
+              {t["vd.prirucka"]}: <a href={`/cs/lekce/${zazimovani.id}/`}>{zazimovani.titulek}</a>.
+            </>
+          ) : null}
+        </Hlaska>
+      ) : null}
+    </FoldSection>
+  );
+
+  // Lepivý displej na širokém okně jen tehdy, když pod ním zbude místo na posun obsahu (souhrn se dny dolití a vylití
+  // ho prodloužil; přesah okna by zakryl kartu dnů). Měří se při změně výšky displeje i okna.
+  const koren = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const k = koren.current;
+    const d = k?.querySelector<HTMLElement>(".vd-displej");
+    if (!k || !d || typeof ResizeObserver === "undefined") return;
+    const over = () => k.toggleAttribute("data-lepivy", d.offsetHeight + 140 <= window.innerHeight);
+    const ro = new ResizeObserver(over);
+    ro.observe(d);
+    window.addEventListener("resize", over);
+    over();
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", over);
+    };
+  }, []);
+
   return (
-    <div className="vd">
+    <div className="vd" ref={koren}>
       <ExamplePicker
         compact
         title={t["vd.priklady"]}
@@ -351,6 +429,24 @@ export function KalkVoda({
       <div className="vd-telo">
         <div className="vd-vysledek">
           <div className="vd-displej">{vysledek}</div>
+          {ok ? (
+            <div className="vd-sdileni" role="group" aria-label={t["vd.h2poslat"]}>
+              <Sdileni
+                t={t}
+                karta={{
+                  title: t["vd.h1"]!,
+                  inputs: fill(t["vd.kartaVstupy"], { osoby: osob(s.os), dny: celeDny(s.dn), c: objem(s.ci), s: objem(s.se) }),
+                  primary: {
+                    label: t["vd.cistaVydrzi"]!,
+                    value: ok.dniCista === null ? t["vd.bezOdberu"]! : fmt(ok.dniCista, 1),
+                    unit: ok.dniCista === null ? "" : dnu(Math.round(ok.dniCista * 10) / 10, t),
+                  },
+                  secondary: [{ label: t["vd.zaDen"]!, value: fmt(ok.cistaDenneL, 0), unit: "l" }],
+                }}
+              />
+            </div>
+          ) : null}
+          <div className="vd-kdo vd-kdo--uzke">{kdo(2)}</div>
           {prubeh}
         </div>
 
@@ -359,14 +455,7 @@ export function KalkVoda({
             <h2 id="vd-h-zadani" className="vd-zadani__nadpis">
               {t["vd.zadani"]}
             </h2>
-
-            <FoldSection title={t["vd.f.kdo"]} summary={`${osob(s.os)} · ${celeDny(s.dn)}`} openWide>
-              <div className="vd-dvojice">
-                <Stepper label={t["vd.osoby"]} value={s.os} onChange={(os) => set({ os })} min={1} max={12} decLabel={t["vd.osobyMene"]!} incLabel={t["vd.osobyVice"]!} />
-                <Stepper label={t["vd.dni"]} value={s.dn} onChange={(dn) => set({ dn })} min={1} max={60} decLabel={t["vd.dniMene"]!} incLabel={t["vd.dniVice"]!} />
-              </div>
-              <p className="cx-hint">{t["vd.kdoHint"]}</p>
-            </FoldSection>
+            <div className="vd-kdo vd-kdo--siroke">{kdo(3)}</div>
 
             <FoldSection
               title={t["vd.f.spotreba"]}
@@ -525,9 +614,9 @@ export function KalkVoda({
                   <IconPump className="cx-icon" />
                   <span>
                     {ok.cerpadloMinDenne !== null && ok.cerpadloWhDenne !== null && hodinCerpadla !== null
-                      ? `${fill(t["vd.cerpadloBezi"], { min: fmt(ok.cerpadloMinDenne, 1), wh: fmt(ok.cerpadloWhDenne, 1) })} ${fill(
+                      ? `${fill(t[ok.cerpadloMinDenne < 0.5 ? "vd.cerpadloBeziMalo" : "vd.cerpadloBezi"], { min: minut(ok.cerpadloMinDenne), wh: fmt(ok.cerpadloWhDenne, 1) })} ${fill(
                           t[maCerpadlo ? "vd.cerpadloVybava" : "vd.cerpadloNeniVybava"],
-                          { h: fmt(ok.cerpadloMinDenne / 60, 3) },
+                          { min: minut(ok.cerpadloMinDenne) },
                         )}`
                       : t["vd.bezCerpadla"]}
                   </span>
@@ -546,19 +635,6 @@ export function KalkVoda({
                 </div>
               </section>
 
-              <Sdileni
-                t={t}
-                karta={{
-                  title: t["vd.h1"]!,
-                  inputs: fill(t["vd.kartaVstupy"], { osoby: osob(s.os), dny: celeDny(s.dn), c: objem(s.ci), s: objem(s.se) }),
-                  primary: {
-                    label: t["vd.cistaVydrzi"]!,
-                    value: ok.dniCista === null ? t["vd.bezOdberu"]! : fmt(ok.dniCista, 1),
-                    unit: ok.dniCista === null ? "" : dnu(Math.round(ok.dniCista * 10) / 10, t),
-                  },
-                  secondary: [{ label: t["vd.zaDen"]!, value: fmt(ok.cistaDenneL, 0), unit: "l" }],
-                }}
-              />
             </>
           ) : null}
           <p className="cx-hint vd-podklad">

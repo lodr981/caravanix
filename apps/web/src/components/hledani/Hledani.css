@@ -47,7 +47,7 @@
   border-radius: 0.35rem;
   color: var(--cx-muted);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: var(--cx-fs-small);
   line-height: 1.4;
 }
 @media (hover: none) {
@@ -87,7 +87,9 @@
 .hl-vse,
 .hl-odpoved {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.15rem;
+  overflow-wrap: break-word;
   min-height: 3rem;
   padding: 0.65rem 0.8rem;
   border-radius: 0.75rem;
@@ -112,7 +114,7 @@
   border-radius: 999px;
   background: var(--cx-surface2);
   color: var(--cx-muted);
-  font-size: 0.8rem;
+  font-size: var(--cx-fs-small);
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -163,7 +165,7 @@
 }
 .hl-odpoved__stitek {
   color: var(--cx-display-accent);
-  font-size: 0.8rem;
+  font-size: var(--cx-fs-small);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;

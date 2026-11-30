@@ -139,6 +139,7 @@
 /* dvě osvědčené cesty */
 .iz-cesty {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cx-space-4);
 }
 .iz-cesty > * {
@@ -179,6 +180,38 @@
 }
 .iz-proc p {
   margin: 0;
+}
+
+/* závěr výpočtu u kaučuku (revize stavitele S1): odlišený od tipu */
+.iz-editor__zaver {
+  padding-left: var(--cx-space-3);
+  border-left: 3px solid var(--cx-copper);
+}
+
+/* podrobnosti výpočtu pod kontrolami */
+.kontroly-sekce > .cx-fold {
+  margin-top: var(--cx-space-4);
+}
+
+/* slovníček pojmů (laik Miroslav, vlna 2): pojem tučně, výklad pod ním */
+.iz-slovnik {
+  display: grid;
+  gap: var(--cx-space-3);
+  max-width: 40rem;
+  margin: 0;
+}
+.iz-slovnik > div {
+  display: grid;
+  gap: var(--cx-space-1);
+}
+.iz-slovnik dt {
+  font-weight: 700;
+}
+.iz-slovnik dd {
+  margin: 0;
+}
+#iz-slovnicek {
+  scroll-margin-top: var(--cx-space-4);
 }
 
 /* předat dál */

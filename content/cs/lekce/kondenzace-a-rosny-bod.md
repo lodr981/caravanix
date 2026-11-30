@@ -3,8 +3,8 @@ titulek: "Proč mi kape ze stropu? Kondenzace a rosný bod"
 seoTitulek: "Kondenzace v dodávce: proč kape ze stropu – Caravanix"
 popis: "Kde se v obytné dodávce sráží vlhkost, co je rosný bod, kolik vody vydá posádka a jak kondenzaci omezit větráním, topením a izolací."
 mytus: "„Kape ze stropu, takže někudy teče střecha.“"
-zasada: "Vodu do vzduchu dodáváte sami dechem, vařením a sprchou. Větrejte krátce a příčně, topte topením s odvodem spalin, matraci podložte a plynový vařič ani topidlo bez odvodu spalin k topení nikdy nepoužívejte."
-karty: [K-IZOL-0001, K-IZOL-0005, K-IZOL-0006, K-IZOL-0007, K-IZOL-0008, K-IZOL-0009, K-IZOL-0014, K-IZOL-0015]
+zasada: "Vodu do vzduchu dodáváte sami dechem, vařením a sprchou. Větrejte trvale střešním větrákem a k tomu nárazově ráno a po vaření, topte topením s odvodem spalin, matraci podložte a plynový vařič ani topidlo bez odvodu spalin k topení nikdy nepoužívejte."
+karty: [K-IZOL-0001, K-IZOL-0005, K-IZOL-0006, K-IZOL-0007, K-IZOL-0008, K-IZOL-0009, K-IZOL-0014, K-IZOL-0015, K-LEKCE-0047]
 poradi: 31
 tema: stavba
 komiks: kondenzace
@@ -33,10 +33,11 @@ Příklad: dva lidé za osm hodin spánku vydýchají asi 2 × 40 g × 8 = 64
 
 ## Větrání
 
-- **Krátce a příčně.** Ráno, po vaření a po sprše otevřete okna nebo dveře na protilehlých stranách. Trvale pootevřené okénko obvykle nestačí.
+- **Trvale, i přes noc.** Nechte střešní větrák trvale pootevřený, nebo ventilátor puštěný na nejnižší stupeň. Vlhkost, kterou posádka přes noc vydýchá, tak průběžně odchází ven.
+- **K tomu nárazově naplno.** Ráno, po vaření a po sprše otevřete okna nebo dveře na protilehlých stranách a krátce, příčně vyvětrejte.
 - **Vlhkoměr.** Levný vlhkoměr (hygrometr) ukáže, kdy je čas větrat, dřív než se objeví kapky.
 - **Větrejte i v zimě.** Topení vzduch ohřeje, ale vodu z něj neodvede. Studený venkovní vzduch nese málo vody, takže krátká výměna vzduchu vlhkost uvnitř sníží.
-- **Bezpečnostní větrání nikdy nezakrývejte.** Otvory nuceného (bezpečnostního) větrání se nesmějí ucpat ani zakrýt izolací, nábytkem nebo zimními krytkami, ani když jimi táhne. Hrozí otrava a udušení. Požadavky na ně stanoví norma EN 721.
+- **Bezpečnostní větrání nikdy nezakrývejte.** Trvalé (bezpečnostní) větrací otvory se nesmějí ucpat ani zakrýt izolací, nábytkem nebo zimními krytkami, ani když jimi táhne. Hrozí otrava a udušení. Požadavky na ně stanoví norma EN 721. Máte-li ve vestavbě plyn (vařič, lednici nebo topení), musí tyto otvory nejdřív vzniknout, a to před izolací (viz [Izolace dodávky](/cs/lekce/izolace-dodavky/)). Instalaci a revizi plynu dělá oprávněná osoba.
 
 ## Topení jen s odvodem spalin
 
@@ -48,9 +49,11 @@ Plynový vařič, trouba nebo přenosné topidlo bez odvodu spalin je opak. Pou�
 
 Matrace položená přímo na plné desce nebo opřená o studenou vnější stěnu plesniví první. Vlhkost z těla projde matrací a srazí se na studené ploše pod ní. Pomůže lamelový rošt nebo rozpěrná síťovina pod matrací, mezera od vnější stěny a ranní zvednutí matrace, aby vyvětrala. Stejně dopadají polštáře a oblečení natlačené ve skříni u neizolované stěny.
 
+V zimě se často nejvíc rosí kabina. Čelní sklo a okna kabiny jsou nejstudenější plochy ve voze a vlhký vzduch z obytné části k nim volně proudí. Pomůžou termorohože na okna kabiny, nejlépe zvenku: sklo pak zůstane teplejší a vlhký vzduch se k němu nedostane. Za rohož zevnitř vzduch proleze a sklo za ní se orosí. Na noc k tomu zatáhněte závěs mezi kabinou a obytnou částí.
+
 ## Odvlhčovače a prádlo
 
-Odvlhčovač s granulátem odsaje méně vody, než posádka vyprodukuje. Hodí se na dlouhé stání v zavřeném voze, ne jako náhrada větrání. Podle testu spotřebitelského časopisu se nehodí do vozu s nuceným větráním.
+Odvlhčovač s granulátem odsaje méně vody, než posádka vyprodukuje. Hodí se na dlouhé stání v zavřeném voze, ne jako náhrada větrání. Podle testu spotřebitelského časopisu se nehodí do vozu s trvalými (bezpečnostními) větracími otvory.
 
 Prádlo sušte venku nebo v kempu. Mokré prádlo ve voze patří mezi velké zdroje vlhkosti ze seznamu výše a ta pak skončí na oknech.
 

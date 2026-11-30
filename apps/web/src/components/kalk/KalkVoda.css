@@ -7,6 +7,11 @@
   gap: var(--cx-space-6);
   min-width: 0;
 }
+@media (max-width: 39.99rem) {
+  .vd {
+    gap: var(--cx-space-5);
+  }
+}
 .vd-telo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -48,6 +53,53 @@
 .vd-prubeh__nadpis {
   margin: 0;
   font-size: var(--cx-fs-h3);
+}
+
+/* Souhrn na displeji: kdy dolít čistou a kdy vylít šedou (každé na svém řádku, ikona + slovo + dny). */
+.vd .cx-display__summary .vd-termin {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cx-space-2);
+  margin-top: var(--cx-space-2);
+}
+.vd .cx-display__summary .vd-termin > span {
+  min-width: 0;
+}
+.vd .cx-display__summary .vd-termin .cx-icon {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+  color: var(--cx-display-accent);
+}
+/* Sdílení hned pod displejem (v kartě výsledku); prázdná oblast hlášek nezabírá místo. */
+.vd-sdileni {
+  display: flex;
+  flex-direction: column;
+}
+.vd-sdileni > * {
+  margin: 0;
+}
+.vd-sdileni > * + *:not(:empty) {
+  margin-top: var(--cx-space-3);
+}
+/* Kdo a jak dlouho: na úzkém okně otevřený hned pod výsledkem, od 64 rem nahoře v zadání (vedle výsledku).
+   Komponenta ho kreslí na obou místech, vidět je vždy jen jedno. */
+.vd-kdo {
+  min-width: 0;
+}
+.vd-kdo .cx-fold__body > p {
+  margin: 0;
+}
+@media (min-width: 64rem) {
+  .vd-kdo--uzke {
+    display: none;
+  }
+}
+@media (max-width: 63.99rem) {
+  .vd-kdo--siroke {
+    display: none;
+  }
 }
 
 /* Osoby a dny vedle sebe, na úzkém okně pod sebou. */
@@ -107,6 +159,7 @@
 /* Předat dál */
 .vd-predat {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cx-space-4);
   min-width: 0;
 }
@@ -139,6 +192,9 @@
   display: flex;
   align-items: flex-start;
   gap: var(--cx-space-2);
+}
+.vd-predat__cerpadlo > span {
+  min-width: 0;
 }
 .vd-predat__cerpadlo .cx-icon {
   flex: none;
@@ -189,16 +245,18 @@
     align-self: stretch;
   }
 }
-/* Lepivý je jen displej se stavem a hlavním číslem (karta dnů pod ním je delší než okno). */
-@media (min-width: 64rem) and (min-height: 50rem) {
-  .vd-displej {
+/* Lepivý je jen displej se stavem a hlavním číslem (karta dnů pod ním je delší než okno), a jen když pod ním zbude
+   místo (data-lepivy nastaví komponenta podle výšky displeje a okna). */
+@media (min-width: 64rem) {
+  .vd[data-lepivy] .vd-displej {
     position: sticky;
     z-index: 2;
     top: var(--cx-space-4);
   }
 }
 @media print {
-  .vd-displej {
+  .vd-displej,
+  .vd[data-lepivy] .vd-displej {
     position: static;
   }
 }

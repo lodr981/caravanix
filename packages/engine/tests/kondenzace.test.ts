@@ -122,3 +122,24 @@ describe("vlhkostVozu", () => {
     expect(vlhkostVozu({ ...posadka, cilovaVlhkostProc: 90 })).toMatchObject({ pole: "cilovaVlhkostProc" });
   });
 });
+
+describe("větrání kvůli CO₂, okna a vzduchová mezera (revize stavitele, K-IZOL-0024 až 0029)", () => {
+  it("doporučené větrání je vyšší z vlhkosti a 25 m³/h na osobu; málo pro dýchání je varování", () => {
+    const v = vlhkostVozu({ ...posadka, vetraniM3h: 20 });
+    if (v.stav !== "ok") throw new Error(v.pole);
+    expect(v.vetraniCo2M3h).toBe(50);
+    expect(v.doporuceneVetraniM3h).toBe(Math.max(v.potrebneVetraniM3h!, 50));
+    expect(v.ztrataDoporucenymW).toBeCloseTo(0.34 * v.doporuceneVetraniM3h * 20, 9);
+    expect(v.polozky.some((p) => p.kod === "VETRANI_STACI")).toBe(true);
+    expect(v.polozky.find((p) => p.kod === "VETRANI_CO2_MALO")).toMatchObject({ druh: "varovani", hodnoty: { potreba: 50 } });
+  });
+  it("ztráta okny a odpor mezery podle směru a tloušťky", async () => {
+    const { ztrataOken, odporMezery } = await import("../src/index.ts");
+    expect(ztrataOken(3, 1, 30)).toBeCloseTo((5.2 * 3 + 2.8) * 30, 9);
+    expect(odporMezery(10, "stena")).toBe(0.15);
+    expect(odporMezery(30, "stena")).toBe(0.18);
+    expect(odporMezery(30, "strop")).toBe(0.16);
+    expect(odporMezery(30, "podlaha")).toBe(0.19);
+    expect(odporMezery(50, "podlaha")).toBe(0.21);
+  });
+});

@@ -3,9 +3,23 @@
   "description": "Od výběru dodávky přes izolaci a vodu po hmotnost a nápravy: kalkulačky, příručky a na co si dát pozor, než zavřete stěnu.",
   "h1": "Stavba vozu krok za krokem",
   "lead": "Elektřinu máte na úvodu. Tady je zbytek stavby: jakou dodávku vybrat, jak izolovat, aby za obkladem nekapalo, kolik vody vozit a jestli se vejdete do 3,5 tuny.",
-  "kroky.h2": "Čtyři kroky stavby",
+  "kroky.h2": "Kroky stavby",
   "krok.tlacitko": "Otevřít",
   "lekce.h2": "Příručky ke stavbě",
   "elektrina": "Elektřina ve voze: cesta v šesti krocích",
-  "scenaAlt": "Usměvavá dodávka v dílně mezi prkny, izolací a nářadím."
+  "scenaAlt": "Usměvavá dodávka v dílně mezi prkny, izolací a nářadím.",
+  "poradi.h2": "V jakém pořadí stavět",
+  "poradi.lead": "Nejčastější drahá chyba je udělat krok, který zakryje práci z kroku dřívějšího. Tohle pořadí se v praxi osvědčilo:",
+  "poradi": [
+    "Domluvte se se zkušebnou, co bude přestavba potřebovat (příručka o schválení).",
+    "Vyberte vůz a hned počítejte s hmotností: užitečná hmotnost rozhoduje o tom, co unese.",
+    "Vyřízněte všechny díry do plechu (okna, střešní okno, větrák, průchodky, bezpečnostní větrání) a ošetřete hrany proti rzi.",
+    "Natáhněte kabely a trubky v chráničkách, než přijde izolace a obklad.",
+    "Izolujte, pak podlaha a obklad.",
+    "Voda, topení a plyn. Instalaci a revizi plynu dělá oprávněná osoba.",
+    "Nábytek pevně kotvený, potom elektrika do skříněk.",
+    "Vůz zvažte po nápravách a jeďte na technickou kontrolu."
+  ],
+  "plyn": "Plyn ve voze: instalaci a revizi plynu dělá oprávněná osoba. Trvalé bezpečnostní větrací otvory se vyřezávají před izolací a nikdy se nezakrývají.",
+  "topeni": "Topení: kalkulačka topení se teprve chystá. Ztrátu tepla stěnou a okny spočítá kalkulačka izolace, odběr naftového topení z baterie kalkulačka spotřebičů."
 }

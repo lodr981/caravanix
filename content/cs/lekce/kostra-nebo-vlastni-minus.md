@@ -27,7 +27,7 @@ Kostra je kovová karoserie vozu. Může sloužit jako zpětný vodič, ale kaž
 - **hlavní mínus obytné baterie je s kostrou spojený** kabelem, který proud unese (viz níže),
 - jde o **menší spotřebič**, třeba světlo nebo ventilátor, kde malý úbytek napětí nevadí.
 
-Lak, lepidla a těsnicí hmoty mezi plechy jsou izolanty. Šroub do nalakovaného plechu tedy dobrý mínus není.
+Lak, lepidla a těsnicí hmoty mezi plechy jsou izolanty. Šroub do nalakovaného plechu tedy dobrý mínus není. Holý kov ale bez ochrany zrezaví a spoj se časem zhorší. Po dotažení proto kostřicí spoj zakonzervujte, třeba voskem nebo barvou.
 
 ## Kdy patří vlastní kabel
 

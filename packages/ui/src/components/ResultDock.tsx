@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { IconBlock, IconInfo, IconOk, IconWarn } from "../icons.tsx";
 
 export type ResultDockProps = {
-  /** id prvku s výsledkem. Lišta se ukáže, když je mimo obrazovku; tlačítko na něj posune a dá fokus jeho nadpisu. */
+  /** id prvku s výsledkem. Lišta se ukáže, když je pod obrazovkou nebo mimo ni v oblasti zadání; tlačítko na něj posune a dá fokus jeho nadpisu. */
   targetId: string;
   /** id oblasti, ve které má lišta smysl (zadání kalkulačky). Mimo ni (komiks, lekce, patička) se lišta schová. */
   scopeId?: string;
@@ -23,8 +23,8 @@ export type ResultDockProps = {
 const ICON = { ok: IconOk, warn: IconWarn, block: IconBlock, info: IconInfo } as const;
 
 /**
- * Lišta výsledku na mobilu (docs/design/STAVBA.md, oddíl 2): když výsledek odroluje z obrazovky, dole se ukáže
- * lišta se stavem a hlavním číslem a tlačítkem, které na výsledek vrátí. Nekreslí se od 64 rem šířky a při výšce
+ * Lišta výsledku na mobilu (docs/design/STAVBA.md, oddíl 2): dokud výsledek není na obrazovce (ještě pod ní, nebo
+ * odroloval při úpravě zadání), dole je lišta se stavem a hlavním číslem a tlačítkem, které na výsledek posune. Nekreslí se od 64 rem šířky a při výšce
  * okna pod 34 rem (zvětšení 200 %, telefon na šířku). Na svém místě nechává stejně vysoký okraj, nic nezakryje.
  * Nic se nezavírá samo; schovaná lišta je `inert` (nejde na ni fokus ani ji nečte čtečka).
  */
@@ -36,11 +36,17 @@ export function ResultDock({ targetId, scopeId, label, kind, word, value, action
     if (!target || typeof IntersectionObserver === "undefined") return;
     const scope = scopeId ? document.getElementById(scopeId) : null;
     let targetVisible = true;
+    let targetBelow = false;
     let scopeVisible = !scope;
-    const update = () => setShown(!targetVisible && scopeVisible);
+    // Lišta je vidět, dokud výsledek není na obrazovce: když je ještě pod ní (telefon po načtení stránky, kdy
+    // je nahoře hlavička a nadpis), nebo když odroloval nahoru a člověk je v zadání. Za nástrojem (komiks, patička) ne.
+    const update = () => setShown(!targetVisible && (targetBelow || scopeVisible));
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (e.target === target) targetVisible = e.isIntersecting;
+        if (e.target === target) {
+          targetVisible = e.isIntersecting;
+          targetBelow = !e.isIntersecting && e.boundingClientRect.top >= (e.rootBounds?.bottom ?? window.innerHeight);
+        }
         if (e.target === scope) scopeVisible = e.isIntersecting;
       }
       update();

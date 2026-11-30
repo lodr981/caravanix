@@ -16,10 +16,10 @@
         "mb-om642",
         "mb-m271"
       ],
-      "poznamka": "Rez karosérie u W906 uvádí jen úryvek portálu carwiki, TÜV-report 2025 u Sprinteru korozi nezmiňuje. Svolávací akce airbagu řidiče (Takata) pro výrobu 2005 až 2018, 14 934 vozů v Německu.",
+      "poznamka": "Rez karoserie u W906 popisuje portál carwiki (známe jen úryvek); kde při koupi hledat rez, najdete v tipu nahoře. Svolávací akce airbagu řidiče (Takata) pro výrobu 2005 až 2018, 14 934 vozů v Německu: před koupí ověřte podle VIN, že je provedená.",
       "zdroje": [
         {
-          "nazev": "ADAC Autokatalog Sprinter 906: Rückrufe (úryvek výsledků hledání)",
+          "nazev": "ADAC Autokatalog Sprinter 906: svolávací akce (úryvek výsledků hledání)",
           "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/906/230971/",
           "misto": "úryvek: airbag 2005-2018, 14 934 vozů v DE; OM642 tažné zařízení 10/2009-03/2010",
           "stav": "S"
@@ -50,10 +50,10 @@
         "mb-om651",
         "mb-om654"
       ],
-      "poznamka": "Pro vestavbu: nový Sprinter VS30 má 14 svolávacích akcí v tabulce ADAC (brzdové třmeny, hadice, zkrat pedálu, torzní stabilizátor 4x4 a další; většinou omezené období výroby). U ojetiny vždy ověřit podle VIN. ADAC Pannenstatistik 2026 řadí Sprinter mezi nejlepší ve třídě.",
+      "poznamka": "Nový Sprinter (VS30) má v tabulce ADAC 14 svolávacích akcí (brzdové třmeny, hadice, zkrat pedálu, torzní stabilizátor 4×4 a další), většinou pro omezené období výroby. U ojetiny vždy ověřte podle VIN, které se jí týkají a zda jsou provedené. Statistika poruch ADAC 2026 řadí Sprinter mezi nejlepší ve třídě. Verzi 3.0 V6 (OM642) jsme pro tuto generaci ve zdrojích zatím neověřili.",
       "zdroje": [
         {
-          "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+          "nazev": "ADAC Autokatalog Sprinter 907/910: svolávací akce",
           "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
           "misto": "tabulka 14 svolávacích akcí",
           "stav": "O"
@@ -84,7 +84,7 @@
         "mb-om646",
         "mb-om651"
       ],
-      "poznamka": "Rez u W639 je podle ručního průvodce hlavně problém vozů do 2006 (dveře, zadní klapka, prahy), po 2010 prý okrajový. Svolávací akce airbagu Takata pro výrobu 12/2002 až 02/2006, KBA 15198R, 60 245 vozů v Německu. Benzínové a V6 varianty zde nerozebíráme.",
+      "poznamka": "Rez je podle průvodce ojetinami hlavně problém vozů do roku 2006 (dveře, zadní víko, prahy), po roce 2010 prý okrajový. Svolávací akce airbagu Takata pro výrobu 12/2002 až 02/2006 (KBA 15198R, 60 245 vozů v Německu): před koupí ověřte podle VIN, že je provedená. Benzinové verze a V6 zde nerozebíráme.",
       "zdroje": [
         {
           "nazev": "gebrauchtwagenberater.de: Mercedes Viano W639 Probleme und Schwachstellen",
@@ -93,7 +93,7 @@
           "stav": "S"
         },
         {
-          "nazev": "ORF/ADAC: Rückruf Vito/Viano W639, Takata (úryvek výsledků hledání, KBA 15198R)",
+          "nazev": "ORF/ADAC: svolávací akce Vito/Viano W639, airbagy Takata (úryvek výsledků hledání, KBA 15198R)",
           "url": "https://orf.at/stories/3400282/",
           "misto": "úryvek: 222 969 vozů celosvětově, 60 245 v DE, výroba 12/2002-02/2006",
           "stav": "S"
@@ -112,16 +112,16 @@
         "mb-om651",
         "mb-om654"
       ],
-      "poznamka": "OM654 u W447 od 05/2019 (podle tabulky svolávacích akcí ADAC). Pro vestavbu relevantní zejména verze s pohonem zadních kol; podrobnosti nezjišťovány.",
+      "poznamka": "OM654 u W447 od 05/2019 (podle tabulky svolávacích akcí ADAC). Pro vestavbu se hodí hlavně verze s pohonem zadních kol; podrobnosti k verzím jsme zatím nezjišťovali.",
       "zdroje": [
         {
-          "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+          "nazev": "ADAC Autokatalog Sprinter 907/910: svolávací akce",
           "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
           "misto": "tabulka 14 svolávacích akcí",
           "stav": "O"
         },
         {
-          "nazev": "auto motor und sport: Mercedes-Rückruf V-Klasse/Vito Kraftstoffverlust (OM654)",
+          "nazev": "auto motor und sport: svolávací akce Mercedes V-Klasse/Vito, únik paliva (OM654)",
           "url": "https://www.auto-motor-und-sport.de/verkehr/mercedes-rueckruf-kraftstoffverlust-bei-v-klasse-vito/",
           "misto": "celý článek (23. 1. 2023)",
           "stav": "O"
@@ -144,7 +144,7 @@
         "typ": "retez",
         "vymenaKm": 0,
         "vymenaLet": 0,
-        "poznamka": "Servisní web uvádí, že nákladní vozy Mercedes mají řetězový rozvod a výrobce prý nestanoví výměnný ani kontrolní interval (tabulka 'unbekannt'); doporučuje kontrolu při větším servisu. Výslovně pro OM646 nepotvrzeno.",
+        "poznamka": "Servisní web uvádí, že užitkové vozy Mercedes mají řetězový rozvod a výrobce prý nestanoví interval výměny ani kontroly (v tabulce „neznámý“); doporučuje kontrolu při větším servisu. Pro OM646 výslovně nepotvrzeno.",
         "zdroje": [
           {
             "nazev": "repareo.de: Sprinter Zahnriemen oder Steuerkette",
@@ -179,7 +179,7 @@
             "stav": "S"
           },
           {
-            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (nepodařilo se otevřít, 403)",
+            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (neotevřeno, stránka vrátila chybu 403)",
             "url": "https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2016_Mercedes_Benz_Sprinter_Service_Booklet.pdf",
             "misto": "úryvek: ASSYST PLUS, střídání servisů A a B",
             "stav": "N"
@@ -188,7 +188,7 @@
       },
       "pozor": [
         {
-          "text": "Podle ručního průvodce je OM646 u Vita/Viana řazen mezi velmi spolehlivé dieselové čtyřválce při pravidelné údržbě; konkrétní slabiny autor neuvádí.",
+          "text": "Podle průvodce ojetinami je OM646 u Vita/Viana řazen mezi velmi spolehlivé dieselové čtyřválce při pravidelné údržbě; konkrétní slabiny autor neuvádí.",
           "sila": "nedolozeno",
           "zdroje": [
             {
@@ -294,7 +294,7 @@
         "objemL": 0,
         "intervalKm": 0,
         "intervalMesicu": 0,
-        "poznamka": "Specifikace uvedená pro BR 907/910 v servisní tabulce (sekundární zdroj); 229.52 patří k novějším ročníkům. Objem 11,5 l pro 651.958 u BR 907 a 8,0 l pro 651.958 u BR 910 (liší se podle konfigurace). Servisní zdroj uvádí u VS30 s longlife až 120 000 km, v detailních tabulkách ale hodnotu nepotvrzuje, proto prázdné. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
+        "poznamka": "Specifikace uvedená pro BR 907/910 v servisní tabulce (sekundární zdroj); 229.52 patří k novějším ročníkům. Objem 11,5 l pro 651.958 u BR 907 a 8,0 l pro 651.958 u BR 910 (liší se podle konfigurace). Servisní zdroj uvádí u VS30 s longlife až 120 000 km, v detailních tabulkách ale hodnotu nepotvrzuje, proto interval neuvádíme. Servis řídí ukazatel ASSYST PLUS (střídání servisu A a B, interval se počítá z provozu); pevné km z otevřeného zdroje nezjištěny.",
         "zdroje": [
           {
             "nazev": "repareo.de: Ölwechsel Mercedes-Benz Sprinter",
@@ -309,7 +309,7 @@
             "stav": "S"
           },
           {
-            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (nepodařilo se otevřít, 403)",
+            "nazev": "Mercedes-Benz Vans: Sprinter Service Booklet 2016 (neotevřeno, stránka vrátila chybu 403)",
             "url": "https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2016_Mercedes_Benz_Sprinter_Service_Booklet.pdf",
             "misto": "úryvek: ASSYST PLUS, střídání servisů A a B",
             "stav": "N"
@@ -354,17 +354,17 @@
           ]
         },
         {
-          "text": "Požár při čelním nárazu kvůli umístění řídicí jednotky žhavení (Glühzeitendstufe) u Sprinteru 910 s pohonem předních kol, výroba 03/2018 až 03/2020: svolávací akce, 48 582 vozů celosvětově, 13 764 v Německu; oprava krytem a pyrojistkou.",
+          "text": "Požár při čelním nárazu kvůli umístění řídicí jednotky žhavení u Sprinteru 910 s pohonem předních kol, výroba 03/2018 až 03/2020: svolávací akce, 48 582 vozů celosvětově, 13 764 v Německu; oprava krytem a pyrojistkou. Před koupí ověřte podle VIN, že je svolávací akce provedená.",
           "sila": "dolozeno",
           "zdroje": [
             {
-              "nazev": "auto motor und sport: Rückruf 48.582 Mercedes Sprinter (VS30), OM651",
+              "nazev": "auto motor und sport: svolávací akce 48 582 vozů Mercedes Sprinter (VS30), OM651",
               "url": "https://www.auto-motor-und-sport.de/nutzfahrzeug/rueckrufaktion-48-500-mercedes-sprinter-vs30-betroffen/",
               "misto": "celý článek (15. 9. 2020)",
               "stav": "O"
             },
             {
-              "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+              "nazev": "ADAC Autokatalog Sprinter 907/910: svolávací akce",
               "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
               "misto": "tabulka 14 svolávacích akcí",
               "stav": "O"
@@ -376,7 +376,7 @@
           "sila": "dolozeno",
           "zdroje": [
             {
-              "nazev": "Mercedes-Benz Group: Rückruf Vans (OM651 Euro 5, KBA 11. 10. 2019)",
+              "nazev": "Mercedes-Benz Group: svolávací akce dodávek (OM651 Euro 5, KBA 11. 10. 2019)",
               "url": "https://group.mercedes-benz.com/technologie/diesel/rueckruf-vans.html",
               "misto": "celá stránka (stav leden 2020)",
               "stav": "O"
@@ -388,7 +388,7 @@
           "sila": "nedolozeno",
           "zdroje": [
             {
-              "nazev": "auto motor und sport: Abgas-Rückruf Mercedes Vito (úryvek výsledků hledání, březen 2020)",
+              "nazev": "auto motor und sport: emisní svolávací akce Mercedes Vito (úryvek výsledků hledání, březen 2020)",
               "url": "https://www.auto-motor-und-sport.de/verkehr/abgas-rueckruf-mercedes-vito/",
               "misto": "úryvek: asi 46 000 vozů celosvětově, 04/2015-05/2019",
               "stav": "S"
@@ -537,7 +537,7 @@
       },
       "pozor": [
         {
-          "text": "Těsnění olejového chladiče bývá netěsné a jeho výměna je pracná; popisují servisní blogy a ruční průvodce (Vito/Viano 3.0 CDI).",
+          "text": "Těsnění olejového chladiče bývá netěsné a jeho výměna je pracná; popisují servisní blogy a průvodce ojetinami (Vito/Viano 3.0 CDI).",
           "sila": "caste-potize",
           "zdroje": [
             {
@@ -555,7 +555,7 @@
           ]
         },
         {
-          "text": "Materiálové poškození výfukového potrubí s rizikem pronikání částic do turba, olej z turba na servomotoru, občasné potíže s hlavními ložisky klikové hřídele (Viano/Vito 3.0 CDI): jen jeden ruční průvodce.",
+          "text": "Materiálové poškození výfukového potrubí s rizikem pronikání částic do turba, olej z turba na servomotoru, občasné potíže s hlavními ložisky klikové hřídele (Viano/Vito 3.0 CDI): jen jeden průvodce ojetinami.",
           "sila": "nedolozeno",
           "zdroje": [
             {
@@ -571,7 +571,7 @@
           "sila": "nedolozeno",
           "zdroje": [
             {
-              "nazev": "ADAC Autokatalog Sprinter 906: Rückrufe (úryvek výsledků hledání)",
+              "nazev": "ADAC Autokatalog Sprinter 906: svolávací akce (úryvek výsledků hledání)",
               "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/906/230971/",
               "misto": "úryvek: airbag 2005-2018, 14 934 vozů v DE; OM642 tažné zařízení 10/2009-03/2010",
               "stav": "S"
@@ -690,7 +690,7 @@
           "sila": "dolozeno",
           "zdroje": [
             {
-              "nazev": "ADAC Autokatalog Sprinter 907/910: Rückrufe",
+              "nazev": "ADAC Autokatalog Sprinter 907/910: svolávací akce",
               "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/339920/",
               "misto": "tabulka 14 svolávacích akcí",
               "stav": "O"
@@ -702,7 +702,7 @@
           "sila": "dolozeno",
           "zdroje": [
             {
-              "nazev": "auto motor und sport: Mercedes-Rückruf V-Klasse/Vito Kraftstoffverlust (OM654)",
+              "nazev": "auto motor und sport: svolávací akce Mercedes V-Klasse/Vito, únik paliva (OM654)",
               "url": "https://www.auto-motor-und-sport.de/verkehr/mercedes-rueckruf-kraftstoffverlust-bei-v-klasse-vito/",
               "misto": "celý článek (23. 1. 2023)",
               "stav": "O"

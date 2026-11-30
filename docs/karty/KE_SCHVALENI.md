@@ -640,7 +640,7 @@ Karty třídy A pro nástroje a příručky Stavby, všechny ověřené 30. 11. 
 
 - [ ] Schvaluji
 
-**Tvrzení:** Otvory bezpečnostního (nuceného) větrání v obytném vozidle se nikdy neucpávají, nezalepují ani nezakrývají izolací, nábytkem ani zimními krytkami, protože hrozí otrava a udušení.
+**Tvrzení:** Trvalé (bezpečnostní) větrací otvory v obytném vozidle se nikdy neucpávají, nezalepují ani nezakrývají izolací, nábytkem ani zimními krytkami, protože hrozí otrava a udušení.
 **Nález ověřovatele:** `docs/karty/nalezy/K-IZOL-0014-2026-11-30.md`
 
 ## K-IZOL-0015

@@ -37,3 +37,5 @@ Co nepatří do aktuální fáze. Nestaví se, jen se zapisuje.
 - Katalog spotřebičů: sezónní hodiny chodu kompresorové lednice (léto / jaro-podzim / zima) s kartou K-SPOTR, aby kalkulačka spotřebičů předvyplnila rozdílné sezóny.
 
 - **Výdrž plynu** (vlna 2 podle `docs/obsah/NAVRHY_ROZSIRENI.md`): vařič, topení, lednice v hodinách, lahve → dny na náplň a hmotnost lahví. Odloženo 30. 11. 2026, protože plyn zatím ne (Radek 29. 11.).
+
+- **Vlna 2, zbytky (30. 11. 2026):** Ford Transit / Transit Custom, Iveco Daily a MAN TGE do katalogu dodávek (revize stavitele V4); kalkulačka topení (výkon z izolace a oken); μ překližky z otevřeného zdroje; práh nejmenšího zatížení přední nápravy po schválení K-HMOT-0004; oprava nástroje screenshotů designera.

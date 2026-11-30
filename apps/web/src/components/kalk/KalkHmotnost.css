@@ -6,6 +6,11 @@
   gap: var(--cx-space-6);
   min-width: 0;
 }
+@media (max-width: 39.99rem) {
+  .hm {
+    gap: var(--cx-space-5);
+  }
+}
 .hm__priklady,
 .hm__zadani,
 .hm__dal {
@@ -25,9 +30,19 @@
 .hm__dal h2 {
   margin: 0;
 }
-.hm__predat {
-  display: grid;
-  gap: var(--cx-space-3);
+/* Sdílení hned pod displejem (v kartě výsledku, nad bočním pohledem), oddělené linkou; prázdná oblast hlášek
+   nezabírá místo. */
+.hm__sdileni {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--cx-space-4);
+  border-bottom: 1px solid var(--cx-line);
+}
+.hm__sdileni > * {
+  margin: 0;
+}
+.hm__sdileni > * + *:not(:empty) {
+  margin-top: var(--cx-space-3);
 }
 .hm__seznam {
   list-style: none;

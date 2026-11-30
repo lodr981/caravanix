@@ -1,9 +1,19 @@
-// Izolace a kondenzace v dodávce (docs/KALKULACKY_ALFA.md, kapitola S; rozložení docs/design/STAVBA.md, oddíly 2 a 4.2).
-// Čísla počítá engine (kondenzace, vlhkostVozu, rosnyBod); komponenta jen skládá vstupy, řez stěnou, kontroly a „Předat dál“.
-// Materiály vrstev jen z ověřených karet K-IZOL (λ, μ nebo sd, třída reakce na oheň); kde karta číslo nemá,
-// zadá ho uživatel z listu svého výrobku (PIR a PET: sd, obklad a vlastní materiál: λ a μ nebo sd).
+// Izolace a kondenzace v dodávce (docs/KALKULACKY_ALFA.md, kapitola S a Doplněk S; rozložení docs/design/STAVBA.md, oddíly 2 a 4.2).
+// Čísla počítá engine (kondenzace, vlhkostVozu, rosnyBod, ztrataOken, odporMezery); komponenta jen skládá vstupy,
+// řez stěnou, kontroly a „Předat dál“. Materiály vrstev jen z ověřených karet K-IZOL (λ, μ nebo sd, třída reakce
+// na oheň) a z pravidel Doplňku S (PIR μ 40, PET μ 1, vzduchová mezera, obklad mimo výpočet); vlastní materiál
+// zadá uživatel z listu svého výrobku.
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
-import { kondenzace, rosnyBod, vlhkostVozu, type SmerToku, type VrstvaSkladby } from "@caravanix/engine";
+import {
+  VETRANI_NA_OSOBU_M3H,
+  kondenzace,
+  odporMezery,
+  rosnyBod,
+  vlhkostVozu,
+  ztrataOken,
+  type SmerToku,
+  type VrstvaSkladby,
+} from "@caravanix/engine";
 import {
   Badge,
   Button,
@@ -38,21 +48,27 @@ import "./KalkIzolace.css";
 
 // ---------- materiály (jen z karet K-IZOL) ----------
 
-type MaterialId = "kaucuk" | "vlna" | "korek" | "pir" | "pet" | "alu" | "vario" | "obklad" | "vlastni";
+type MaterialId = "kaucuk" | "vlna" | "korek" | "pir" | "pet" | "alu" | "vario" | "mezera" | "obklad" | "vlastni";
 type Skupina = "izolace" | "zabrana" | "ostatni";
 interface Material {
   druh: WallLayerKind;
   skupina: Skupina;
   /** λ [W/(m·K)] z karty; bez ní ji zadá uživatel. */
   lambda?: number;
-  /** μ [–] z karty. */
+  /** Od této tloušťky [mm] platí jiná λ (PIR: od 80 mm 0,022, K-IZOL-0026). */
+  lambdaOd?: { mm: number; lambda: number };
+  /** μ [–] z karty nebo z pravidla Doplňku S. */
   mu?: number;
   /** sd [m] z karty (fólie). */
   sdM?: number;
   /** Fólie: pevná tloušťka [mm] pro engine, tepelný odpor zanedbaný. */
   folieMm?: number;
-  /** Co musí zadat uživatel: jen sd (karta μ nemá), nebo λ a μ / sd (karta je nemá vůbec). */
-  zadat?: "sd" | "lambdaDifuze";
+  /** Uzavřená vzduchová mezera: λ = d ÷ odporMezery(d, směr), μ 1 (K-IZOL-0027, Doplněk S). */
+  mezera?: boolean;
+  /** Do výpočtu nevstupuje (obklad: λ ani μ nemá ověřenou kartu; bez jeho odporu a sd je výpočet na bezpečné straně). */
+  mimo?: boolean;
+  /** Vlastní materiál: λ a μ nebo sd zadá uživatel. */
+  zadat?: "lambdaDifuze";
   /** Tloušťka [mm]: od, do, výchozí (ne u fólie). */
   d?: [number, number, number];
   /** Třída reakce na oheň z karty; `ohenPozor` = bez deklarace (F). */
@@ -73,16 +89,19 @@ const MATERIALY: Record<MaterialId, Material> = {
   vlna: { druh: "insulation", skupina: "izolace", lambda: 0.038, mu: 1, d: [10, 200, 50], ohen: "A1" },
   // K-IZOL-0013: expandovaný korek Amorim, λ 0,039, MU20 (μ 20), E.
   korek: { druh: "insulation", skupina: "izolace", lambda: 0.039, mu: 20, d: [5, 100, 20], ohen: "E" },
-  // K-IZOL-0021: Kingspan TW55, λ 0,022, tloušťky 25–90 mm, F; μ ani sd list neuvádí → sd zadá uživatel.
-  pir: { druh: "insulation", skupina: "izolace", lambda: 0.022, zadat: "sd", d: [25, 90, 25], ohen: "F", ohenPozor: true },
-  // K-IZOL-0022: ArmaPET Eco50, návrhová λ 0,036, desky od 50 mm, E; μ v listu chybí → sd zadá uživatel.
-  pet: { druh: "insulation", skupina: "izolace", lambda: 0.036, zadat: "sd", d: [50, 200, 50], ohen: "E" },
+  // K-IZOL-0026 (Doplněk S): PIR λ 0,023, od 80 mm 0,022, μ jádra 40 (dolní mez 40–200, na bezpečné straně pro kondenzaci;
+  // hliníkový povrch nepočítáme). Tloušťky 25–90 mm a třída F (bez deklarace) z K-IZOL-0021 (Kingspan TW55).
+  pir: { druh: "insulation", skupina: "izolace", lambda: 0.023, lambdaOd: { mm: 80, lambda: 0.022 }, mu: 40, d: [25, 90, 25], ohen: "F", ohenPozor: true },
+  // K-IZOL-0022: ArmaPET Eco50, návrhová λ 0,036, desky od 50 mm, E; μ v listu chybí → μ 1 (Doplněk S: nejpropustnější, na bezpečné straně).
+  pet: { druh: "insulation", skupina: "izolace", lambda: 0.036, mu: 1, d: [50, 200, 50], ohen: "E" },
   // K-IZOL-0020: hliníková parozábrana, sd 4 000 m, 0,15 mm, B-s1,d0.
   alu: { druh: "barrier", skupina: "zabrana", sdM: 4000, folieMm: 0.15, ohen: "B-s1,d0" },
   // K-IZOL-0019: Isover Vario XtraSafe, statické sd 11,04 m (nález ověřovatele), E. Tloušťku list neuvádí: nejmenší vstup enginu.
   vario: { druh: "barrier", skupina: "zabrana", sdM: 11.04, folieMm: 0.01, ohen: "E" },
-  // K-IZOL-0023: březová překližka, D-s2,d0 od 9 mm; λ a μ karta nemá → zadá uživatel.
-  obklad: { druh: "board", skupina: "ostatni", zadat: "lambdaDifuze", d: [3, 30, 12], ohen: "D-s2,d0" },
+  // K-IZOL-0027: uzavřená vzduchová mezera 10–50 mm (rozsah tabulky), odpor podle tloušťky a směru toku, páru nebrzdí.
+  mezera: { druh: "air", skupina: "ostatni", mezera: true, mu: 1, d: [10, 50, 20] },
+  // K-IZOL-0023: březová překližka, D-s2,d0 od 9 mm; do výpočtu nevstupuje (K-IZOL-0025 nesedí, μ chybí; Doplněk S).
+  obklad: { druh: "board", skupina: "ostatni", mimo: true, d: [3, 30, 12], ohen: "D-s2,d0" },
   vlastni: { druh: "other", skupina: "ostatni", zadat: "lambdaDifuze", d: [1, 200, 20] },
 };
 const ID_MATERIALU = Object.keys(MATERIALY) as MaterialId[];
@@ -109,6 +128,9 @@ interface Stav {
   rhe: number;
   smer: string;
   plocha: number;
+  /** Plocha jednoduchého skla kabiny a zdvojených oken obytné části [m²] (ztrataOken, K-IZOL-0028 a 0029). */
+  okKab: number;
+  okObyt: number;
   vrstvy: Vrstva[];
   osoby: number;
   spanek: number;
@@ -121,7 +143,22 @@ interface Stav {
   suseniH: number;
   vetrak: number;
 }
-type CiselneKlice = "ti" | "rh" | "te" | "rhe" | "plocha" | "osoby" | "spanek" | "aktivni" | "vareni" | "kw" | "sprcha" | "suseniH" | "vetrak";
+type CiselneKlice =
+  | "ti"
+  | "rh"
+  | "te"
+  | "rhe"
+  | "plocha"
+  | "okKab"
+  | "okObyt"
+  | "osoby"
+  | "spanek"
+  | "aktivni"
+  | "vareni"
+  | "kw"
+  | "sprcha"
+  | "suseniH"
+  | "vetrak";
 
 /** Rozsahy ovládacích prvků (uvnitř mezí enginu kondenzace a vlhkostVozu). */
 const R: Record<CiselneKlice, [number, number]> = {
@@ -130,6 +167,8 @@ const R: Record<CiselneKlice, [number, number]> = {
   te: [-30, 40],
   rhe: [30, 100],
   plocha: [1, 60],
+  okKab: [0, 6],
+  okObyt: [0, 6],
   osoby: [1, 12],
   spanek: [0, 24],
   aktivni: [0, 24],
@@ -151,6 +190,8 @@ const ZAKLAD: Stav = {
   rhe: 80,
   smer: "stena",
   plocha: 25,
+  okKab: 0,
+  okObyt: 0,
   vrstvy: [{ k: "z0", m: "kaucuk", d: 19, n: "", l: "", mu: "", sd: "" }],
   osoby: 2,
   spanek: 8,
@@ -199,6 +240,8 @@ function oprav(s: Partial<Stav>): Stav {
     rhe: n("rhe"),
     smer: SMERY.includes(s.smer as SmerToku) ? (s.smer as string) : ZAKLAD.smer,
     plocha: n("plocha"),
+    okKab: n("okKab", 0.5),
+    okObyt: n("okObyt", 0.5),
     vrstvy: opravVrstvy(s.vrstvy),
     osoby: n("osoby"),
     spanek,
@@ -234,22 +277,31 @@ const otisk = (s: Stav) => JSON.stringify({ ...s, vrstvy: s.vrstvy.map(({ k: _k,
 
 // ---------- vrstva → vstup enginu ----------
 
-type Chybi = "lambda" | "difuze" | "sd";
+type Chybi = "lambda" | "difuze";
+interface VstupVrstvy {
+  vrstva: VrstvaSkladby | null;
+  chybi: Chybi[];
+  /** Vrstva do výpočtu nevstupuje (obklad). */
+  mimo: boolean;
+  /** Tepelný odpor vzduchové mezery z enginu [m²·K/W]. */
+  odpor?: number;
+}
 const cisloV = (raw: string, min: number, max: number) => {
   const x = parseDecimal(raw);
   return x !== null && Number.isFinite(x) && x >= min && x <= max ? x : null;
 };
-function doEnginu(v: Vrstva): { vrstva: VrstvaSkladby | null; chybi: Chybi[] } {
+function doEnginu(v: Vrstva, smer: SmerToku): VstupVrstvy {
   const mat = MATERIALY[v.m];
+  if (mat.mimo) return { vrstva: null, chybi: [], mimo: true };
+  if (mat.mezera) {
+    // Doplněk S: mezera jako vrstva s λ = d ÷ R (d v metrech) a μ 1.
+    const odpor = odporMezery(v.d, smer);
+    return { vrstva: { id: v.k, tloustkaMm: v.d, lambda: v.d / 1000 / odpor, mu: 1 }, chybi: [], mimo: false, odpor };
+  }
   const chybi: Chybi[] = [];
-  let lambda = mat.folieMm !== undefined ? FOLIE_LAMBDA : mat.lambda;
+  let lambda = mat.folieMm !== undefined ? FOLIE_LAMBDA : mat.lambdaOd && v.d >= mat.lambdaOd.mm ? mat.lambdaOd.lambda : mat.lambda;
   let mu = mat.mu;
   let sdM = mat.sdM;
-  if (mat.zadat === "sd") {
-    const sd = cisloV(v.sd, 0, 1e5);
-    if (sd === null) chybi.push("sd");
-    else sdM = sd;
-  }
   if (mat.zadat === "lambdaDifuze") {
     const l = cisloV(v.l, 0.01, 400);
     if (l === null) chybi.push("lambda");
@@ -262,11 +314,11 @@ function doEnginu(v: Vrstva): { vrstva: VrstvaSkladby | null; chybi: Chybi[] } {
       mu = m;
     }
   }
-  if (chybi.length || lambda === undefined) return { vrstva: null, chybi };
+  if (chybi.length || lambda === undefined) return { vrstva: null, chybi, mimo: false };
   const vrstva: VrstvaSkladby = { id: v.k, tloustkaMm: mat.folieMm ?? v.d, lambda };
   if (sdM !== undefined) vrstva.sdM = sdM;
   else if (mu !== undefined) vrstva.mu = mu;
-  return { vrstva, chybi };
+  return { vrstva, chybi, mimo: false };
 }
 
 // ---------- formátování (čísla z enginu, jednotky s nezlomitelnou mezerou) ----------
@@ -294,6 +346,8 @@ const FORMAT_STENA: Record<string, (x: number) => string> = {
 const FORMAT_VLHKOST: Record<string, (x: number) => string> = {
   vetrani: (x) => jedn(x, 0, "m³/h"),
   potreba: (x) => jedn(x, 0, "m³/h"),
+  naOsobu: (x) => jedn(x, 0, "m³/h"),
+  osoby: (x) => fmt(x, 0),
   vlhkost: P,
   venku: (x) => jedn(x, 1, "g/m³"),
   cil: (x) => jedn(x, 1, "g/m³"),
@@ -309,6 +363,8 @@ const IKONA_DRUHU = { blok: IconBlock, varovani: IconWarn, ok: IconOk, info: Ico
 /** Bezpečnostní pravidla třídy A (K-IZOL-0014, K-IZOL-0015): v seznamu hned za varováními, se štítem. */
 const BEZPECNOST = new Set(["BEZPECNOSTNI_VETRANI", "PLYN_SPALINY"]);
 const PORADI = { blok: 0, varovani: 1, bezpecnost: 1.5, ok: 2, info: 3 } as const;
+/** Technická hláška pro laika nesrozumitelná: místo seznamu kontrol jde lidsky do Podrobností (revize stavitele S3). */
+const DO_PODROBNOSTI = new Set(["ROSNY_BOD_VE_STENE"]);
 
 // ---------- komponenta ----------
 
@@ -330,21 +386,43 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
   const nazev = (v: Vrstva) => (v.m === "vlastni" && v.n.trim() ? v.n.trim() : t[`iz.m.${v.m}.nazev`] ?? v.m);
 
   // ---- výpočet: jen engine ----
-  const vstupy = s.vrstvy.map(doEnginu);
+  const vstupy = s.vrstvy.map((v) => doEnginu(v, s.smer as SmerToku));
   const prvniChybi = s.vrstvy.findIndex((_, i) => vstupy[i]!.chybi.length > 0);
+  const skladba = vstupy.filter((x) => !x.mimo).map((x) => x.vrstva!);
   const vk =
-    s.vrstvy.length && prvniChybi < 0
+    skladba.length && prvniChybi < 0
       ? kondenzace({
           vnitrniC: s.ti,
           vlhkostProc: s.rh,
           venkovniC: s.te,
           venkovniVlhkostProc: s.rhe,
-          skladba: vstupy.map((x) => x.vrstva!),
+          skladba,
           smer: s.smer as SmerToku,
           plochaM2: s.plocha,
         })
       : null;
   const r = vk && vk.stav === "ok" ? vk : null;
+
+  // Vrstvy mimo výpočet (obklad) engine nezná: řez je kreslí s teplotou sousedního rozhraní (nulový odpor,
+  // na bezpečné straně). `ei[j]` = index rozhraní enginu na vnitřní straně j-té kreslené vrstvy (vrstvy a plech).
+  const tloustky = [...s.vrstvy.map((v) => ({ mm: MATERIALY[v.m].folieMm ?? v.d, mimo: !!MATERIALY[v.m].mimo })), { mm: 0, mimo: false }];
+  const ei = tloustky.reduce<number[]>((a, x) => [...a, a[a.length - 1]! + (x.mimo ? 0 : 1)], [0]);
+  /** Hloubka enginu [mm] (bez vrstev mimo výpočet) → hloubka od vnitřního povrchu skutečné skladby. */
+  const hloubkaSkladby = (mm: number) => {
+    let eng = 0;
+    let kr = 0;
+    for (const x of tloustky) {
+      if (!x.mimo) {
+        if (mm <= eng + x.mm + 1e-9) return kr + Math.max(0, mm - eng);
+        eng += x.mm;
+      }
+      kr += x.mm;
+    }
+    return kr;
+  };
+  const celkemMm = tloustky.reduce((a, x) => a + x.mm, 0);
+  /** Rozhraní enginu → poslední kreslené rozhraní se stejnou teplotou (blíž ke studené vrstvě). */
+  const hraniceKresby = (k: number) => ei.lastIndexOf(k);
   const vv = vlhkostVozu({
     osoby: s.osoby,
     spankuHodin: s.spanek,
@@ -363,9 +441,26 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
   const vl = vv.stav === "ok" ? vv : null;
   const rb = r?.rosnyBodC ?? rosnyBod(s.ti, s.rh);
   const plechC = r ? r.rozhrani[r.rozhrani.length - 1]!.teplotaC : null;
-  const ztrataW = r && r.ztrataW !== null ? r.ztrataW + (vl?.ztrataVetranimW ?? 0) : null;
+
+  // ---- ztráta tepla: stěna (skladba × plocha) + okna (ztrataOken) + doporučené větrání (Doplněk S) ----
+  const rozdilK = s.ti - s.te;
+  const ztrataOkenW = ztrataOken(s.okKab, s.okObyt, rozdilK);
+  const ztrataW =
+    rozdilK > 0 && r && r.ztrataW !== null && vl ? r.ztrataW + ztrataOkenW + vl.ztrataDoporucenymW : null;
+
+  // ---- větrání: doporučené = vyšší z vlhkosti a dýchání (CO₂, 25 m³/h na osobu, K-IZOL-0024) ----
+  const vetrani = vl?.doporuceneVetraniM3h ?? null;
+  const vetraniVars: Record<string, string> = vl
+    ? {
+        dop: jedn(vl.doporuceneVetraniM3h, 0, "m³/h"),
+        co2: jedn(vl.vetraniCo2M3h, 0, "m³/h"),
+        vl: vl.potrebneVetraniM3h !== null ? jedn(vl.potrebneVetraniM3h, 0, "m³/h") : "",
+        naOsobu: jedn(VETRANI_NA_OSOBU_M3H, 0, "m³/h"),
+      }
+    : {};
 
   // ---- stav: stěna (engine kondenzace) a celkem (i větrání) ----
+  const nadMeritkem = !!r?.polozky.some((p) => p.kod === "KONDENZACE_NAD_MERITKEM");
   const stena: { kind: "ok" | "warn" | "block"; klic: string } | null = r
     ? r.souhrn.blok
       ? { kind: "block", klic: "block" }
@@ -374,26 +469,55 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
         : { kind: "ok", klic: r.kondenzace.length ? "okMalo" : "ok" }
     : null;
   const vetraniMalo = !!vl?.polozky.some((p) => p.kod === "VETRANI_MALO");
+  const co2Malo = !!vl?.polozky.some((p) => p.kod === "VETRANI_CO2_MALO");
+  const jenMimo = s.vrstvy.length > 0 && !skladba.length && prvniChybi < 0;
   const celkem: { kind: "ok" | "warn" | "block"; klic: string } = !stena
-    ? { kind: "warn", klic: !s.vrstvy.length ? "prazdna" : prvniChybi >= 0 ? "chybi" : "chyba" }
-    : stena.kind === "ok" && vetraniMalo
-      ? { kind: "warn", klic: "vetrani" }
-      : stena;
-  const chybiText = (c: Chybi[]) => c.map((x) => t[x === "lambda" ? "iz.chybiLambda" : x === "difuze" ? "iz.chybiDifuze" : "iz.chybiSd"]).join(t["iz.a"]);
-  const souhrn = fill(t[`iz.souhrn.${celkem.klic}`], prvniChybi >= 0 ? { n: nazev(s.vrstvy[prvniChybi]!), co: chybiText(vstupy[prvniChybi]!.chybi) } : {});
+    ? { kind: "warn", klic: !s.vrstvy.length ? "prazdna" : jenMimo ? "jenMimo" : prvniChybi >= 0 ? "chybi" : "chyba" }
+    : stena.kind === "ok" && co2Malo
+      ? { kind: "warn", klic: "vetraniCo2" }
+      : stena.kind === "ok" && vetraniMalo
+        ? { kind: "warn", klic: "vetrani" }
+        : stena;
+  const chybiText = (c: Chybi[]) => c.map((x) => t[x === "lambda" ? "iz.chybiLambda" : "iz.chybiDifuze"]).join(t["iz.a"]);
+  const souhrn = fill(t[`iz.souhrn.${celkem.klic}`], {
+    ...vetraniVars,
+    ...(prvniChybi >= 0 ? { n: nazev(s.vrstvy[prvniChybi]!), co: chybiText(vstupy[prvniChybi]!.chybi) } : {}),
+  });
   const slovo = t[`iz.stav.${celkem.klic}`] ?? "";
 
   // ---- kontroly z obou enginů ----
-  const zakladniVars = { ti: C(s.ti), te: C(s.te), cil: P(s.rh) };
+  // „Stačí“ (jen vlhkost) nesmí zaznít, když větrák nestačí na dýchání (revize stavitele B2).
+  const zakladniVars = { ti: C(s.ti), te: C(s.te), cil: P(s.rh), ...vetraniVars };
   const kontroly = [
-    ...(r?.polozky ?? []).map((p) => ({ kod: p.kod, druh: p.druh, text: fill(t[`iz.k.${p.kod}`], hodnoty(p.hodnoty, FORMAT_STENA)) })),
-    ...(vl?.polozky ?? []).map((p) => ({ kod: p.kod, druh: p.druh, text: fill(t[`iz.k.${p.kod}`], { ...zakladniVars, ...hodnoty(p.hodnoty, FORMAT_VLHKOST) }) })),
+    ...(r?.polozky ?? [])
+      .filter((p) => !DO_PODROBNOSTI.has(p.kod))
+      .map((p) => ({ kod: p.kod, druh: p.druh, text: fill(t[`iz.k.${p.kod}`], hodnoty(p.hodnoty, FORMAT_STENA)) })),
+    ...(vl?.polozky ?? [])
+      .filter((p) => !(p.kod === "VETRANI_STACI" && co2Malo))
+      .map((p) => ({ kod: p.kod, druh: p.druh, text: fill(t[`iz.k.${p.kod}`], { ...zakladniVars, ...hodnoty(p.hodnoty, FORMAT_VLHKOST) }) })),
   ]
     .map((k) => ({ ...k, poradi: BEZPECNOST.has(k.kod) ? PORADI.bezpecnost : PORADI[k.druh] }))
     .sort((a, b) => a.poradi - b.poradi);
 
-  // ---- cesta Stavby: ztráta a větrání pro další kroky ----
-  useUlozDoCesty({ ztrataW: ztrataW ?? undefined, vetraniM3h: vl?.potrebneVetraniM3h ?? undefined }, aktivni);
+  // ---- podrobnosti: přesná čísla metody pro budovy a rosný bod ve stěně (revize stavitele S2, S3) ----
+  const kondenzat = r?.polozky.find((p) => p.kod === "KONDENZACE_NAD_MERITKEM" || p.kod === "KONDENZACE_POD_MERITKEM");
+  const rosnyVeStene = r?.polozky.find((p) => p.kod === "ROSNY_BOD_VE_STENE");
+  const podrobnosti = [
+    ...(rosnyVeStene?.hodnoty
+      ? [
+          fill(t["iz.pod.rosny"], {
+            ...hodnoty(rosnyVeStene.hodnoty, FORMAT_STENA),
+            hloubka: FORMAT_STENA.hloubka!(hloubkaSkladby(rosnyVeStene.hodnoty.hloubka!)),
+          }),
+        ]
+      : []),
+    ...(kondenzat?.hodnoty && vl
+      ? [fill(t["iz.pod.kondenzat"], { ...hodnoty(kondenzat.hodnoty, FORMAT_STENA), den: jedn(vl.produkceDenG, 0, "g") })]
+      : []),
+  ];
+
+  // ---- cesta Stavby: ztráta a doporučené větrání pro další kroky ----
+  useUlozDoCesty({ ztrataW: ztrataW ?? undefined, vetraniM3h: vetrani ?? undefined }, aktivni);
 
   // ---- příklady ----
   const aktivniPriklad = priklady.find((p) => otisk(zPrikladu(p)) === otisk(s)) ?? null;
@@ -413,7 +537,7 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
     const v = prazdnaVrstva(m);
     nastavVrstvy([v, ...s.vrstvy]);
     setOdebrana(null);
-    if (MATERIALY[m].zadat) setOtevrena(v.k);
+    if (MATERIALY[m].zadat || MATERIALY[m].mimo) setOtevrena(v.k);
     const zprava = fill(t["iz.pridano"], { n: t[`iz.m.${m}.nazev`] ?? m });
     setPridanoText(zprava);
   };
@@ -450,6 +574,11 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
     setOtevrena(v.k);
     setFokus({ k: v.k, co: "pole" });
   };
+  /** Odkaz na slovníček otevře sbalený oddíl (kotva sama `details` neotevře). */
+  const otevriSlovnicek = () => {
+    const det = document.querySelector<HTMLDetailsElement>("#iz-slovnicek details");
+    if (det) det.open = true;
+  };
 
   // Fokus po posunu (tlačítko Výš / Níž zůstane pod prstem) a po „Doplnit“ (první prázdné pole).
   useEffect(() => {
@@ -470,9 +599,11 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
     const v = s.vrstvy[i]!;
     const mat = MATERIALY[v.m];
     const e = vstupy[i]!;
+    if (e.mimo) return `${jedn(v.d, 0, "mm")} · ${t["iz.mimoMeta"]}`;
     if (!e.vrstva) return fill(t["iz.chybiMeta"], { co: chybiText(e.chybi) });
     const casti = [mat.folieMm !== undefined ? t["iz.folie"] : jedn(v.d, 0, "mm")];
-    if (mat.folieMm === undefined) casti.push(`λ${NBSP}${fmt(e.vrstva.lambda, 3)}`);
+    if (e.odpor !== undefined) casti.push(`R${NBSP}${jedn(e.odpor, 2, "m²·K/W")}`);
+    else if (mat.folieMm === undefined) casti.push(`λ${NBSP}${fmt(e.vrstva.lambda, 3)}`);
     if (e.vrstva.sdM !== undefined) casti.push(`sd${NBSP}${jedn(e.vrstva.sdM, des(e.vrstva.sdM), "m")}`);
     else if (e.vrstva.mu !== undefined) casti.push(`μ${NBSP}${fmt(e.vrstva.mu, 0)}`);
     return casti.join(" · ");
@@ -481,11 +612,12 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
     const mat = MATERIALY[m];
     const casti = [t[`iz.m.${m}.produkt`] ?? ""];
     if (mat.zadat === "lambdaDifuze") casti.push(t["iz.lambdaZadate"]!);
+    else if (mat.mimo) casti.push(t["iz.mimoMeta"]!);
+    else if (mat.mezera) casti.push(t["iz.rPodleTloustky"]!);
     else {
       if (mat.lambda !== undefined) casti.push(`λ${NBSP}${fmt(mat.lambda, 3)}`);
       if (mat.sdM !== undefined) casti.push(`sd${NBSP}${jedn(mat.sdM, des(mat.sdM), "m")}`);
       else if (mat.mu !== undefined) casti.push(`μ${NBSP}${fmt(mat.mu, 0)}`);
-      else casti.push(t["iz.sdZadate"]!);
     }
     if (mat.ohen) casti.push(fill(t["iz.ohenDetail"], { t: mat.ohen }));
     return casti.filter(Boolean).join(" · ");
@@ -517,18 +649,27 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
     ...s.vrstvy.map((v) => ({
       id: v.k,
       label: nazev(v),
-      detailText: MATERIALY[v.m].folieMm !== undefined ? t["iz.folie"] : jedn(v.d, 0, "mm"),
+      detailText:
+        MATERIALY[v.m].folieMm !== undefined
+          ? t["iz.folie"]
+          : MATERIALY[v.m].mimo
+            ? fill(t["iz.mimoKresba"], { mm: jedn(v.d, 0, "mm") })
+            : jedn(v.d, 0, "mm"),
       thicknessMm: MATERIALY[v.m].folieMm ?? v.d,
       kind: MATERIALY[v.m].druh,
     })),
     { id: "plech", label: t["iz.plechNazev"]!, thicknessMm: 0, kind: "metal" as const },
   ];
-  const zonaKlic = !stena ? "" : stena.kind !== "ok" ? "" : r!.kondenzace.length ? "Malo" : "Riziko";
+  // Kapka a šrafa jen při kondenzaci nad měřítkem; pod měřítkem a bez kondenzace pásmo neutrálně (revize stavitele S3).
+  const zonaKlic = nadMeritkem ? "" : r?.kondenzace.length ? "Malo" : "Riziko";
+  const teplotyKresby = r ? ei.map((e) => r.rozhrani[e]!.teplotaC) : [];
+  const zonaKresby = r?.zonaPodRosnymBodemMm ? { from: hloubkaSkladby(r.zonaPodRosnymBodemMm.od), to: celkemMm } : null;
+  const mokro = nadMeritkem && r ? r.kondenzace.map((k) => hraniceKresby(k.rozhrani)).filter((j) => j >= 0) : [];
 
   // ---- souhrny oddílů ----
   const pocetVrstev = tvar(s.vrstvy.length, t, "iz.vrstva1", "iz.vrstvy24", "iz.vrstev");
   const souhrnSkladby = r
-    ? fill(t["iz.skladbaSouhrn"], { n: pocetVrstev, mm: jedn(r.rozhrani[r.rozhrani.length - 1]!.hloubkaMm, 0, "mm"), u: fmt(r.u, 2) })
+    ? fill(t["iz.skladbaSouhrn"], { n: pocetVrstev, mm: jedn(celkemMm, 0, "mm"), u: fmt(r.u, 2) })
     : fill(t["iz.skladbaSouhrnBez"], { n: pocetVrstev });
   const osobyText = tvar(s.osoby, t, "iz.osoba1", "iz.osoby24", "iz.osob");
 
@@ -592,9 +733,6 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
                 hint={v.m === "kaucuk" ? t["iz.kaucukHint"] : fill(t["iz.tloustkaHint"], { od: fmt(mat.d[0], 0), do: jedn(mat.d[1], 0, "mm") })}
               />
             ) : null}
-            {mat.zadat === "sd" ? (
-              <Cislo label={t["iz.sd"]} unit="m" value={v.sd} onChange={(sd) => zmenVrstvu(v.k, { sd })} min={0} max={1e5} chyba={chyba} hint={t["iz.sdPovinne"]} />
-            ) : null}
             {mat.zadat === "lambdaDifuze" ? (
               <>
                 <p className="cx-hint">{t["iz.vlastniHint"]}</p>
@@ -605,12 +743,15 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
                 </div>
               </>
             ) : null}
-            {r ? (
+            {e.mimo ? (
+              <p className="iz-editor__teplota">{t["iz.mimoText"]}</p>
+            ) : r ? (
               <p className="iz-editor__teplota">
-                {fill(t["iz.vrstvaTeplota"], { a: C(r.rozhrani[i]!.teplotaC), b: C(r.rozhrani[i + 1]!.teplotaC) })}
+                {fill(t["iz.vrstvaTeplota"], { a: C(r.rozhrani[ei[i]!]!.teplotaC), b: C(r.rozhrani[ei[i]! + 1]!.teplotaC) })}
               </p>
             ) : null}
             {t[`iz.m.${v.m}.tip`] ? <p>{t[`iz.m.${v.m}.tip`]}</p> : null}
+            {v.m === "kaucuk" && r ? <p className="iz-editor__zaver">{t[nadMeritkem ? "iz.kaucukZaver.nad" : "iz.kaucukZaver.ok"]}</p> : null}
             {t[`iz.m.${v.m}.zdroj`] ? <p className="cx-hint">{t[`iz.m.${v.m}.zdroj`]}</p> : null}
           </div>
         </ItemRow>
@@ -630,7 +771,17 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
   ) : null;
 
   const dash = t["iz.pomlcka"]!;
-  const vetrani = vl?.potrebneVetraniM3h ?? null;
+  const vetraniNote = vl ? fill(t[vl.potrebneVetraniM3h !== null ? "iz.vetraniNote" : "iz.vetraniNoteVenku"], vetraniVars) : undefined;
+  const ztrataNote =
+    rozdilK <= 0
+      ? t["iz.ztrataTeplo"]
+      : r && r.ztrataW !== null && vl
+        ? fill(t["iz.ztrataNote"], {
+            p: jedn(r.ztrataW, 0, "W"),
+            o: jedn(ztrataOkenW, 0, "W"),
+            v: jedn(vl.ztrataDoporucenymW, 0, "W"),
+          })
+        : undefined;
 
   return (
     <div className="iz" id="iz">
@@ -656,12 +807,7 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
               label: t["iz.ztrata"],
               value: ztrataW !== null ? fmt(ztrataW, 0) : dash,
               unit: ztrataW !== null ? "W" : undefined,
-              note:
-                r && r.ztrataW !== null
-                  ? vl?.ztrataVetranimW != null
-                    ? fill(t["iz.ztrataNote"], { p: jedn(r.ztrataW, 0, "W"), v: jedn(vl.ztrataVetranimW, 0, "W") })
-                    : t["iz.ztrataNoteBez"]
-                  : undefined,
+              note: ztrataNote,
             },
             {
               label: t["iz.vlhkost"],
@@ -673,7 +819,7 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
               label: t["iz.vetrani"],
               value: vetrani !== null ? fmt(vetrani, 0) : dash,
               unit: vetrani !== null ? "m³/h" : undefined,
-              note: vetrani !== null ? fill(t["iz.vetraniNote"], { rh: P(s.rh) }) : t["iz.vetraniNeni"],
+              note: vetraniNote,
             },
           ]}
           status={{ kind: celkem.kind, word: slovo }}
@@ -690,16 +836,18 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
               rb: C(rb),
               povrch: C(r.teplotaPovrchuC),
               plech: C(plechC),
-              zona: r.zonaPodRosnymBodemMm ? fill(t["iz.zonaVeta"], { od: FORMAT_STENA.hloubka!(r.zonaPodRosnymBodemMm.od) }) : t["iz.zonaNeni"]!,
+              zona: zonaKresby
+                ? fill(t[nadMeritkem ? "iz.zonaVeta" : "iz.zonaVetaSucho"], { od: FORMAT_STENA.hloubka!(zonaKresby.from) })
+                : t["iz.zonaNeni"]!,
             })}
             layers={kresba}
-            boundaryTempsC={r.rozhrani.map((z) => z.teplotaC)}
+            boundaryTempsC={teplotyKresby}
             insideC={s.ti}
             outsideC={s.te}
             dewPointC={rb}
-            zoneMm={r.zonaPodRosnymBodemMm ? { from: r.zonaPodRosnymBodemMm.od, to: r.zonaPodRosnymBodemMm.do } : null}
-            zoneKind={stena.kind === "ok" ? "risk" : "condensation"}
-            wetBoundaries={r.kondenzace.map((k) => k.rozhrani)}
+            zoneMm={zonaKresby}
+            zoneKind={nadMeritkem ? "condensation" : "risk"}
+            wetBoundaries={mokro}
             readouts={[
               { label: t["iz.uvnitr"]!, valueText: C(s.ti) },
               { label: t["iz.povrch"]!, valueText: C(r.teplotaPovrchuC) },
@@ -732,7 +880,12 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
           <h2 id="iz-h-zadani">{t["iz.h.zadani"]}</h2>
           <div id="iz-skladba">
             <FoldSection title={t["iz.h.skladba"]} summary={souhrnSkladby} defaultOpen openWide>
-              <p className="cx-hint">{t["iz.skladbaHint"]}</p>
+              <p className="cx-hint">
+                {t["iz.skladbaHint"]}{" "}
+                <a href="#iz-slovnicek" onClick={otevriSlovnicek}>
+                  {t["iz.naSlovnicek"]}
+                </a>
+              </p>
               <ol className="iz-vrstvy" aria-label={t["iz.vrstvyLegenda"]}>
                 {s.vrstvy.map((v, i) => (
                   <Fragment key={v.k}>
@@ -794,7 +947,16 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
             </div>
           </FoldSection>
 
-          <FoldSection title={t["iz.h.plocha"]} summary={fill(t["iz.plochaSouhrn"], { kde: t[`iz.smer.${s.smer}`]!, m2: jedn(s.plocha, 0, "m²") })} openWide>
+          <FoldSection
+            title={t["iz.h.plocha"]}
+            summary={fill(t["iz.plochaSouhrn"], {
+              kde: t[`iz.smer.${s.smer}`]!,
+              m2: jedn(s.plocha, 0, "m²"),
+              kab: jedn(s.okKab, 1, "m²"),
+              obyt: jedn(s.okObyt, 1, "m²"),
+            })}
+            openWide
+          >
             <SegmentedControl
               legend={t["iz.smer"]}
               value={s.smer as SmerToku}
@@ -802,6 +964,11 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
               options={SMERY.map((x) => ({ value: x, label: t[`iz.smer.${x}`], sub: t[`iz.smer.${x}Sub`] }))}
             />
             {posuvnik("plocha", t["iz.plocha"]!, "m²", 1, t["iz.plochaHint"])}
+            <div className="iz-mrizka">
+              {posuvnik("okKab", t["iz.okKab"]!, "m²", 0.5, t["iz.okKabHint"])}
+              {posuvnik("okObyt", t["iz.okObyt"]!, "m²", 0.5, t["iz.okObytHint"])}
+            </div>
+            <p className="cx-hint">{t["iz.ztrataChybi"]}</p>
           </FoldSection>
 
           <FoldSection
@@ -888,6 +1055,15 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
               );
             })}
           </ul>
+          {podrobnosti.length ? (
+            <FoldSection title={t["iz.h.podrobnosti"]} summary={t["iz.podrobnostiSouhrn"]}>
+              <div className="iz-proc">
+                {podrobnosti.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </FoldSection>
+          ) : null}
           {lekce.length ? (
             <p className="cx-hint">
               {t["iz.lekce"]}{" "}
@@ -922,6 +1098,20 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
               {[1, 2, 3, 4].map((n) => (t[`iz.proc${n}`] ? <p key={n}>{t[`iz.proc${n}`]}</p> : null))}
             </div>
           </FoldSection>
+          <div id="iz-slovnicek">
+            <FoldSection title={t["iz.h.slovnicek"]} summary={t["iz.slovnicekSouhrn"]}>
+              <dl className="iz-slovnik">
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((n) =>
+                  t[`iz.sl${n}.pojem`] ? (
+                    <div key={n}>
+                      <dt>{t[`iz.sl${n}.pojem`]}</dt>
+                      <dd>{t[`iz.sl${n}.vyklad`]}</dd>
+                    </div>
+                  ) : null,
+                )}
+              </dl>
+            </FoldSection>
+          </div>
         </section>
 
         <section className="iz-predat" aria-labelledby="iz-h-predat">
@@ -931,15 +1121,32 @@ export function KalkIzolace({ t, priklady, lekce = [] }: { t: Texts; priklady: P
               <IconHeaterDiesel className="cx-icon iz-predat__ikona" />
               <div>
                 <h3>{t["iz.doTopeni"]}</h3>
-                <p>{ztrataW !== null ? fill(t["iz.doTopeniText"], { w: jedn(ztrataW, 0, "W"), ti: C(s.ti), te: C(s.te) }) : souhrn}</p>
-                <p className="cx-hint">{t["iz.doTopeniPozn"]}</p>
+                <p>
+                  {ztrataW !== null
+                    ? fill(t["iz.doTopeniText"], { w: jedn(ztrataW, 0, "W"), ti: C(s.ti), te: C(s.te) })
+                    : rozdilK <= 0
+                      ? t["iz.doTopeniTeplo"]
+                      : souhrn}
+                </p>
+                <p>{t["iz.doTopeniRezerva"]}</p>
+                <p className="cx-hint">
+                  {t["iz.doTopeniPozn"]} <a href="/cs/otazky/#topeni-vybiji">{t["iz.doTopeniOtazka"]}</a>
+                </p>
+                <Button variant="secondary" href="/cs/kalkulacka-spotrebicu/" icon={<IconHeaterDiesel className="cx-icon" />}>
+                  {t["iz.naTopeniSpotrebice"]}
+                </Button>
               </div>
             </li>
             <li className="iz-predat__polozka">
               <IconFan className="cx-icon iz-predat__ikona" />
               <div>
                 <h3>{t["iz.doSob"]}</h3>
-                <p>{vetrani !== null ? fill(t["iz.doSobText"], { m3h: jedn(vetrani, 0, "m³/h") }) : t["iz.doSobNeni"]}</p>
+                <p>
+                  {vl
+                    ? fill(t[vl.potrebneVetraniM3h !== null ? "iz.doSobText" : "iz.doSobTextVenku"], vetraniVars)
+                    : t["iz.doSobNeni"]}
+                </p>
+                <p>{t["iz.vetraniTrvale"]}</p>
                 <Button variant="secondary" href="/cs/kalkulacka-spotrebicu/" icon={<IconFan className="cx-icon" />}>
                   {t["iz.naSpotrebice"]}
                 </Button>

@@ -23,13 +23,23 @@ Hadice a všechno, co se dotýká pitné vody, má být určené pro pitnou vod
 - Koncovky před připojením očistěte, hadici skladujte suchou a ne na zemi.
 - Před plněním nechte vodu z kohoutku chvíli odtéct, ať neplníte tu, která stála v potrubí.
 
-Jestli vodu z nádrže pít, ověřené zdroje jednoznačně neříkají. Záleží na tom, odkud voda je a jak čistý je okruh. Jak ho udržet čistý, popisuje příručka [Čištění a dezinfekce vody](/cs/lekce/cisteni-a-dezinfekce-vody/).
+A smíte vodu z nádrže pít? Jen když jsou nádrž i rozvod čisté, pravidelně je dezinfikujete a plníte je pitnou vodou. Jinak pijte vodu z lahví, nebo vodu z nádrže pusťte přes filtr na pitnou vodu. Jak okruh udržet čistý, popisuje příručka [Čištění a dezinfekce vody](/cs/lekce/cisteni-a-dezinfekce-vody/).
 
 ## Čerpadlo
 
 Tlakové čerpadlo má tlakový spínač: když otevřete kohoutek, tlak v rozvodu klesne a čerpadlo se rozběhne. Ponorné čerpadlo leží přímo v nádrži nebo kanystru. Jeden výrobce u svého tlakového čerpadla uvádí průtok 7 l/min, vypnutí při 1,4 nebo 2,0 bar a odběr nejvýš 3,5, respektive 3,7 A. Silnější model s průtokem 10 l/min bere nejvýš 4,6 A. Skutečný průtok u kohoutku bývá nižší než katalogový.
 
 Pojistka chrání kabel. U čerpadla ji volte podle jeho proudu a návodu výrobce, ale nikdy vyšší, než snese kabel. Proud berte ze štítku vašeho modelu, ne z příkladu výše. Kabel a pojistku spočítá [kalkulačka průřezu](/cs/kalkulacka-prurezu/).
+
+## Když vodu stavíte
+
+Pár věcí, které se po dostavbě špatně předělávají:
+
+- **Sítko před čerpadlem.** Mezi nádrž a čerpadlo dejte sítko nebo filtr, ať do čerpadla nejde písek a nečistoty z nádrže. Jaké, najdete v návodu čerpadla.
+- **Odvzdušnění a přepad ven.** Při plnění musí mít vzduch z nádrže kudy uniknout a přebytečná voda kudy odtéct. Přepad veďte ven z vozu, ne do skříně ani do dutiny pod podlahou.
+- **Hrdlo, které nespletete s naftou.** Plnicí hrdlo na vodu ať je na první pohled jiné než hrdlo nafty: jiné víčko, barva a nápis, nejlépe i jiné místo na voze.
+- **Pro zimu nádrž uvnitř.** Když jezdíte i v mrazu, dejte nádrž do vytápěného prostoru, ne pod podlahu.
+- **Trubky ne po vnější stěně.** Rozvod veďte vnitřkem vozu, kam dosáhne topení. U studeného plechu zamrzne jako první.
 
 ## Kolik vody spotřebujete
 

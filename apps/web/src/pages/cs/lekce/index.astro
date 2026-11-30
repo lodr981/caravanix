@@ -1,0 +1,38 @@
+---
+// Přehled všech příruček (revize stavitele N14: /cs/lekce/ vracelo 404).
+import Zaklad from "../../../layouts/Zaklad.astro";
+import { getCollection } from "astro:content";
+import t from "../../../../../../content/cs/lekce.json";
+
+const lekce = (await getCollection("lekceCs")).sort((a, b) => a.data.poradi - b.data.poradi);
+const k = t as Record<string, string>;
+---
+
+<Zaklad title={k["prehled.title"]!} description={k["prehled.description"]} noindex>
+  <section class="cx-wrap prehled-lekci">
+    <h1>{k["prehled.h1"]}</h1>
+    {
+      (["stavba", "elektrina"] as const).map((tema) => (
+        <>
+          <h2>{k[`prehled.${tema}`]}</h2>
+          <ul class="cx-linklist">
+            {lekce
+              .filter((l) => l.data.tema === tema)
+              .map((l) => (
+                <li>
+                  <a class="cx-linklist__link" href={`/cs/lekce/${l.id}/`}>{l.data.titulek}</a>
+                  <p class="cx-linklist__text">{l.data.zasada}</p>
+                </li>
+              ))}
+          </ul>
+        </>
+      ))
+    }
+  </section>
+</Zaklad>
+
+<style>
+  .prehled-lekci {
+    padding-block: 1.5rem 4rem;
+  }
+</style>

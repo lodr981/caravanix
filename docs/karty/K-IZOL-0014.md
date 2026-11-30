@@ -3,7 +3,7 @@ id: K-IZOL-0014
 trida: A
 stav: overeno
 plati-pro-zeme: [vse]
-tvrzeni: "Otvory bezpečnostního (nuceného) větrání v obytném vozidle se nikdy neucpávají, nezalepují ani nezakrývají izolací, nábytkem ani zimními krytkami, protože hrozí otrava a udušení."
+tvrzeni: "Trvalé (bezpečnostní) větrací otvory v obytném vozidle se nikdy neucpávají, nezalepují ani nezakrývají izolací, nábytkem ani zimními krytkami, protože hrozí otrava a udušení."
 hodnota: null
 jednotka: null
 rozsah: null
@@ -12,7 +12,7 @@ zdroje:
   - typ: clanek
     nazev: "test.de (Stiftung Warentest), Feuchtigkeit in Wohnmobil und Wohnwagen: 11 Tipps, 29. 1. 2025"
     url: "https://www.test.de/Feuchtigkeit-in-Wohnmobil-und-Wohnwagen-11-Tipps-fuer-weniger-Naesse-im-Camper-6190933-0/"
-    misto: "Tip 2 Lüften: u Zwangsentlüftung musí otvory zůstat volné; tip 10: odvlhčovač se nehodí při nucené ventilaci"
+    misto: "Tip 2 Lüften: u Zwangsentlüftung musí otvory zůstat volné; tip 10: odvlhčovač se nehodí při trvalém (bezpečnostním) větrání"
     datum-overeni: 2026-11-30
   - typ: clanek
     nazev: "promobil, Heizen & Lüften im Camper: Warm beim Wintercamping"

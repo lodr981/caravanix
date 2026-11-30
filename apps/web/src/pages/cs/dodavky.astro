@@ -1,23 +1,45 @@
 ---
 // Katalog dodávek 2006–2026 (Radek 30. 11. 2026: „motorizace, co rozhodně nedoporučit, servisní intervaly, oleje,
 // rozvody, na co bacha, vyvrátit mýty“). Data: packages/data/src/dodavky.json (rešerše + ověření, docs/obsah/dodavky/).
-// Statická stránka: rozbalovací karty motorů bez JavaScriptu, filtr značek je malý skript nad hotovým HTML.
+// Úpravy podle revize stavitele a laiků 30. 11. 2026: oddíl „Jak vybírat“, slovníček, „nezjištěno“ místo nul,
+// „Nedoporučujeme“ jen u doloženého zákazu, svolávací akce jako „Ověřte podle VIN“, cesta model → motor.
+// Statická stránka: rozbalovací karty motorů bez JavaScriptu, filtr značek a modelu je malý skript nad hotovým HTML.
 import Zaklad from "../../layouts/Zaklad.astro";
 import Cesta from "../../components/cesta/Cesta.astro";
 import { Notice } from "@caravanix/ui";
-import { dodavky, type MotorDodavky, type ZdrojDodavky } from "@caravanix/data";
+import { dodavky, type ModelDodavky, type MotorDodavky, type ZdrojDodavky } from "@caravanix/data";
 import t from "../../../../../content/cs/dodavky.json";
+import { odkazyHtml } from "../../lib/odkazy.ts";
 
-const NBSP = " ";
+const T = t as unknown as Record<string, string>;
+const NBSP = " ";
 const cislo = (n: number) => n.toLocaleString("cs-CZ").replace(/\s/g, NBSP);
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
-const roky = (od: number, d: number | null) => (d ? fill(t.rocniky, { od, do: d }) : fill(t.rocnikyDosud, { od }));
+// Česká typografie pro texty z dat (docs/profily/cs.md): nezlomitelná mezera za jednopísmennými slovy,
+// v tisících (10 800) a mezi číslem a jednotkou (180 000 km, 19 l, 45,4 %).
+const typo = (s: string) =>
+  s
+    .replace(/(?<=^|[\s(„])([vkszouaiVKSZOUAI]) /g, `$1${NBSP}`)
+    .replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NBSP}`)
+    .replace(/(\d) (?=(?:km|kW|cm³|l|k|h|€|%|let|roky|měsíc\p{L}*|minut|vozů|vozidel|ot\.)(?![\p{L}\d]))/gu, `$1${NBSP}`);
+// Nula v datech = nezjištěno (docs/obsah/dodavky/SABLONA.md); „do“ prázdné u známého začátku = dosud ve výrobě.
+const roky = (od: number, d: number | null) => {
+  if (!od) return d ? fill(t.rocnikyDo, { do: d }) : t.rokNezjisten;
+  return d ? fill(t.rocniky, { od, do: d }) : fill(t.rocnikyDosud, { od });
+};
 const motorPodleId = new Map(dodavky.motory.map((m) => [m.id, m]));
+const nazevModelu = (m: ModelDodavky) => `${m.znacka} ${m.model} ${m.generace.split(" (")[0]}`;
 // Značky pro filtr (první slovo názvu značky; dvojznačky jako „Citroën / Peugeot“ patří do obou).
-const znacky = [...new Set(dodavky.modely.flatMap((m) => m.znacka.split("/").map((z) => z.trim())))];
-const znackyModelu = (z: string) => z.split("/").map((x) => x.trim()).join("|");
+const rozdelZnacky = (z: string) => z.split("/").map((x) => x.trim());
+const znacky = [...new Set(dodavky.modely.flatMap((m) => rozdelZnacky(m.znacka)))];
+const modelyMotoru = (id: string) => dodavky.modely.filter((m) => m.motory.includes(id));
 // Motor patří ke značkám všech modelů, ve kterých je.
-const znackyMotoru = (id: string) => [...new Set(dodavky.modely.filter((m) => m.motory.includes(id)).flatMap((m) => m.znacka.split("/").map((z) => z.trim())))].join("|");
+const znackyMotoru = (id: string) => [...new Set(modelyMotoru(id).flatMap((m) => rozdelZnacky(m.znacka)))].join("|");
+// Krátký název motoru u modelu; když mají dva motory modelu stejný krátký název (2.1 CDI), ukáže se celý (s kódem).
+const kratky = (id: string) => motorPodleId.get(id)?.nazev.split(" (")[0] ?? id;
+const stitekMotoru = (m: ModelDodavky, id: string) =>
+  m.motory.filter((x) => kratky(x) === kratky(id)).length > 1 ? (motorPodleId.get(id)?.nazev ?? id) : kratky(id);
+const typRozvodu = (typ: string) => (typ ? (T[`rozvod.${typ}`] ?? typ) : t["rozvod.nezjisten"]);
 const rozvod = (m: MotorDodavky) => {
   const r = m.rozvod;
   if (r.vymenaKm && r.vymenaLet) return fill(t["rozvod.vymena"], { km: cislo(r.vymenaKm), let: r.vymenaLet });
@@ -25,31 +47,93 @@ const rozvod = (m: MotorDodavky) => {
   if (r.vymenaLet) return fill(t["rozvod.vymenaLet"], { let: r.vymenaLet });
   return t["rozvod.bez"];
 };
-const typRozvodu = (typ: string) => (t as Record<string, string>)[`rozvod.${typ}`] ?? typ;
+const intervalOleje = (o: MotorDodavky["olej"]) => {
+  if (o.intervalKm && o.intervalMesicu) return fill(t["olej.intervalHodnota"], { km: cislo(o.intervalKm), mes: o.intervalMesicu });
+  if (o.intervalKm) return fill(t["olej.intervalKm"], { km: cislo(o.intervalKm) });
+  if (o.intervalMesicu) return fill(t["olej.intervalMes"], { mes: o.intervalMesicu });
+  return "";
+};
+/** Řádky údajů: známé ukázat, neznámé shrnout do jedné věty „Nezjištěno: …“ (kratší karta na telefonu). */
+const udaje = (radky: [string, string][]) => ({ zname: radky.filter(([, v]) => v), nezname: radky.filter(([, v]) => !v).map(([k]) => k.toLowerCase()) });
+const udajeMotoru = (m: MotorDodavky) =>
+  udaje([
+    [t.kod, m.kod],
+    [t.objem, m.objemCm3 ? `${cislo(m.objemCm3)}${NBSP}cm³` : ""],
+    [t.vykony, m.vykonyKw.map((k) => `${cislo(k)}${NBSP}kW`).join(", ")],
+    [t.euro, m.euro.map((e) => `Euro${NBSP}${e}`).join(", ")],
+  ]);
+const udajeOleje = (m: MotorDodavky) =>
+  udaje([
+    [t["olej.spec"], m.olej.specifikace.join(", ")],
+    [t["olej.viskozita"], m.olej.viskozita],
+    [t["olej.objem"], m.olej.objemL ? `${String(m.olej.objemL).replace(".", ",")}${NBSP}l` : ""],
+    [t["olej.interval"], intervalOleje(m.olej)],
+  ]);
+// Svolávací akce poznáme z textu položky „Na co si dát pozor“ (data drží šablonu, nové pole nepřidáváme).
+const jeSvolavaci = (text: string) => /svolávací akc|svolání/i.test(text);
 const vsechnyZdroje = (m: MotorDodavky): ZdrojDodavky[] => {
   const z = [...m.rozvod.zdroje, ...m.olej.zdroje, ...m.pozor.flatMap((p) => p.zdroje), ...(m.nedoporucit?.zdroje ?? []), ...m.myty.flatMap((x) => x.zdroje)];
   const videno = new Set<string>();
   return z.filter((x) => x.url && !videno.has(x.url) && videno.add(x.url));
 };
-const sila = (s: string) => (t as Record<string, string>)[`sila.${s}`] ?? s;
+const sila = (s: string) => T[`sila.${s}`] ?? s;
 const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g, NBSP);
+const tu = Astro.url.pathname;
+// Model bez motorů i bez poznámky by byl prázdná karta: skrýt, dokud nemá obsah.
+const modely = dodavky.modely.filter((m) => m.motory.length > 0 || m.poznamka);
 ---
 
 <Zaklad title={t.title} description={t.description} noindex>
   <div class="cx-wrap dod">
     <Cesta pozice="nahore" cesta="stavba" />
     <h1>{t.h1}</h1>
-    <p class="cx-lead cx-muted">{t.lead}</p>
-    <Notice kind="warn" word={t.upozorneniSlovo}>{t.upozorneni}</Notice>
+    <p class="cx-lead cx-muted">{typo(t.lead)}</p>
+    <Notice kind="warn" word={t.upozorneniSlovo}>{typo(t.upozorneni)}</Notice>
+    <div class="dod-info">
+      <p>{typo(t.chybi)}</p>
+      <p>{typo(t.nezjistenoVysvetleni)}</p>
+      <p><a href="#modely">{t.rovnouKModelum}</a></p>
+    </div>
 
-    <details class="dod-legenda">
+    <section class="dod-vyber" aria-labelledby="jak-vybirat">
+      <h2 id="jak-vybirat">{t["vyber.h"]}</h2>
+      <p class="cx-muted">{typo(t["vyber.lead"])}</p>
+      <ul class="dod-tipy">
+        {t["vyber.tipy"].map((x) => (
+          <li class="dod-tip">
+            <h3>{x.h}</h3>
+            <p set:html={odkazyHtml(typo(x.text), tu)} />
+            {"odkaz" in x && x.odkaz && <p><a href={x.odkaz.href}>{x.odkaz.text}</a></p>}
+          </li>
+        ))}
+        <li class="dod-tip" id="rez">
+          <h3>{t["rez.h"]}</h3>
+          <p>{typo(t["rez.lead"])}</p>
+          <ul class="dod-rez">
+            {t["rez.mista"].map((x) => <li>{typo(x)}</li>)}
+          </ul>
+          <p>{typo(t["rez.zaver"])}</p>
+        </li>
+      </ul>
+    </section>
+
+    <details class="dod-rozbal" id="slovnicek">
+      <summary>{t["slovnicek.h"]}</summary>
+      <dl class="dod-slovnicek">
+        {t.slovnicek.map((x) => (
+          <div><dt>{x.pojem}</dt><dd>{typo(x.vyklad)}</dd></div>
+        ))}
+      </dl>
+    </details>
+
+    <details class="dod-rozbal">
       <summary>{t["legenda.h"]}</summary>
-      <ul>
+      <ul class="dod-legenda">
         {(["dolozeno", "caste-potize", "nedolozeno"] as const).map((s) => (
-          <li><span class={`dod-sila dod-sila--${s}`}>{sila(s)}</span> {(t as Record<string, string>)[`sila.${s}.popis`]}</li>
+          <li><span class={`dod-sila dod-sila--${s}`}>{sila(s)}</span> {T[`sila.${s}.popis`]}</li>
         ))}
       </ul>
-      <p class="cx-muted">{t.jakCist} {fill(t.datum, { datum })}</p>
+      <p class="cx-muted">{fill(t.datum, { datum })}</p>
     </details>
 
     <div class="dod-filtr" role="group" aria-label={t.filtr} hidden data-filtr>
@@ -57,129 +141,224 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
       {znacky.map((z) => <button type="button" class="dod-filtr__btn" aria-pressed="false" data-znacka={z}>{z}</button>)}
     </div>
 
-    <h2>{t["modely.h"]}</h2>
+    <h2 id="modely">{t["modely.h"]}</h2>
+    <p class="cx-muted">{typo(t["modely.lead"])}</p>
+    <label class="dod-najdi" hidden data-najdi>
+      <span>{t.najdiModel}</span>
+      <select data-najdi-select>
+        <option value="">{t.najdiModelVse}</option>
+        {modely.filter((m) => m.motory.length > 0).map((m) => (
+          <option value={m.id}>{`${nazevModelu(m)}, ${roky(m.od, m.do)}`}</option>
+        ))}
+      </select>
+    </label>
+    <div class="dod-vybrano" hidden data-vybrano data-vzor={t.vybrano} role="status">
+      <span data-vybrano-text></span>
+      <button type="button" class="dod-filtr__btn" data-vybrano-zrus>{t.vybranoZrus}</button>
+    </div>
     <ul class="dod-modely">
-      {dodavky.modely.map((m) => (
-        <li class="dod-model" data-znacky={znackyModelu(m.znacka)} id={`model-${m.id}`}>
+      {modely.map((m) => (
+        <li class="dod-model" data-znacky={rozdelZnacky(m.znacka).join("|")} data-model={m.id} data-nazev={nazevModelu(m)} id={`model-${m.id}`}>
           <p class="dod-model__znacka">{m.znacka}</p>
           <h3 class="dod-model__nazev">{m.model} <span class="dod-model__gen">{m.generace}</span></h3>
           <p class="dod-model__roky">{roky(m.od, m.do)}</p>
           {m.dvojcata.length > 0 && <p class="dod-model__dvojcata"><span class="cx-muted">{t.dvojcata}:</span> {m.dvojcata.join(", ")}</p>}
-          {m.poznamka && <p class="dod-model__pozn">{m.poznamka}</p>}
-          {m.motory.length > 0 && (
-            <p class="dod-model__motory">
-              <span class="cx-muted">{t.motoryModelu}:</span>{" "}
-              {m.motory.map((id, i) => (
-                <>{i > 0 && ", "}<a href={`#motor-${id}`}>{motorPodleId.get(id)?.nazev.split(" (")[0] ?? id}</a></>
-              ))}
-            </p>
+          {m.poznamka && <p class="dod-model__pozn">{typo(m.poznamka)}</p>}
+          {m.motory.length > 0 ? (
+            <>
+              <p class="dod-model__motoryH">{t.motoryModelu}:</p>
+              <ul class="dod-chipy">
+                {m.motory.map((id) => (
+                  <li><a class="dod-chip" href={`#motor-${id}`}>{stitekMotoru(m, id)}</a></li>
+                ))}
+              </ul>
+              <button type="button" class="dod-model__jen" hidden data-jen-model={m.id}>{t.jenModel}</button>
+            </>
+          ) : (
+            <p class="dod-model__pozn">{t.motoryModeluZadne}</p>
           )}
         </li>
       ))}
     </ul>
 
-    <h2>{t["motory.h"]}</h2>
+    <h2 id="motory">{t["motory.h"]}</h2>
+    <ul class="dod-znacky">
+      <li><span class="dod-sila dod-sila--blok">{t["znacky.nedoporucit.stitek"]}</span> {typo(t["znacky.nedoporucit"])}</li>
+      <li><span class="dod-sila dod-sila--vin">{t["znacky.vin.stitek"]}</span> {typo(t["znacky.vin"])}</li>
+      <li>{typo(t["znacky.statistika"])}</li>
+    </ul>
     <div class="dod-motory">
-      {dodavky.motory.map((m) => (
-        <details class="dod-motor" id={`motor-${m.id}`} data-znacky={znackyMotoru(m.id)}>
-          <summary class="dod-motor__souhrn">
-            <span class="dod-motor__nazev">{m.nazev}</span>
-            <span class="dod-motor__meta">
-              {roky(m.od, m.do)} · {m.palivo} · {t["rozvod.h"].toLowerCase()} {typRozvodu(m.rozvod.typ)}
-              {m.nedoporucit && <span class="dod-sila dod-sila--blok">{t["nedoporucit.h"]}</span>}
-            </span>
-          </summary>
-          <div class="dod-motor__obsah">
-            <dl class="dod-udaje">
-              <div><dt>{t.kod}</dt><dd>{m.kod || t.nic}</dd></div>
-              <div><dt>{t.objem}</dt><dd>{m.objemCm3 ? `${cislo(m.objemCm3)}${NBSP}cm³` : t.nic}</dd></div>
-              <div><dt>{t.vykony}</dt><dd>{m.vykonyKw.length ? m.vykonyKw.map((k) => `${cislo(k)}${NBSP}kW`).join(", ") : t.nic}</dd></div>
-              <div><dt>{t.euro}</dt><dd>{m.euro.length ? m.euro.map((e) => `Euro${NBSP}${e}`).join(", ") : t.nic}</dd></div>
-            </dl>
+      {dodavky.motory.map((m) => {
+        const u = udajeMotoru(m);
+        const o = udajeOleje(m);
+        const vozy = modelyMotoru(m.id);
+        const svolavaci = m.pozor.some((p) => jeSvolavaci(p.text));
+        return (
+          <details class="dod-motor" id={`motor-${m.id}`} data-znacky={znackyMotoru(m.id)} data-modely={vozy.map((v) => v.id).join("|")}>
+            <summary class="dod-motor__souhrn">
+              <span class="dod-motor__nazev">{m.nazev}</span>
+              <span class="dod-motor__meta">
+                {roky(m.od, m.do)} · {m.palivo} · {t["rozvod.h"].toLowerCase()} {typRozvodu(m.rozvod.typ)}
+                {m.nedoporucit && <span class="dod-sila dod-sila--blok">{t["nedoporucit.h"]}</span>}
+                {svolavaci && <span class="dod-sila dod-sila--vin">{t["znacky.vin.stitek"]}</span>}
+              </span>
+            </summary>
+            <div class="dod-motor__obsah">
+              {u.zname.length > 0 && (
+                <dl class="dod-udaje">
+                  {u.zname.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+              )}
+              {u.nezname.length > 0 && <p class="dod-nezjisteno">{t.nezjisteno}: {u.nezname.join(", ")}</p>}
+              {vozy.length > 0 && (
+                <p class="dod-vozy">
+                  <span class="cx-muted">{t.veVozech}:</span>{" "}
+                  {vozy.map((v, i) => <>{i > 0 && ", "}<a href={`#model-${v.id}`}>{nazevModelu(v)}</a></>)}
+                </p>
+              )}
 
-            {m.nedoporucit && (
-              <section class="dod-blok dod-blok--nedoporucit">
-                <h4>{t["nedoporucit.h"]}</h4>
-                <p>{m.nedoporucit.text}</p>
-              </section>
-            )}
+              {m.nedoporucit && (
+                <section class="dod-blok dod-blok--nedoporucit">
+                  <h4>{t["nedoporucit.h"]}</h4>
+                  <p>{typo(m.nedoporucit.text)}</p>
+                </section>
+              )}
 
-            <section class="dod-blok">
-              <h4>{t["rozvod.h"]}: {typRozvodu(m.rozvod.typ)}</h4>
-              <p>{rozvod(m)}</p>
-              {m.rozvod.poznamka && <p class="cx-muted">{m.rozvod.poznamka}</p>}
-            </section>
+              {m.pozor.length > 0 && (
+                <section class="dod-blok">
+                  <h4>{t["pozor.h"]}</h4>
+                  <ul class="dod-pozor">
+                    {m.pozor.map((p) => (
+                      <li>
+                        <span class={`dod-sila dod-sila--${p.sila}`}>{sila(p.sila)}</span>{" "}
+                        {jeSvolavaci(p.text) && <><span class="dod-sila dod-sila--vin">{t["znacky.vin.stitek"]}</span>{" "}</>}
+                        {typo(p.text)}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
-            <section class="dod-blok">
-              <h4>{t["olej.h"]}</h4>
-              <dl class="dod-udaje">
-                <div><dt>{t["olej.spec"]}</dt><dd>{m.olej.specifikace.length ? m.olej.specifikace.join(", ") : t["olej.nezjisteno"]}</dd></div>
-                <div><dt>{t["olej.viskozita"]}</dt><dd>{m.olej.viskozita || t["olej.nezjisteno"]}</dd></div>
-                <div><dt>{t["olej.objem"]}</dt><dd>{m.olej.objemL ? `${String(m.olej.objemL).replace(".", ",")}${NBSP}l` : t["olej.nezjisteno"]}</dd></div>
-                <div><dt>{t["olej.interval"]}</dt><dd>{m.olej.intervalKm ? fill(t["olej.intervalHodnota"], { km: cislo(m.olej.intervalKm), mes: m.olej.intervalMesicu || "?" }) : t["olej.nezjisteno"]}</dd></div>
-              </dl>
-              {m.olej.poznamka && <p class="cx-muted">{m.olej.poznamka}</p>}
-            </section>
-
-            {m.pozor.length > 0 && (
               <section class="dod-blok">
-                <h4>{t["pozor.h"]}</h4>
-                <ul class="dod-pozor">
-                  {m.pozor.map((p) => (
-                    <li><span class={`dod-sila dod-sila--${p.sila}`}>{sila(p.sila)}</span> {p.text}</li>
+                <h4>{t["rozvod.h"]}: {typRozvodu(m.rozvod.typ)}</h4>
+                <p>{typo(rozvod(m))}</p>
+                {m.rozvod.poznamka && <p class="cx-muted">{typo(m.rozvod.poznamka)}</p>}
+              </section>
+
+              <section class="dod-blok">
+                <h4>{t["olej.h"]}</h4>
+                {o.zname.length > 0 && (
+                  <dl class="dod-udaje">
+                    {o.zname.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+                  </dl>
+                )}
+                {o.nezname.length > 0 && <p class="dod-nezjisteno">{t.nezjisteno}: {o.nezname.join(", ")}</p>}
+                {m.olej.poznamka && <p class="cx-muted">{typo(m.olej.poznamka)}</p>}
+              </section>
+
+              {m.myty.length > 0 && (
+                <section class="dod-blok">
+                  <h4>{t["myty.h"]}</h4>
+                  <ul class="dod-myty">
+                    {m.myty.map((x) => (
+                      <li>
+                        <p class="dod-myty__tvrzeni"><span class="cx-muted">{t["myty.tvrzeni"]}:</span> „{typo(x.tvrzeni)}“</p>
+                        <p class="dod-myty__pravda"><span class="cx-muted">{t["myty.pravda"]}:</span> {typo(x.pravda)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              <section class="dod-blok dod-blok--zdroje">
+                <h4>{t["zdroje.h"]}</h4>
+                <ul>
+                  {vsechnyZdroje(m).map((z) => (
+                    <li><a href={z.url} rel="noopener nofollow" target="_blank">{z.nazev}</a> <span class="cx-muted">({T[`stav.${z.stav}`] ?? z.stav})</span></li>
                   ))}
                 </ul>
               </section>
-            )}
-
-            {m.myty.length > 0 && (
-              <section class="dod-blok">
-                <h4>{t["myty.h"]}</h4>
-                <ul class="dod-myty">
-                  {m.myty.map((x) => (
-                    <li>
-                      <p class="dod-myty__tvrzeni"><span class="cx-muted">{t["myty.tvrzeni"]}:</span> „{x.tvrzeni}“</p>
-                      <p class="dod-myty__pravda"><span class="cx-muted">{t["myty.pravda"]}:</span> {x.pravda}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            <section class="dod-blok dod-blok--zdroje">
-              <h4>{t["zdroje.h"]}</h4>
-              <ul>
-                {vsechnyZdroje(m).map((z) => (
-                  <li><a href={z.url} rel="noopener nofollow" target="_blank">{z.nazev}</a> <span class="cx-muted">({(t as Record<string, string>)[`stav.${z.stav}`] ?? z.stav})</span></li>
-                ))}
-              </ul>
-            </section>
-          </div>
-        </details>
-      ))}
+              <p class="dod-motor__slovnik"><a href="#slovnicek">{t.slovnicekOdkaz}</a></p>
+            </div>
+          </details>
+        );
+      })}
     </div>
   </div>
   <Cesta pozice="dole" cesta="stavba" />
 </Zaklad>
 
 <script>
-  // Filtr značek: skryje modely a motory jiných značek; bez JavaScriptu je vidět vše.
+  // Filtr značek a „Jen tento model“: skryje modely a motory, které k výběru nepatří; bez JavaScriptu je vidět vše
+  // a motory modelu otevírají odkazy (#motor-…).
   const filtr = document.querySelector<HTMLElement>("[data-filtr]");
+  const vybrano = document.querySelector<HTMLElement>("[data-vybrano]");
+  const vybranoText = document.querySelector<HTMLElement>("[data-vybrano-text]");
+  const modely = [...document.querySelectorAll<HTMLElement>("[data-model]")];
+  const motory = [...document.querySelectorAll<HTMLElement>("details[data-modely]")];
+  const polozky = [...modely, ...motory];
+  const tlacitkaZnacek = filtr ? [...filtr.querySelectorAll<HTMLButtonElement>("button[data-znacka]")] : [];
+  const najdi = document.querySelector<HTMLElement>("[data-najdi]");
+  const najdiSelect = document.querySelector<HTMLSelectElement>("[data-najdi-select]");
+  const stiskni = (b: HTMLButtonElement | null) => {
+    for (const x of tlacitkaZnacek) x.setAttribute("aria-pressed", String(x === b));
+  };
+  const podleZnacky = (z: string) => {
+    for (const p of polozky) p.hidden = z !== "" && !(p.dataset.znacky ?? "").split("|").includes(z);
+    if (vybrano) vybrano.hidden = true;
+    if (najdiSelect) najdiSelect.value = "";
+  };
+  const podleModelu = (id: string) => {
+    const model = modely.find((m) => m.dataset.model === id);
+    if (!model) return;
+    for (const m of modely) m.hidden = m !== model;
+    for (const m of motory) m.hidden = !(m.dataset.modely ?? "").split("|").includes(id);
+    if (vybrano && vybranoText) {
+      vybranoText.textContent = (vybrano.dataset.vzor ?? "").replace("{model}", model.dataset.nazev ?? "");
+      vybrano.hidden = false;
+    }
+    if (najdiSelect) najdiSelect.value = id;
+    stiskni(null);
+    (vybrano ?? model).scrollIntoView({ block: "start" });
+  };
+  if (najdi && najdiSelect) {
+    najdi.hidden = false;
+    najdiSelect.addEventListener("change", () => {
+      if (najdiSelect.value) podleModelu(najdiSelect.value);
+      else {
+        stiskni(tlacitkaZnacek[0] ?? null);
+        podleZnacky("");
+      }
+    });
+  }
   if (filtr) {
     filtr.hidden = false;
-    const polozky = [...document.querySelectorAll<HTMLElement>("[data-znacky]")];
     filtr.addEventListener("click", (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-znacka]");
       if (!b) return;
-      const z = b.dataset.znacka ?? "";
-      for (const x of filtr.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
-      for (const p of polozky) p.hidden = z !== "" && !(p.dataset.znacky ?? "").split("|").includes(z);
+      stiskni(b);
+      podleZnacky(b.dataset.znacka ?? "");
     });
   }
-  // Odkaz na motor (#motor-…) kartu rovnou otevře.
+  for (const b of document.querySelectorAll<HTMLButtonElement>("button[data-jen-model]")) {
+    b.hidden = false;
+    b.addEventListener("click", () => podleModelu(b.dataset.jenModel ?? ""));
+  }
+  document.querySelector("[data-vybrano-zrus]")?.addEventListener("click", () => {
+    stiskni(tlacitkaZnacek[0] ?? null);
+    podleZnacky("");
+    document.getElementById("modely")?.scrollIntoView({ block: "start" });
+  });
+  // Odkaz na motor, model nebo slovníček (#…) kartu rovnou otevře; skrytou kartu nejdřív zase ukáže.
   const otevri = () => {
     const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (!el) return;
+    if (el.hidden) {
+      stiskni(tlacitkaZnacek[0] ?? null);
+      podleZnacky("");
+    }
     if (el instanceof HTMLDetailsElement) el.open = true;
+    el.scrollIntoView({ block: "start" });
   };
   window.addEventListener("hashchange", otevri);
   otevri();
@@ -189,39 +368,150 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
   .dod {
     padding-block: 1.5rem 4rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .dod h2 {
     margin-top: 1.5rem;
   }
-  .dod-legenda {
+  .dod-info {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 44rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--cx-line);
+    border-radius: 1rem;
+    background: var(--cx-surface);
+  }
+  .dod-info p {
+    margin: 0;
+  }
+  .dod-vyber {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .dod-vyber > h2,
+  .dod-vyber > p {
+    margin: 0;
+  }
+  .dod-vyber > h2 {
+    margin-top: 1rem;
+  }
+  .dod-tipy {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dod-tip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    align-content: start;
+    padding: 1rem;
+    border: 1px solid var(--cx-line);
+    border-radius: 1rem;
+    background: var(--cx-surface);
+    scroll-margin-top: 5rem;
+  }
+  .dod-tip h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .dod-tip p {
+    margin: 0;
+  }
+  .dod-rez {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .dod-rozbal {
     border: 1px solid var(--cx-line);
     border-radius: 1rem;
     padding: 0.25rem 1rem;
     background: var(--cx-surface);
+    scroll-margin-top: 5rem;
   }
-  .dod-legenda summary {
+  .dod-rozbal summary {
     min-height: 3rem;
     display: flex;
     align-items: center;
     font-weight: 600;
     cursor: pointer;
   }
-  .dod-legenda ul {
+  .dod-legenda,
+  .dod-znacky {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
     padding: 0;
+    margin: 0;
     list-style: none;
   }
-  .dod-filtr {
+  .dod-znacky {
+    max-width: 44rem;
+  }
+  .dod-slovnicek {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 0.25rem 0 1rem;
+  }
+  .dod-slovnicek dt {
+    font-weight: 600;
+  }
+  .dod-slovnicek dd {
+    margin: 0.1rem 0 0;
+    color: var(--cx-muted);
+  }
+  .dod-filtr,
+  .dod-vybrano {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    align-items: center;
   }
-  .dod-filtr[hidden] {
+  .dod-filtr[hidden],
+  .dod-vybrano[hidden],
+  .dod-najdi[hidden],
+  .dod-model__jen[hidden] {
     display: none;
   }
-  .dod-filtr__btn {
+  .dod-najdi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    max-width: 32rem;
+    font-weight: 600;
+  }
+  .dod-najdi select {
+    min-height: 2.75rem;
+    width: 100%;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--cx-border);
+    border-radius: 0.75rem;
+    background: var(--cx-surface);
+    color: var(--cx-text);
+    font: inherit;
+    font-weight: 400;
+  }
+  .dod-najdi select:focus-visible {
+    outline: 3px solid var(--cx-focus);
+    outline-offset: 2px;
+  }
+  .dod-vybrano {
+    padding: 0.6rem 0.9rem;
+    border-radius: 1rem;
+    background: var(--cx-surface2);
+    font-weight: 600;
+  }
+  .dod-filtr__btn,
+  .dod-model__jen {
     min-height: 2.75rem;
     padding: 0.4rem 1rem;
     border: 1px solid var(--cx-border);
@@ -236,9 +526,16 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
     border-color: var(--cx-accent);
     color: var(--cx-on-accent);
   }
+  .dod-model__jen {
+    justify-self: start;
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+  }
   .dod-filtr__btn:focus-visible,
+  .dod-model__jen:focus-visible,
+  .dod-chip:focus-visible,
   .dod-motor__souhrn:focus-visible,
-  .dod-legenda summary:focus-visible {
+  .dod-rozbal summary:focus-visible {
     outline: 3px solid var(--cx-focus);
     outline-offset: 2px;
   }
@@ -255,8 +552,10 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
     border-radius: 1rem;
     background: var(--cx-surface);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
     align-content: start;
+    scroll-margin-top: 5rem;
   }
   .dod-model[hidden],
   .dod-motor[hidden] {
@@ -266,6 +565,7 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
     margin: 0;
   }
   .dod-model__znacka {
+    overflow-wrap: anywhere;
     color: var(--cx-accent-text);
     font-size: 0.85rem;
     font-weight: 600;
@@ -287,6 +587,34 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
     color: var(--cx-muted);
     font-size: 0.95rem;
   }
+  .dod-model__motoryH {
+    margin-top: 0.35rem !important;
+    font-weight: 600;
+  }
+  .dod-chipy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dod-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--cx-accent);
+    border-radius: 999px;
+    color: var(--cx-accent-text);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .dod-chip:hover {
+    background: var(--cx-surface2);
+  }
   .dod-motory {
     display: grid;
     gap: 0.6rem;
@@ -302,6 +630,7 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
   }
   .dod-motor__souhrn {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
     min-height: 3.5rem;
     padding: 0.85rem 1rem;
@@ -335,8 +664,16 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
   }
   .dod-motor__obsah {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding: 0 1rem 1rem;
+  }
+  .dod-motor__obsah > p {
+    margin: 0;
+  }
+  .dod-nezjisteno {
+    color: var(--cx-muted);
+    font-size: 0.92rem;
   }
   .dod-udaje {
     display: grid;
@@ -345,6 +682,7 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
     margin: 0;
   }
   .dod-udaje dt {
+    overflow-wrap: anywhere;
     color: var(--cx-muted);
     font-size: 0.85rem;
   }
@@ -371,6 +709,7 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
   .dod-myty,
   .dod-blok--zdroje ul {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
     margin: 0;
     padding: 0;
@@ -383,16 +722,21 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
   .dod-myty p {
     margin: 0.15rem 0;
   }
-  .dod-blok--zdroje a {
+  .dod-blok--zdroje a,
+  .dod-vozy a {
     overflow-wrap: anywhere;
+  }
+  .dod-motor__slovnik {
+    font-size: 0.92rem;
   }
   .dod-sila {
     display: inline-block;
     padding: 0.05rem 0.5rem;
     border-radius: 999px;
-    font-size: 0.8rem;
+    max-width: 100%;
+    font-size: var(--cx-fs-small);
     font-weight: 600;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .dod-sila--dolozeno {
     background: var(--cx-ok-bg);
@@ -409,5 +753,10 @@ const datum = new Date(dodavky.datum).toLocaleDateString("cs-CZ").replace(/\s/g,
   .dod-sila--blok {
     background: var(--cx-block-bg);
     color: var(--cx-block-fg);
+  }
+  .dod-sila--vin {
+    background: var(--cx-surface);
+    color: var(--cx-accent-text);
+    box-shadow: inset 0 0 0 1px var(--cx-accent);
   }
 </style>

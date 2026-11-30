@@ -32,8 +32,8 @@ export const GET: APIRoute = async () => {
   const docs: DokumentHledani[] = [];
 
   // Nástroje (kalkulačky) z úvodní stránky.
-  for (const k of [...web["home.kalk"], ...web["home.kalkStavba"]] as { href: string; nazev: string; text: string }[])
-    docs.push({ id: `nastroj:${k.href}`, typ: "nastroj", t: k.nazev, d: k.text, u: k.href });
+  for (const k of [...web["home.kalk"], ...web["home.kalkStavba"]] as { href: string; nazev: string; text: string; hledat?: string }[])
+    docs.push({ id: `nastroj:${k.href}`, typ: "nastroj", t: k.nazev, d: k.text, k: k.hledat, u: k.href });
 
   // Další stránky.
   const stranky: { u: string; t: { title: string; description: string; lead?: string } }[] = [

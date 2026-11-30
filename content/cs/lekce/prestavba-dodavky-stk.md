@@ -7,6 +7,7 @@ zasada: "Z dodávky se obytný automobil stává až schválenou přestavbou. El
 karty: [K-LEKCE-0029, K-LEKCE-0025, K-LEKCE-0024, K-VODIC-0027]
 kalkulacka: "/cs/hotovy-obytnak/"
 poradi: 17
+tema: stavba
 ---
 Postel, kuchyňka, baterie a solár. Dodávka vypadá jako obytňák, ale v technickém průkazu je pořád dodávka. Aby to byl obytný automobil i na papíře, musí projít schválením přestavby. Tahle lekce neradí, jak úřady obejít. Shrnuje, co skutečně stojí v předpisech, a odkazuje na ně.
 

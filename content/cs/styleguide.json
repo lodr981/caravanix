@@ -131,5 +131,17 @@
   "colors.chip.blockFg": "Stav blok",
   "colors.chip.heat": "Vysoké zatížení",
   "colors.chip.polPlus": "Izolace plus",
-  "colors.chip.polMinus": "Izolace mínus"
+  "colors.chip.polMinus": "Izolace mínus",
+  "nav.logo": "Logo",
+  "logo.title": "Logo",
+  "logo.lead": "Koncept „Bublina“: trubička vodováhy s měděnou bublinou a slovo kreslené jednou linkou, tečka nad „i“ je druhá bublina (docs/design/logo/LOGO.md). Obrys má barvu textu, bublina a tečka jsou měď; na tmavém displeji světlý obrys a měď displeje.",
+  "logo.full": "Logo se slovem (full)",
+  "logo.fullNote": "Hlavička a karta ke sdílení. Nejméně 120 px šířky.",
+  "logo.mark": "Značka (mark), 48 px",
+  "logo.markNote": "Samotná trubička od 24 px výšky.",
+  "logo.icon32": "Ikona (icon), 32 px",
+  "logo.icon16": "Ikona (icon), 16 px",
+  "logo.iconNote": "Favicon a drobná místa. Pod 24 px jen tahle varianta.",
+  "logo.display": "Na tmavém displeji",
+  "logo.rules": "Kolem loga volno aspoň na výšku trubičky. Poměr stran se nemění, logo se neotáčí, obrys se nebarví mědí a nedostává stín ani obrys. V odkazu je logo dekorativní a název nese odkaz."
 }

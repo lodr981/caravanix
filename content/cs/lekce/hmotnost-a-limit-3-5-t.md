@@ -47,6 +47,10 @@ Příklad: rozvor 4 000 mm a nosič s koly o hmotnosti 40 kg, jehož těžiště
 
 Příručky pro přestavby uvádějí i nejmenší zatížení přední nápravy. Málo zatížená přední náprava hůř řídí a brzdí. Údaj najdete v příručce výrobce vašeho vozu pro nástavby.
 
+## Pneumatiky musí nápravu unést
+
+Na boku pneumatiky najdete vedle rozměru index nosnosti. Je to číslo, které podle tabulky odpovídá nosnosti jedné pneumatiky. Porovnejte ho s povoleným zatížením nápravy z kódu N: pneumatiky na nápravě ho musí unést. Kolik kilogramů index znamená, najdete v tabulce výrobce pneumatik, nebo se zeptejte v pneuservisu. Zkontrolujte to při koupi ojetiny a při každé výměně pneumatik.
+
 ## Hranice 3 500 kg a řidičák skupiny B
 
 Se skupinou B smíte řídit vůz, jehož **největší povolená hmotnost** nepřevyšuje 3 500 kg a který má nejvýše 8 míst k sezení kromě řidiče. Rozhoduje údaj F.2 v průkazu, ne to, kolik vůz zrovna váží. Dodávku s F.2 nad 3 500 kg se skupinou B neřídíte, ani když je prázdná. A naopak: vůz s F.2 3 500 kg nesmí být těžší ani s řidičákem na vyšší skupinu.
@@ -60,4 +64,5 @@ Po dostavbě vůz zvažte na váze, která umí vážit každou nápravu zvláš
 - Rezerva spočítaná z provozní hmotnosti v průkazu, ne ze skutečné hmotnosti po vestavbě.
 - Hlídat jen celkovou hmotnost a ne nápravy. Těžké věci za zadní nápravou přetíží zadní nápravu a odlehčí přední.
 - Zapomenout na plnou nádrž s vodou, posádku, kola a věci na střeše.
-- Zaměnit F.1 (technicky přípustná) a F.2 (povolená).
+- Zaměnit F.1 (technicky přípustná) a F.2 (povolená).
+- Pneumatiky s indexem nosnosti, který na povolené zatížení nápravy nestačí.

@@ -309,6 +309,22 @@ export const SPALOVANI_KG_KWH = 0.13;
 export const ABS_VLHKOST_C = 2.16679;
 /** K-IZOL-0010: ztráta větráním 0,34 Wh/(m³·K). */
 export const VETRANI_WH_M3K = 0.34;
+/** K-IZOL-0024: přívod venkovního vzduchu kvůli CO₂ 25 m³/h na osobu (EN 16798-1 kat. II, 7 l/s; revize stavitele B2). */
+export const VETRANI_NA_OSOBU_M3H = 25;
+/** K-IZOL-0028 a 0029: U jednoduchého skla 5,2 a zdvojeného okna 2,8 W/(m²·K) (zdvojené jen orientačně, okno vozu bývá horší). */
+export const U_OKNA = { jednoduche: 5.2, dvojite: 2.8 } as const;
+/** K-IZOL-0027: tepelný odpor neventilované vzduchové mezery [m²·K/W] podle směru toku a tloušťky (zima). */
+export function odporMezery(tloustkaMm: number, smer: SmerToku): number {
+  if (tloustkaMm < 25) return 0.15;
+  if (smer === "stena") return 0.18;
+  if (smer === "strop") return 0.16;
+  return tloustkaMm >= 50 ? 0.21 : 0.19;
+}
+/** Ztráta okny prostupem [W] (U × plocha × rozdíl teplot). */
+export function ztrataOken(plochaJednoducheM2: number, plochaDvojiteM2: number, rozdilK: number): number {
+  // Záporný rozdíl (venku tepleji) = žádná ztráta, stejně jako u ztráty větráním.
+  return (U_OKNA.jednoduche * Math.max(0, plochaJednoducheM2) + U_OKNA.dvojite * Math.max(0, plochaDvojiteM2)) * Math.max(0, rozdilK);
+}
 
 export interface VstupVlhkosti {
   osoby: number;
@@ -334,7 +350,8 @@ export interface VstupVlhkosti {
 
 export type KodVlhkosti =
   | "VETRANI_MALO" // varování: zadané větrání nestačí, ustálená vlhkost nad cílem
-  | "VETRANI_STACI" // ok
+  | "VETRANI_STACI" // ok (kvůli vlhkosti)
+  | "VETRANI_CO2_MALO" // varování: zadané větrání nestačí na dýchání (25 m³/h na osobu, K-IZOL-0024)
   | "VENKU_VLHCEJI" // info: venkovní vzduch má víc vody než cíl uvnitř, větráním vlhkost nesnížíte
   | "PLYN_SPALINY" // info: plynový vařič přidává vodu a spaliny, nikdy jako přitápění (K-IZOL-0015)
   | "BEZPECNOSTNI_VETRANI"; // info: bezpečnostní větrací otvory se nezakrývají (K-IZOL-0014)
@@ -351,6 +368,10 @@ export interface VysledekVlhkosti {
   /** Potřebné větrání pro cílovou vlhkost [m³/h] a ztráta tepla tím větráním [W]; null, když větráním nejde. */
   potrebneVetraniM3h: number | null;
   ztrataVetranimW: number | null;
+  /** Větrání kvůli CO₂ (osoby × 25 m³/h) a doporučené větrání = vyšší z vlhkosti a CO₂ [m³/h], ztráta jím [W]. */
+  vetraniCo2M3h: number;
+  doporuceneVetraniM3h: number;
+  ztrataDoporucenymW: number;
   /** Výměn vzduchu za hodinu při potřebném větrání (když je zadaný objem). */
   potrebnychVymenH: number | null;
   /** Ustálená relativní vlhkost uvnitř při zadaném větrání [%] (null bez větrání). */
@@ -410,6 +431,10 @@ export function vlhkostVozu(vstup: VstupVlhkosti): VysledekVlhkosti | Chyba {
         ? { kod: "VETRANI_MALO", druh: "varovani", hodnoty: { vetrani: v.vetraniM3h, potreba: potrebneVetraniM3h, vlhkost: ustalenaVlhkostProc ?? 100 } }
         : { kod: "VETRANI_STACI", druh: "ok", hodnoty: { vetrani: v.vetraniM3h, potreba: potrebneVetraniM3h } },
     );
+  const vetraniCo2M3h = v.osoby * VETRANI_NA_OSOBU_M3H;
+  const doporuceneVetraniM3h = Math.max(potrebneVetraniM3h ?? 0, vetraniCo2M3h);
+  if (v.vetraniM3h !== undefined && v.vetraniM3h + 1e-9 < vetraniCo2M3h)
+    P.push({ kod: "VETRANI_CO2_MALO", druh: "varovani", hodnoty: { vetrani: v.vetraniM3h, potreba: vetraniCo2M3h, osoby: v.osoby, naOsobu: VETRANI_NA_OSOBU_M3H } });
   if (v.varicPlynKw > 0 && v.vareniMinut > 0) P.push({ kod: "PLYN_SPALINY", druh: "info", hodnoty: { g: produkce.spalovani } });
   P.push({ kod: "BEZPECNOSTNI_VETRANI", druh: "info" });
   P.sort((a, b) => PORADI[a.druh] - PORADI[b.druh]);
@@ -424,6 +449,9 @@ export function vlhkostVozu(vstup: VstupVlhkosti): VysledekVlhkosti | Chyba {
     potrebneVetraniM3h,
     ztrataVetranimW,
     potrebnychVymenH,
+    vetraniCo2M3h,
+    doporuceneVetraniM3h,
+    ztrataDoporucenymW: VETRANI_WH_M3K * doporuceneVetraniM3h * Math.max(0, v.vnitrniC - v.venkovniC),
     ustalenaVlhkostProc,
     polozky: P,
   };

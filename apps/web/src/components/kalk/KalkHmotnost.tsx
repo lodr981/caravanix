@@ -9,7 +9,9 @@ import {
   Button,
   ExamplePicker,
   FoldSection,
+  IconAwning,
   IconBattery,
+  IconBikeRack,
   IconBlanket,
   IconBlock,
   IconCustom,
@@ -21,13 +23,19 @@ import {
   IconGasBottle,
   IconHeaterDiesel,
   IconInfo,
+  IconInsulationRoll,
+  IconLuggage,
   IconOk,
   IconPlus,
   IconPot,
+  IconRoofBox,
   IconShower,
   IconSolarPanel,
   IconTools,
+  IconTowBar,
+  IconWardrobe,
   IconWarn,
+  IconWindow,
   ItemRow,
   Notice,
   ResultCard,
@@ -50,8 +58,11 @@ import "./KalkHmotnost.css";
 
 // ---------- zadání ----------
 
-/** Věc ve voze. Hodnota `h` je text pole: kilogramy jednoho kusu, u kapaliny litry. */
-type Vec = { id: string; d: string; n: string; h: string; ks: number; mm: number; z: boolean };
+/**
+ * Věc ve voze. Hodnota `h` je text pole: kilogramy jednoho kusu, u kapaliny litry. `nm` (jen nosič kol a tažné)
+ * je mez z návodu nebo štítku: nosnost nosiče, nebo svislé zatížení koule [kg]; prázdná se do adresy nepíše.
+ */
+type Vec = { id: string; d: string; n: string; h: string; ks: number; mm: number; z: boolean; nm?: string };
 type Stav = { max: string; roz: string; mp: string; mz: string; min: string; zak: string; vp: string; vc: string; g: string; veci: Vec[] };
 export type PrikladHmotnosti = { id: string; nazev: string; popis?: string; stav: Partial<Stav> };
 
@@ -74,20 +85,20 @@ const PREDVOLBY: Predvolba[] = [
   { id: "plyn", sk: "palivo", zona: "stred", ikona: IconGasBottle, hint: "plyn" },
   { id: "postel", sk: "vestavba", zona: "zadni", ikona: IconBlanket },
   { id: "kuchyn", sk: "vestavba", zona: "stred", ikona: IconPot },
-  { id: "skrine", sk: "vestavba", zona: "stred" },
-  { id: "izolace", sk: "vestavba", zona: "stred" },
-  { id: "okna", sk: "vestavba", zona: "stred" },
+  { id: "skrine", sk: "vestavba", zona: "stred", ikona: IconWardrobe },
+  { id: "izolace", sk: "vestavba", zona: "stred", ikona: IconInsulationRoll },
+  { id: "okna", sk: "vestavba", zona: "stred", ikona: IconWindow },
   { id: "topeni", sk: "vestavba", zona: "stred", ikona: IconHeaterDiesel },
   { id: "lednice", sk: "vestavba", zona: "stred", ikona: IconFridge },
   { id: "solar", sk: "vestavba", zona: "stred", ikona: IconSolarPanel },
-  { id: "markyza", sk: "vestavba", zona: "stred" },
-  { id: "tazne", sk: "vestavba", zona: "zadni" },
-  { id: "zavazadla", sk: "naklad", zona: "stred" },
+  { id: "markyza", sk: "vestavba", zona: "stred", ikona: IconAwning },
+  { id: "tazne", sk: "vestavba", zona: "zadni", ikona: IconTowBar },
+  { id: "zavazadla", sk: "naklad", zona: "stred", ikona: IconLuggage },
   { id: "garaz", sk: "naklad", zona: "zadni", ikona: IconTools },
   { id: "nabytek", sk: "naklad", zona: "zadni" },
   { id: "kola", sk: "naklad", zona: "zadni", ikona: IconEBike },
-  { id: "nosic", sk: "naklad", zona: "zadni" },
-  { id: "box", sk: "naklad", zona: "stred" },
+  { id: "nosic", sk: "naklad", zona: "zadni", ikona: IconBikeRack },
+  { id: "box", sk: "naklad", zona: "stred", ikona: IconRoofBox },
   { id: "vlastni", sk: "vlastni", zona: "stred", ikona: IconCustom },
 ];
 const PODLE_ID = new Map(PREDVOLBY.map((p) => [p.id, p]));
@@ -106,6 +117,9 @@ const MEZE = {
   l: [0, 1000],
 } as const;
 const MAX_VECI = 100;
+/** Co nese nosič kol a co koule tažného (nosič na kouli i s koly). Mez zadává uživatel, žádné číslo projektu. */
+const NA_NOSICI: Record<string, string[]> = { nosic: ["kola"], tazne: ["kola", "nosic"] };
+const PORADI_DRUHU = { blok: 0, varovani: 1, ok: 2, info: 3 } as const;
 /** Krok posuvníku polohy [mm] (STAVBA.md 3.4: 5 cm). */
 const KROK_MM = 50;
 /** Rozsah polohy, který engine přijme: 1,5 m před přední nápravou až 3,5 m za zadní. */
@@ -128,7 +142,8 @@ const platnaVec = (v: unknown): v is Vec => {
     x.ks >= 1 &&
     x.ks <= 50 &&
     Number.isFinite(x.mm) &&
-    typeof x.z === "boolean"
+    typeof x.z === "boolean" &&
+    (x.nm === undefined || typeof x.nm === "string")
   );
 };
 /** Stav v pevném pořadí klíčů (aby šel porovnat s příklady) a bez poškozených řádků. */
@@ -144,7 +159,7 @@ const normalizuj = (s: Partial<Stav>): Stav => {
     .filter(platnaVec)
     .filter((v) => !ids.has(v.id) && ids.add(v.id))
     .slice(0, MAX_VECI)
-    .map((v) => ({ id: v.id, d: v.d, n: v.n, h: v.h, ks: v.ks, mm: v.mm, z: v.z }));
+    .map((v) => ({ id: v.id, d: v.d, n: v.n, h: v.h, ks: v.ks, mm: v.mm, z: v.z, ...(v.nm && NA_NOSICI[v.d] ? { nm: v.nm } : {}) }));
   return o;
 };
 
@@ -221,9 +236,12 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
     ...(maxPredniKg !== undefined ? { maxPredniKg } : {}),
     ...(maxZadniKg !== undefined ? { maxZadniKg } : {}),
   };
+  const zaklad: VstupHmotnosti["zaklad"] = vazeni
+    ? { druh: "vazeniPredniCelkem", predniKg: cislo(s.vp), celkemKg: cislo(s.vc) }
+    : { druh: "odhad", celkemKg: cislo(s.g) };
   const r = hmotnostANapravy({
     tp,
-    zaklad: vazeni ? { druh: "vazeniPredniCelkem", predniKg: cislo(s.vp), celkemKg: cislo(s.vc) } : { druh: "odhad", celkemKg: cislo(s.g) },
+    zaklad,
     polozky: pocitane.map(polozka),
     ...(minPredniProc !== undefined ? { minPredniProc } : {}),
   });
@@ -248,14 +266,33 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
     x.ks > 1 && x.h.trim() !== ""
       ? fill(t["hm.metaKs"], { ks: String(x.ks), h: hodnotaText(x), poloha: polohaText(x.mm) })
       : fill(t["hm.meta"], { h: hodnotaText(x), poloha: polohaText(x.mm) });
-  const ikonaVeci = (x: Vec, i: number) => {
-    const I = PODLE_ID.get(x.d)?.ikona;
-    return I ? <I className="cx-icon" /> : <span className="cx-num">{i + 1}</span>;
+  // Každá věc má ikonu (žádné osamělé číslo v seznamu ani v nákresu); bez vlastní ikony obecná.
+  const ikonaVeci = (x: Vec) => {
+    const I = PODLE_ID.get(x.d)?.ikona ?? IconCustom;
+    return <I className="cx-icon" />;
   };
 
   // ---------- výsledek ----------
   const ok = r.stav === "ok" ? r : null;
   const kody = new Set(ok?.kontroly.map((k) => k.kod) ?? []);
+
+  // Nosič kol a koule tažného (S14): mez zadává uživatel. Hmotnost věcí na nosiči sečte engine, i u věcí, které
+  // byly ve voze při vážení (nosič zatěžují stejně). Varování, když věci na nosiči mez překročí.
+  const kontrolyNosice = ok
+    ? veci.flatMap((x) => {
+        const co = NA_NOSICI[x.d];
+        const mez = co && x.nm ? v(x.nm, MEZE.kg) : null;
+        if (!co || mez === null) return [];
+        const naNem = veci.filter((y) => co.includes(y.d) && v(y.h, MEZE.kg) !== null);
+        if (!naNem.length) return [];
+        const rn = hmotnostANapravy({ tp, zaklad, polozky: naNem.map(polozka) });
+        if (rn.stav !== "ok") return [];
+        const nad = rn.pridanoKg > mez;
+        const kod = `${x.d === "nosic" ? "NOSIC" : "KOULE"}_${nad ? "NAD" : "OK"}`;
+        return [{ kod, druh: nad ? ("varovani" as const) : ("ok" as const), hodnoty: { zatez: rn.pridanoKg, mez } }];
+      })
+    : [];
+  const nosicNad = kontrolyNosice.find((k) => k.druh === "varovani");
   const naprava = (predni: boolean): AxleReadout => {
     const label = t[predni ? "hm.predni" : "hm.zadni"] ?? "";
     const mez = predni ? maxPredniKg : maxZadniKg;
@@ -302,7 +339,9 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
       ? { kind: "block", word: t[`hm.stav.${prvniBlok.kod}`] ?? "" }
       : varovani
         ? { kind: "warn", word: t[`hm.stav.${varovani.kod}`] ?? "" }
-        : { kind: "ok", word: t[vazeni ? "hm.stav.V_MEZICH" : "hm.stav.CELKEM_OK"] ?? "" };
+        : nosicNad
+          ? { kind: "warn", word: t[`hm.stav.${nosicNad.kod}`] ?? "" }
+          : { kind: "ok", word: t[vazeni ? "hm.stav.V_MEZICH" : "hm.stav.CELKEM_OK"] ?? "" };
   const maxKg = tp.maxKg;
   const dockValue = (() => {
     if (!ok) return undefined;
@@ -479,22 +518,25 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
     for (const [k, x] of Object.entries(h)) o[k] = k === "podil" || k === "min" ? fmt(x, 0) : k === "pocet" ? String(x) : kg(x);
     return o;
   };
-  const kontroly = (ok?.kontroly ?? []).map((k) => {
-    const klic =
-      k.kod === "V_MEZICH" && (maxPredniKg === undefined || maxZadniKg === undefined)
-        ? "hm.k.V_MEZICH_BEZ"
-        : k.kod === "ZA_NAPRAVOU"
-          ? `hm.k.ZA_NAPRAVOU.${tvar(k.hodnoty?.pocet ?? 1)}`
-          : `hm.k.${k.kod}`;
-    return { kod: k.kod, druh: k.druh, slovo: t[`hm.kslovo.${k.kod}`] ?? "", text: fill(t[klic], hodnotyKontroly(k.hodnoty)) };
-  });
+  const kontroly = [
+    ...(ok?.kontroly ?? []).map((k) => {
+      const klic =
+        k.kod === "V_MEZICH" && (maxPredniKg === undefined || maxZadniKg === undefined)
+          ? "hm.k.V_MEZICH_BEZ"
+          : k.kod === "ZA_NAPRAVOU"
+            ? `hm.k.ZA_NAPRAVOU.${tvar(k.hodnoty?.pocet ?? 1)}`
+            : `hm.k.${k.kod}`;
+      return { kod: k.kod as string, druh: k.druh, slovo: t[`hm.kslovo.${k.kod}`] ?? "", text: fill(t[klic], hodnotyKontroly(k.hodnoty)) };
+    }),
+    ...kontrolyNosice.map((k) => ({ kod: k.kod, druh: k.druh, slovo: t[`hm.kslovo.${k.kod}`] ?? "", text: fill(t[`hm.k.${k.kod}`], hodnotyKontroly(k.hodnoty)) })),
+  ].sort((a, b) => PORADI_DRUHU[a.druh] - PORADI_DRUHU[b.druh]);
 
   // ---------- boční pohled ----------
   const polozkyKresby: AxleItem[] = ok
     ? veci.flatMap((x, i) => {
         const q2 = ok.polozky.find((p) => p.id === x.id);
         if (!q2) return [];
-        const I = PODLE_ID.get(x.d)?.ikona;
+        const I = PODLE_ID.get(x.d)?.ikona ?? IconCustom;
         return [
           {
             id: x.id,
@@ -508,7 +550,7 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
               p: `${znamenko(q2.predniKg)}${NBSP}kg`,
               z: `${znamenko(q2.zadniKg)}${NBSP}kg`,
             }),
-            icon: I ? <I className="cx-icon" /> : undefined,
+            icon: <I className="cx-icon" />,
             mark: String(i + 1),
           },
         ];
@@ -529,7 +571,7 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
     return (
       <li key={x.id} data-hm-vec={x.id}>
         <ItemRow
-          icon={ikonaVeci(x, i)}
+          icon={ikonaVeci(x)}
           title={titulVeci(x)}
           meta={metaVeci(x)}
           value={zvazeno ? undefined : q2 ? fill(t["hm.rozlozeni"], { p: znamenko(q2.predniKg), z: znamenko(q2.zadniKg) }) : t["hm.nepocitaSe"]}
@@ -563,6 +605,18 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
               incLabel={fill(t["hm.ksPlus"], { n: nazev })}
             />
           </div>
+          {NA_NOSICI[p.id] ? (
+            <Cislo
+              label={t[`hm.mez.${p.id}`]}
+              unit="kg"
+              value={x.nm ?? ""}
+              onChange={(nm) => zmen(x.id, { nm })}
+              min={MEZE.kg[0]}
+              max={MEZE.kg[1]}
+              chyba={t["spol.rozsah"]!}
+              hint={t[`hm.mezHint.${p.id}`]}
+            />
+          ) : null}
           <Slider
             label={t["hm.poloha"]}
             value={omezPolohu(x.mm, L)}
@@ -607,6 +661,23 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
     </li>
   ) : null;
 
+  const kartaSdileni = ok
+    ? {
+        title: t["hm.karta.title"]!,
+        inputs: fill(t["hm.karta.inputs"], { max: kg(maxKg), rozvor: mmText(L) }),
+        primary: { label: t["hm.celkem"]!, value: cele(ok.celkemKg), unit: "kg" },
+        secondary: [
+          { label: t["hm.rezerva"]!, value: cele(ok.rezervaKg), unit: "kg" },
+          ...(ok.predniKg !== null && ok.zadniKg !== null
+            ? [
+                { label: t["hm.predni"]!, value: cele(ok.predniKg), unit: "kg" },
+                { label: t["hm.zadni"]!, value: cele(ok.zadniKg), unit: "kg" },
+              ]
+            : []),
+        ],
+      }
+    : null;
+
   const zCestyVety = [
     ahCesta !== null ? fill(t["hm.zCestyBaterie"], { ah: fmt(ahCesta, 0) }) : "",
     litryCesty("vodaCistaL") !== null || litryCesty("vodaSedaL") !== null ? t["hm.zCestyVoda"] : "",
@@ -638,8 +709,16 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
                 fill(t[ok.rezervaKg >= 0 ? "hm.zMax" : "hm.zMaxNad"], { max: kg(maxKg), r: kg(Math.abs(ok.rezervaKg)) }) +
                 (vazeni ? "" : `${NBSP}· ${t["hm.zMaxOdhad"]}`),
             }}
+            secondary={[
+              ok.podilPredniProc !== null
+                ? { label: t["hm.podil"], value: fmt(ok.podilPredniProc, 0), unit: "%", note: t["hm.podilNote"] }
+                : { label: t["hm.podil"], value: t["hm.ax.nezjisteno"] ?? "–", note: t["hm.podilNoteOdhad"] },
+            ]}
             status={status}
           >
+            <div className="hm__sdileni" role="group" aria-label={t["hm.h2dal"]}>
+              <Sdileni t={t} karta={kartaSdileni} />
+            </div>
             <AxleLoadView
               label={t["hm.ax.label"]!}
               summary={souhrnVeta}
@@ -787,30 +866,6 @@ export function KalkHmotnost({ t, priklady }: { t: Texts; priklady: PrikladHmotn
             </p>
           </section>
         ) : null}
-        <section className="hm__predat" aria-labelledby="hm-h-dal">
-          <h2 id="hm-h-dal">{t["hm.h2dal"]}</h2>
-          <Sdileni
-            t={t}
-            karta={
-              ok
-                ? {
-                    title: t["hm.karta.title"]!,
-                    inputs: fill(t["hm.karta.inputs"], { max: kg(maxKg), rozvor: mmText(L) }),
-                    primary: { label: t["hm.celkem"]!, value: cele(ok.celkemKg), unit: "kg" },
-                    secondary: [
-                      { label: t["hm.rezerva"]!, value: cele(ok.rezervaKg), unit: "kg" },
-                      ...(ok.predniKg !== null && ok.zadniKg !== null
-                        ? [
-                            { label: t["hm.predni"]!, value: cele(ok.predniKg), unit: "kg" },
-                            { label: t["hm.zadni"]!, value: cele(ok.zadniKg), unit: "kg" },
-                          ]
-                        : []),
-                    ],
-                  }
-                : null
-            }
-          />
-        </section>
         <p className="cx-hint">{t["hm.podklad"]}</p>
       </div>
 

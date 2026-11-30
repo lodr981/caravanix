@@ -1,13 +1,16 @@
 {
   "site.name": "Caravanix",
   "home.title": "Caravanix",
-  "home.seoTitle": "Caravanix – elektroinstalace obytné dodávky pro laiky",
-  "home.lead": "Průvodce elektroinstalací pro obytné dodávky, karavany a chaty. Kalkulačky spočítají kabely, pojistky a baterii; vy rozhodujete.",
+  "home.seoTitle": "Caravanix – přestavba dodávky: elektřina, izolace, voda",
+  "home.lead": "Průvodce přestavbou obytné dodávky pro laiky: elektřina, izolace, voda a hmotnost. Kalkulačky spočítají kabely, baterii, kondenzaci i nápravy; vy rozhodujete.",
   "a11y.skip": "Přeskočit na obsah",
   "header.brandLabel": "Caravanix, úvodní stránka",
   "header.navLabel": "Hlavní navigace",
   "theme.toDark": "Tmavý režim",
   "theme.toLight": "Světlý režim",
+  "theme.toDarkShort": "Tmavý",
+  "theme.toLightShort": "Světlý",
+  "header.hledat": "Hledat",
   "footer.notice": "Caravanix je průvodce a podklad pro montáž, ne revize ani podepsaný projekt.",
   "footer.meta": "Caravanix, první alfa.",
   "home.draftWord": "Zkušební verze",
@@ -25,49 +28,57 @@
       "href": "/cs/kalkulacka-sobestacnosti/",
       "nazev": "Soběstačnost",
       "text": "Jak dlouho vydržíte bez přípojky a co pomůže nejvíc.",
-      "tlacitko": "Spočítat soběstačnost"
+      "tlacitko": "Spočítat soběstačnost",
+      "hledat": "soběstačnost výdrž bez přípojky kolik dní solár baterie"
     },
     {
       "href": "/cs/kalkulacka-spotrebicu/",
       "nazev": "Spotřebiče a vaření",
       "text": "Kolik energie za den spotřebujete a kolik toho uvaříte z baterie.",
-      "tlacitko": "Spočítat spotřebu"
+      "tlacitko": "Spočítat spotřebu",
+      "hledat": "spotřeba spotřebiče watthodiny lednice vaření indukce kolik energie"
     },
     {
       "href": "/cs/kalkulacka-baterie/",
       "nazev": "Velikost baterie",
       "text": "Jak velkou baterii potřebujete a kolik vydrží ta vaše.",
-      "tlacitko": "Spočítat baterii"
+      "tlacitko": "Spočítat baterii",
+      "hledat": "baterie kapacita ah lifepo4 lithium velikost"
     },
     {
       "href": "/cs/nastaveni-lifepo4/",
       "nazev": "Nastavení LiFePO4",
       "text": "Jaké napětí nastavit v nabíječích, mráz, vyvažování a na co nezapomenout.",
-      "tlacitko": "Nastavit nabíjení"
+      "tlacitko": "Nastavit nabíjení",
+      "hledat": "lifepo4 nastavení nabíječe absorpce float bms mráz"
     },
     {
       "href": "/cs/kalkulacka-solaru/",
       "nazev": "Zapojení soláru",
       "text": "Do série, nebo paralelně? A vydrží regulátor napětí panelů v mrazu?",
-      "tlacitko": "Zkontrolovat zapojení"
+      "tlacitko": "Zkontrolovat zapojení",
+      "hledat": "solár panely série paralelně regulátor mppt"
     },
     {
       "href": "/cs/kalkulacka-boosteru/",
       "nazev": "Booster",
       "text": "Kolik dobijete z alternátoru při jízdě.",
-      "tlacitko": "Spočítat nabíjení"
+      "tlacitko": "Spočítat nabíjení",
+      "hledat": "booster dc-dc alternátor nabíjení z jízdy"
     },
     {
       "href": "/cs/kalkulacka-menice/",
       "nazev": "Měnič 230 V",
       "text": "Jaký trvalý výkon musí měnič zvládnout a kolik bere z baterie.",
-      "tlacitko": "Spočítat měnič"
+      "tlacitko": "Spočítat měnič",
+      "hledat": "měnič 230 v invertor výkon"
     },
     {
       "href": "/cs/kalkulacka-prurezu/",
       "nazev": "Průřez kabelu a pojistka",
       "text": "Jak silný kabel a jakou pojistku potřebuje spotřebič.",
-      "tlacitko": "Spočítat průřez"
+      "tlacitko": "Spočítat průřez",
+      "hledat": "kabel průřez pojistka vodič mm² ampéry délka úbytek"
     }
   ],
   "nav.spotrebice": "Spotřebiče",
@@ -85,25 +96,29 @@
       "href": "/cs/dodavky/",
       "nazev": "Katalog dodávek",
       "text": "Motory 2006–2026: rozvody, oleje, intervaly, slabá místa a mýty se zdroji.",
-      "tlacitko": "Projít katalog"
+      "tlacitko": "Projít katalog",
+      "hledat": "dodávka motor rozvod řetěz řemen olej servis interval ducato jumper boxer transporter crafter sprinter master trafic vito ojetina koupě"
     },
     {
       "href": "/cs/kalkulacka-izolace/",
       "nazev": "Izolace a kondenzace",
       "text": "Kde se ve stěně sráží voda, kolik tepla uteče a kolik větrat.",
-      "tlacitko": "Spočítat stěnu"
+      "tlacitko": "Spočítat stěnu",
+      "hledat": "izolace kondenzace rosný bod vlhkost plíseň parozábrana kape strop větrání stěna"
     },
     {
       "href": "/cs/plan-vody/",
       "nazev": "Voda na cestu",
       "text": "Na kolik dní vystačí čistá voda a kdy bude plná šedá.",
-      "tlacitko": "Naplánovat vodu"
+      "tlacitko": "Naplánovat vodu",
+      "hledat": "voda nádrž čistá šedá kolik vody litry sprcha čerpadlo dny týden víkend dovolená cesta"
     },
     {
       "href": "/cs/hmotnost-a-napravy/",
       "nazev": "Hmotnost a nápravy",
       "text": "Vejdete se do 3,5 t a unese to každá náprava?",
-      "tlacitko": "Spočítat hmotnost"
+      "tlacitko": "Spočítat hmotnost",
+      "hledat": "hmotnost 3,5 t tuny váha náprava přetížení nosič kola technický průkaz vážení"
     }
   ],
   "home.stavba.h2": "Stavíte vůz?",

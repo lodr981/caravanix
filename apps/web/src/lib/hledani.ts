@@ -163,8 +163,9 @@ function varianty(ix: Index, s: string, posledni: boolean, synonymaKmenu: Set<st
   if (posledni && s.length >= 2) {
     for (const x of ix.slovnik) if (x.startsWith(s) || x.startsWith(k)) pridej(x, x === k ? 1 : 0.7);
   }
-  if (s.length >= 4 && !alt.has(k)) {
-    const mez = s.length >= 7 ? 2 : 1;
+  // Překlepy jen u delších slov a jen když slovo nemá přesnou ani předponovou shodu (nález revize S19: příliš volné).
+  if (s.length >= 5 && alt.size === 0) {
+    const mez = s.length >= 8 ? 2 : 1;
     for (const x of ix.slovnik) {
       if (x[0] !== k[0] && x[0] !== s[0]) continue;
       const d = Math.min(vzdalenost(k, x, mez), vzdalenost(s, x, mez));
@@ -189,20 +190,25 @@ function synonymaDotazu(ix: Index, kmeny: string[]): Map<number, Set<string>> {
 
 // Slova bez obsahu (normalizovaná); z dotazu se vynechají, pokud v něm zbude něco jiného.
 const BEZ_OBSAHU = new Set(
-  "a i v ve na do se si je jsou k ke s z ze o u pro jak jaky jaka jake jakou co kde kdy proc to ten ta mi me muj moje nebo ale by bych kdyz ktery ktera ktere od po pri za nez mam mate muzu lze".split(" "),
+  "a i v ve na do se si je jsou k ke s z ze o u pro jak jaky jaka jake jakou co kde kdy proc to ten ta mi me muj moje nebo ale by bych kdyz ktery ktera ktere od po pri za nez mam mate muzu lze kolik".split(" "),
 );
 
 export function hledej(ix: Index, dotaz: string, limit = 20): Vysledek[] {
   const vse = slova(dotaz);
-  const s = vse.some((x) => !BEZ_OBSAHU.has(x)) ? vse.filter((x) => !BEZ_OBSAHU.has(x)) : vse;
+  // Bez slov bez obsahu a bez krátkých čísel („3“ a „5“ z „3,5 t“), pokud zbude něco jiného.
+  const obsah = vse.filter((x) => !BEZ_OBSAHU.has(x) && !/^\d{1,2}$/.test(x));
+  const s = obsah.length ? obsah : vse;
   if (s.length === 0) return [];
   const kmeny = s.map(kmen);
   const syn = synonymaDotazu(ix, kmeny);
   const skore = new Map<number, number>();
   const pokryti = new Map<number, number>();
   const shody = new Map<number, Set<string>>();
+  let neznameSlovo = false;
   s.forEach((slovo, i) => {
     const alt = varianty(ix, slovo, i === s.length - 1, syn.get(i) ?? new Set());
+    // Slovo, které na webu nemá žádnou shodu (např. značka, kterou nemáme): poctivě nic, ne náhodné výsledky.
+    if (alt.length === 0 && slovo.length >= 4 && !/^\d+$/.test(slovo)) neznameSlovo = true;
     const nejlepsi = new Map<number, number>();
     for (const a of alt) {
       const idf = ix.idf.get(a.kmen) ?? 0;
@@ -219,6 +225,7 @@ export function hledej(ix: Index, dotaz: string, limit = 20): Vysledek[] {
       pokryti.set(doc, (pokryti.get(doc) ?? 0) + 1);
     }
   });
+  if (neznameSlovo) return [];
   // Dokumenty se všemi slovy dotazu dostanou velký bonus (AND), ostatní zůstanou jako záloha (OR).
   const vysledky = [...skore].map(([doc, sk]) => {
     const vse = pokryti.get(doc) === s.length;
@@ -226,7 +233,10 @@ export function hledej(ix: Index, dotaz: string, limit = 20): Vysledek[] {
     return { doc, skore: sk * BONUS_TYPU[d.typ] * (vse ? 3 : (pokryti.get(doc)! / s.length)) };
   });
   vysledky.sort((a, b) => b.skore - a.skore);
-  return vysledky.slice(0, limit).map(({ doc, skore: sk }) => {
+  // Slabé výsledky ořízneme: méně než pětina nejlepšího skóre laika jen mate (revize S19).
+  const nejlepsi = vysledky[0]?.skore ?? 0;
+  const silne = vysledky.filter((v) => v.skore >= nejlepsi * 0.3);
+  return silne.slice(0, limit).map(({ doc, skore: sk }) => {
     const d = ix.docs[doc]!;
     const u = uryvek(d, [...(shody.get(doc) ?? [])]);
     return { doc: d, skore: sk, uryvek: u.text, zvyrazneni: u.rozsahy, shody: [...(shody.get(doc) ?? [])] };

@@ -1,9 +1,14 @@
 ---
 // Lekce příručky (content/cs/lekce/*.md). PRACOVNÍ VERZE pro lokální alfu: noindex a štítek, dokud obsah neprojde kontrolou.
 import Zaklad from "../../../layouts/Zaklad.astro";
-import { Notice } from "@caravanix/ui";
+import { Comic, Notice } from "@caravanix/ui";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { komiks as nactiKomiks } from "../../../lib/obrazky.ts";
+import komiksy from "../../../../../../content/cs/komiksy.json";
 import Cesta from "../../../components/cesta/Cesta.astro";
 import c from "../../../../../../content/cs/cesta.json";
+import cs from "../../../../../../content/cs/cesta-stavba.json";
 import { getCollection, render } from "astro:content";
 import t from "../../../../../../content/cs/lekce.json";
 
@@ -15,7 +20,30 @@ export async function getStaticPaths() {
 const { lekce } = Astro.props;
 const { Content } = await render(lekce);
 const d = lekce.data;
-const krok = c.kroky.find((k) => k.lekce.includes(lekce.id))?.id;
+// Příručka patří do cesty podle tématu (elektřina / stavba vozu); krok podle seznamu lekcí kroku.
+const cesta = d.tema === "stavba" ? "stavba" : "elektrina";
+const krok = (cesta === "stavba" ? cs : c).kroky.find((k) => k.lekce.includes(lekce.id))?.id;
+// Komiks nad textem (docs/design/STAVBA.md, oddíl 5): jen když ilustrátor dodal všechna políčka.
+const komiks = d.komiks && d.komiks in komiksy ? nactiKomiks(d.komiks as keyof typeof komiksy) : null;
+// Rozměr ilustrace z hlavičky souboru webp (scény jsou 3 : 2 nebo starší 1184 × 896), ať se místo rezervuje přesně.
+function rozmerWebp(cesta: string): [number, number] {
+  for (const koren of ["public/obrazky", "apps/web/public/obrazky"]) {
+    try {
+      const b = readFileSync(resolve(process.cwd(), koren, `${cesta}-1200.webp`));
+      const typ = b.toString("ascii", 12, 16);
+      if (typ === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+      if (typ === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+      if (typ === "VP8L") {
+        const v = b.readUInt32LE(21);
+        return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)];
+      }
+    } catch {
+      // další kořen
+    }
+  }
+  return [1184, 896];
+}
+const [obrSirka, obrVyska] = d.obrazek ? rozmerWebp(d.obrazek.cesta) : [0, 0];
 ---
 
 <Zaklad
@@ -35,7 +63,7 @@ const krok = c.kroky.find((k) => k.lekce.includes(lekce.id))?.id;
     <Notice kind="warn" word={t["draft.word"]}>
       <p>{t["draft.text"]}</p>
     </Notice>
-    <Cesta pozice="nahore" krok={krok} />
+    <Cesta pozice="nahore" krok={krok} cesta={cesta} />
     {d.mytus && <p class="lekce-mytus cx-muted"><span class="lekce-mytus-stitek">{t["mytus.label"]}</span> {d.mytus}</p>}
     <h1>{d.titulek}</h1>
     <p class="cx-lead lekce-zasada">{d.zasada}</p>
@@ -44,13 +72,20 @@ const krok = c.kroky.find((k) => k.lekce.includes(lekce.id))?.id;
         <img
           class="lekce-obrazek"
           src={`/obrazky/${d.obrazek.cesta}-1200.webp`}
-          srcset={`/obrazky/${d.obrazek.cesta}-600.webp 600w, /obrazky/${d.obrazek.cesta}-1200.webp 1184w`}
+          srcset={`/obrazky/${d.obrazek.cesta}-600.webp 600w, /obrazky/${d.obrazek.cesta}-1200.webp ${obrSirka}w`}
           sizes="(min-width: 760px) 44rem, 100vw"
           alt={d.obrazek.alt}
-          width="1184"
-          height="896"
+          width={obrSirka}
+          height={obrVyska}
           decoding="async"
         />
+      )
+    }
+    {
+      komiks && (
+        <div class="lekce-komiks">
+          <Comic title={komiks.title} label={komiks.label} panels={komiks.panels.map((p) => ({ ...p, width: 1200, height: 800 }))} />
+        </div>
       )
     }
     <div class="lekce-text">
@@ -75,7 +110,7 @@ const krok = c.kroky.find((k) => k.lekce.includes(lekce.id))?.id;
       ))}
     </p>
   </article>
-  <Cesta pozice="dole" krok={krok} lekce={lekce.id} />
+  <Cesta pozice="dole" krok={krok} lekce={lekce.id} cesta={cesta} />
 </Zaklad>
 
 <style>
@@ -96,6 +131,11 @@ const krok = c.kroky.find((k) => k.lekce.includes(lekce.id))?.id;
   }
   .lekce h1 {
     margin-block: var(--cx-space-2) var(--cx-space-4);
+  }
+  .lekce-komiks {
+    margin-block: var(--cx-space-6) var(--cx-space-5);
+    padding: var(--cx-space-5) 0;
+    border-block: 1px solid var(--cx-line);
   }
   .lekce-obrazek {
     display: block;

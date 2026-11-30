@@ -7,6 +7,7 @@ import { getCollection } from "astro:content";
 import t from "../../../../../content/cs/stavba.json";
 import c from "../../../../../content/cs/cesta-stavba.json";
 import { obrazek } from "../../lib/obrazky.ts";
+import { odkazyHtml } from "../../lib/odkazy.ts";
 
 const lekce = (await getCollection("lekceCs")).filter((l) => l.data.tema === "stavba").sort((a, b) => a.data.poradi - b.data.poradi);
 const scena = obrazek("scena-dilna");
@@ -38,6 +39,14 @@ const scena = obrazek("scena-dilna");
       ))}
     </ol>
 
+    <h2>{t["poradi.h2"]}</h2>
+    <p class="cx-muted">{t["poradi.lead"]}</p>
+    <ol class="stavba__poradi">
+      {(t.poradi as string[]).map((x) => <li set:html={odkazyHtml(x, Astro.url.pathname)} />)}
+    </ol>
+    <p class="stavba__pozn" set:html={odkazyHtml(t.plyn, Astro.url.pathname)} />
+    <p class="stavba__pozn" set:html={odkazyHtml(t.topeni, Astro.url.pathname)} />
+
     {lekce.length > 0 && (
       <>
         <h2>{t["lekce.h2"]}</h2>
@@ -57,6 +66,7 @@ const scena = obrazek("scena-dilna");
   .stavba {
     padding-block: 1.5rem 4rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .stavba__scena img {
@@ -75,7 +85,7 @@ const scena = obrazek("scena-dilna");
   }
   .stavba__krok {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0.9rem;
     align-items: center;
     min-height: 5rem;
@@ -86,6 +96,19 @@ const scena = obrazek("scena-dilna");
     color: var(--cx-text);
     text-decoration: none;
     box-shadow: var(--cx-shadow-sm);
+  }
+  /* při 200 % (úzký sloupec): číslo a šipka nahoře, text pod nimi přes celou šířku karty */
+  @media (max-width: 15rem) {
+    .stavba__krok {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .stavba__text {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    .stavba__krok :global(.stavba__sipka) {
+      justify-self: end;
+    }
   }
   .stavba__krok:hover {
     border-color: var(--cx-border);
@@ -107,6 +130,17 @@ const scena = obrazek("scena-dilna");
   .stavba__text {
     display: grid;
     gap: 0.2rem;
+  }
+  .stavba__poradi {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.4rem;
+  }
+  .stavba__pozn {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--cx-copper);
+    border-radius: 0.5rem;
+    background: var(--cx-surface);
   }
   .stavba__sipka {
     color: var(--cx-accent-text);

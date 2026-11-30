@@ -210,5 +210,11 @@
   "krit.mamH": "Co kabel omezuje",
   "krit.mamOteplenNote": "pojistka nejvýš {max} A",
   "krit.mamUbytekNote": "úbytek nejvýš {d} % na {m} m",
-  "krit.mamZaver": "Platí menší z obou proudů."
+  "krit.mamZaver": "Platí menší z obou proudů.",
+  "spol.poslat": "Poslat odkaz",
+  "spol.poslatHint": "Poslat otevře sdílení vašeho zařízení, třeba WhatsApp, Messenger nebo zprávy. Odkaz otevře stejné zadání i výsledek.",
+  "spol.poslatText": "{co}: {vysledek}",
+  "spol.rucne": "Tento prohlížeč nedovolil odkaz zkopírovat. Je označený v poli níže: zkopírujte ho (na telefonu podržte prst v poli a zvolte Kopírovat) a vložte do zprávy.",
+  "spol.rucneSlovo": "Zkopírujte ručně",
+  "spol.rucneLabel": "Odkaz na výsledek"
 }

@@ -1,7 +1,7 @@
 ---
 // Úvodní stránka interní alfy: rozcestník na hotové kalkulačky. Hlavní kalkulačka (soběstačnost, první v seznamu) má výraznou kartu.
 import Zaklad from "../../layouts/Zaklad.astro";
-import { IconArrowRight, IconBattery, IconCable, IconBolt, IconFuse, IconInverter, IconPlug, IconSolarPanel, IconSun, IconVan, Notice } from "@caravanix/ui";
+import { IconArrowRight, IconBattery, IconCable, IconBolt, IconFuse, IconInverter, IconPlug, IconScale, IconSolarPanel, IconSun, IconVan, IconWallLayers, IconWaterCanister, Notice } from "@caravanix/ui";
 import { getCollection } from "astro:content";
 
 const lekce = (await getCollection("lekceCs")).sort((a, b) => a.data.poradi - b.data.poradi);
@@ -36,7 +36,16 @@ const IKONY: Record<string, typeof IconBattery> = {
   "/cs/kalkulacka-boosteru/": IconBolt,
   "/cs/kalkulacka-menice/": IconInverter,
   "/cs/kalkulacka-prurezu/": IconCable,
+  "/cs/dodavky/": IconVan,
+  "/cs/kalkulacka-izolace/": IconWallLayers,
+  "/cs/plan-vody/": IconWaterCanister,
+  "/cs/hmotnost-a-napravy/": IconScale,
 };
+// Pás „Stavíte vůz?“: scéna dílny od ilustrátora (stejná jako na /cs/stavba/), jen když je dodaná.
+// Bez loading="lazy" (12–34 kB): snímek celé stránky ve vizuálních testech ji pak má vždy stejně.
+import { obrazek } from "../../lib/obrazky.ts";
+import tst from "../../../../../content/cs/stavba.json";
+const dilna = obrazek("scena-dilna");
 const [hlavni, ...ostatni] = t["home.kalk"];
 const HlavniIkona = IKONY[hlavni.href] ?? IconVan;
 const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | undefined;
@@ -101,9 +110,20 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
     </ol>
   </section>
   <section class="cx-wrap postup postup--stavba" id="stavba" aria-labelledby="stavba-h">
-    <h2 id="stavba-h">{t["home.stavba.h2"]}</h2>
-    <p class="cx-lead cx-muted">{t["home.stavba.lead"]}</p>
-    <ol class="postup__kroky">
+    <div class="postup__hlava">
+      {
+        dilna && (
+          <picture class="postup__maskot">
+            <img src={dilna.srcSmall} srcset={`${dilna.srcSmall} 600w, ${dilna.src} 1200w`} sizes="(min-width: 760px) 22rem, 100vw" alt={tst.scenaAlt} width="600" height="400" decoding="async" fetchpriority="low" />
+          </picture>
+        )
+      }
+      <div>
+        <h2 id="stavba-h">{t["home.stavba.h2"]}</h2>
+        <p class="cx-lead cx-muted">{t["home.stavba.lead"]}</p>
+      </div>
+    </div>
+    <ol class:list={["postup__kroky", { "postup__kroky--4": tcs.kroky.length === 4 }]}>
       {
         tcs.kroky.map((k, i) => (
           <li>
@@ -198,7 +218,10 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
           <article class="karta">
             <h3 class="karta__nazev">
               <span class="ikona">
-                <IconVan className="cx-icon" />
+                {(() => {
+                  const Ikona = IKONY[k.href] ?? IconVan;
+                  return <Ikona className="cx-icon" />;
+                })()}
               </span>
               <span>{k.nazev}</span>
             </h3>
@@ -244,6 +267,7 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
   .postup {
     padding-block: var(--cx-space-7);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--cx-space-6);
   }
   .postup__hlava {
@@ -318,6 +342,17 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
     gap: var(--cx-space-3);
     counter-reset: none;
   }
+  /* Čtyři kroky: na tabletu 2 × 2, na desktopu 4 v řadě (ne 3 + 1). Jiný počet má výchozí mřížku. */
+  @media (min-width: 40rem) {
+    .postup__kroky--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .postup__kroky--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
   .postup__krok {
     display: flex;
     gap: var(--cx-space-3);
@@ -347,9 +382,15 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
     color: var(--cx-bg);
     font-weight: 700;
   }
+  /* text pod číslo, když vedle něj není místo (200 %) */
+  .postup__krok {
+    flex-wrap: wrap;
+  }
   .postup__text {
+    flex: 1 1 7rem;
     display: grid;
     gap: var(--cx-space-1);
+    min-width: 0;
   }
   .karty {
     display: grid;
@@ -506,12 +547,19 @@ const stitek = (t as Record<string, unknown>)["home.hlavniStitek"] as string | u
     background: var(--cx-display-accent);
   }
 
+  /* při 200 % menší vnitřní okraj karty, ať se vejde delší slovo názvu */
+  @media (max-width: 15rem) {
+    .karty .karta {
+      padding: var(--cx-space-3);
+    }
+  }
   .karta {
     background: var(--cx-surface);
     border: 1px solid var(--cx-line);
     border-radius: var(--cx-radius-lg);
     padding: var(--cx-space-5);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     gap: var(--cx-space-3);
     justify-items: start;

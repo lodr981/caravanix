@@ -6,6 +6,18 @@
   "souvisi": "Další kalkulačky k tomuto kroku",
   "kroky": [
     {
+      "id": "zacatek",
+      "href": "/cs/lekce/prestavba-dodavky-stk/",
+      "nazev": "Než začnete",
+      "otazka": "Co si domluvit se zkušebnou, než vezmete do ruky vrtačku?",
+      "lekce": [
+        "prestavba-dodavky-stk"
+      ],
+      "stranky": [
+        "/cs/lekce/prestavba-dodavky-stk/"
+      ]
+    },
+    {
       "id": "dodavka",
       "href": "/cs/dodavky/",
       "nazev": "Dodávka",

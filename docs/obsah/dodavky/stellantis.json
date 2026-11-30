@@ -18,7 +18,7 @@
         "fiat-2-3-multijet-f1ae",
         "f1c-3-0-multijet-hdi"
       ],
-      "poznamka": "Motory Euro 4 a 5, olej Fiat 9.55535 N2 nebo S1. Rozvod 2.3 je řemen, výměna nejpozději po 5 letech i bez nájezdu. Comfort-Matic od 2008.",
+      "poznamka": "Motory Euro 4 a 5, olej podle normy Fiat 9.55535-N2 nebo S1. Rozvod 2.3 je řemen: mění se podle kilometrů, ale nejpozději po 5 letech, i když vůz skoro nejezdí. Automatizovaná převodovka Comfort-Matic od 2008.",
       "zdroje": [
         {
           "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
@@ -57,7 +57,7 @@
         "fiat-2-3-multijet-ii-f1agl",
         "f1c-3-0-multijet-hdi"
       ],
-      "poznamka": "Euro 5 až 6, od 2019 AdBlue u 2.3. Ducato 2016-2021 uvádí ADAC mezi nejhoršími v dodávkách.",
+      "poznamka": "Euro 5 až 6, od 2019 má 2.3 AdBlue. Statistika poruch ADAC 2026 řadí Ducato 2016–2021 mezi nejhorší dodávky; hodnotí celý vůz, ne motor (podrobnosti u motoru 2.3 Multijet II / III).",
       "zdroje": [
         {
           "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
@@ -94,7 +94,7 @@
       "motory": [
         "dw12ru-2-2-multijet3-bluehdi"
       ],
-      "poznamka": "Nový 2.2 Multijet3 nahradil 2.3, Euro 6d-Final, devítistupňový automat v nabídce. Druhý facelift 2024 podle zadání, v našich zdrojích potvrzen jen ADAC katalogem (model 07/2025). Elektrický e-Ducato jen zmíněn, údaje nenalezeny.",
+      "poznamka": "Nový 2.2 Multijet3 nahradil 2.3, emisní norma Euro 6d-Final, v nabídce je devítistupňový automat. Druhý facelift z roku 2024 potvrzuje v našich zdrojích jen katalog ADAC (model 07/2025). Elektrický e-Ducato zde nerozebíráme, údaje jsme nenašli.",
       "zdroje": [
         {
           "nazev": "SMMT: New Ducato launched with advanced diesel engine (2021, úryvek výsledku)",
@@ -109,7 +109,7 @@
           "stav": "O"
         },
         {
-          "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+          "nazev": "promobil: svolávací akce Ducato a dvojčat u Stellantisu, riziko požáru (4. 3. 2026)",
           "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
           "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
           "stav": "O"
@@ -130,7 +130,7 @@
         "p22dte-2-2-hdi-multijet",
         "f1c-3-0-multijet-hdi"
       ],
-      "poznamka": "Motory 2.2 HDi a 3.0 HDi. Podle TÜV častěji netěsný olej než Ducato.",
+      "poznamka": "Motory 2.2 HDi a 3.0 HDi. Podle redakce promobil (2021) mají pohony Peugeot a Citroën častěji úniky oleje než Ducato, bez čísel.",
       "zdroje": [
         {
           "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
@@ -161,7 +161,7 @@
         "dw12ru-2-2-multijet3-bluehdi",
         "psa-2-0-bluehdi-dw10f"
       ],
-      "poznamka": "Ověřen jen Jumper (Haynes); Boxer stejné motory, vlastní stránka Haynes nebyla otevřena.",
+      "poznamka": "Údaje jsme ověřili jen pro Jumper (Haynes). Boxer má stejné motory, jeho vlastní servisní plán jsme neotevřeli.",
       "zdroje": [
         {
           "nazev": "Haynes: Citroen Jumper III 2006-2025 Maintenance Plans",
@@ -186,10 +186,10 @@
       "motory": [
         "dw12ru-2-2-multijet3-bluehdi"
       ],
-      "poznamka": "Dvojče od 2021; zahrnuto v svolávací akci vratného vedení paliva (kód KTY). Samostatné údaje o motorech nenalezeny.",
+      "poznamka": "Dvojče Ducata od 2021. Týká se ho svolávací akce vratného vedení paliva (vozy 2024–2025, kód akce KTY): před koupí ověřte podle VIN, že je provedená. Samostatné údaje o motorech jsme nenašli.",
       "zdroje": [
         {
-          "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+          "nazev": "promobil: svolávací akce Ducato a dvojčat u Stellantisu, riziko požáru (4. 3. 2026)",
           "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
           "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
           "stav": "O"
@@ -208,7 +208,7 @@
         "psa-1-6-hdi-dv6",
         "psa-2-0-hdi-dw10"
       ],
-      "poznamka": "Haynes udává různé intervaly rozvodu pro bratrské Jumpy (10 let) a Scudo (5 let).",
+      "poznamka": "Zdroje se liší: Haynes udává pro stejné motory u Jumpy výměnu rozvodu po 10 letech, u Scuda po 5 letech. Držte se kratší lhůty.",
       "zdroje": [
         {
           "nazev": "Haynes: Citroen Jumpy III 2006-2015 Maintenance Plans",
@@ -236,7 +236,7 @@
         "psa-1-5-1-6-bluehdi",
         "psa-2-0-bluehdi-dw10f"
       ],
-      "poznamka": "Euro 6 BlueHDi. Svolávací akce AdBlue u vozů 07/2022 až 01/2024 (jen úryvek).",
+      "poznamka": "Motory BlueHDi Euro 6. Svolávací akci AdBlue u vozů vyrobených 07/2022 až 01/2024 známe jen z úryvku; před koupí ověřte podle VIN v servisu, zda se vozu týká a je provedená.",
       "zdroje": [
         {
           "nazev": "Haynes: Citroen Jumpy IV 2016-2025 Maintenance Plans",
@@ -414,7 +414,7 @@
         "typ": "remen",
         "vymenaKm": 144000,
         "vymenaLet": 5,
-        "poznamka": "144 000 km / 60 měsíců; při těžkém provozu 48 měsíců (Haynes, údaje podle Fiat plánu).",
+        "poznamka": "Výměna po 144 000 km nebo 5 letech, co nastane dřív; při těžkém provozu nejpozději po 4 letech (Haynes podle plánu Fiat).",
         "zdroje": [
           {
             "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
@@ -475,7 +475,7 @@
         "typ": "remen",
         "vymenaKm": 180000,
         "vymenaLet": 5,
-        "poznamka": "180 000 km / 60 měsíců (F1AE0481D, 0481N), 192 000 km / 60 měsíců (F1AE3481x); při těžkém provozu 48 měsíců. U F1AE0481D navíc kontrola napnutí po 90 000 km (Haynes). Redakce promobil radí výměnu nejpozději po 7 letech.",
+        "poznamka": "Výměna po 180 000 km nebo 5 letech, co nastane dřív (F1AE0481D a F1AE0481N), u F1AE3481… po 192 000 km nebo 5 letech; při těžkém provozu nejpozději po 4 letech. U F1AE0481D navíc kontrola napnutí po 90 000 km (Haynes podle plánu Fiat). Zdroje se liší: redakce promobil radí výměnu nejpozději po 7 letech. Uvádíme kratší lhůtu z plánu Fiat.",
         "zdroje": [
           {
             "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
@@ -551,7 +551,7 @@
       "myty": [
         {
           "tvrzeni": "Rozvodový řemen se řeší jen podle kilometrů, 10 let nevadí.",
-          "pravda": "Plány Fiat pro tyto motory stanoví výměnu nejpozději po 60 měsících (48 při těžkém provozu) bez ohledu na nájezd; diskuse na fórech se točí kolem výkladu poznámky 5 let / 96 měsíců.",
+          "pravda": "Plán Fiat stanoví výměnu nejpozději po 5 letech (při těžkém provozu po 4 letech), i když vůz skoro nejezdí. Zdroje se liší: redakce promobil píše o 7 letech. Bezpečnější je kratší lhůta z plánu Fiat.",
           "zdroje": [
             {
               "nazev": "Haynes: Fiat Ducato 2006-2015 Maintenance Plans (servisní plány převzaté z údajů výrobce)",
@@ -597,7 +597,7 @@
         "typ": "remen",
         "vymenaKm": 192000,
         "vymenaLet": 5,
-        "poznamka": "192 000 km / 60 měsíců; při těžkém provozu 48 měsíců (Haynes).",
+        "poznamka": "Výměna po 192 000 km nebo 5 letech, co nastane dřív; při těžkém provozu nejpozději po 4 letech (Haynes).",
         "zdroje": [
           {
             "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
@@ -639,7 +639,7 @@
       },
       "pozor": [
         {
-          "text": "ADAC Pannenstatistik 2026 řadí Ducato ročníků 2016-2021 a 2023 mezi nejhorší ve třídě dodávek; statistika neuvádí příčinu podle motoru. Celkově je nejčastější příčinou poruchy startovací baterie (45,4 %).",
+          "text": "Statistika poruch ADAC 2026 řadí Ducato ročníků 2016–2021 a 2023 mezi nejhorší ve třídě dodávek. Hodnotí celý vůz, příčinu podle motoru neuvádí; nejčastější příčinou poruch je podle ADAC u všech aut startovací baterie (45,4 %). Ročník najdete v technickém průkazu; u těchto ročníků se při koupi vyplatí zkontrolovat baterii a servisní historii.",
           "sila": "dolozeno",
           "zdroje": [
             {
@@ -801,7 +801,7 @@
         "typ": "remen",
         "vymenaKm": 144000,
         "vymenaLet": 5,
-        "poznamka": "Haynes se rozcházejí: Ducato DW12RU 144 000 km / 60 měs. (těžký provoz 60 000 km / 36 měs.), Ducato 46356294 a 46356723 150 000 km / 72 měs.; Jumper 2.2 BlueHDi DW12RU 150 000 km / 120 měs. Uvedena konzervativní hodnota; platí návod konkrétního vozu.",
+        "poznamka": "Zdroje se liší (Haynes): Ducato DW12RU 144 000 km nebo 5 let (těžký provoz 60 000 km nebo 3 roky), Ducato 46356294 a 46356723 150 000 km nebo 6 let, Jumper 2.2 BlueHDi DW12RU 150 000 km nebo 10 let. Uvádíme kratší lhůtu; platí návod konkrétního vozu.",
         "zdroje": [
           {
             "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
@@ -841,7 +841,7 @@
       },
       "pozor": [
         {
-          "text": "AdBlue a SCR s DPF (AdBlue nádrž Ducato 180 k 19 l). Konkrétní poruchovost nenalezena.",
+          "text": "Motor má AdBlue (SCR) a filtr pevných částic; nádrž AdBlue u Ducata 180 k má 19 l. Údaje o poruchovosti jsme nenašli.",
           "sila": "nedolozeno",
           "zdroje": [
             {
@@ -853,17 +853,17 @@
           ]
         },
         {
-          "text": "Svolávací akce (2026): vratné vedení paliva u Ducato, Jumper, Boxer, Movano z roku 2024-2025 (vyrobeno v Itálii 6. 11. 2024 až 21. 7. 2025), únik paliva a riziko požáru; oprava 15 až 90 minut.",
+          "text": "Svolávací akce (2026) na vratné vedení paliva: Ducato, Jumper, Boxer a Movano z let 2024–2025 vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, únik paliva a riziko požáru, oprava 15 až 90 minut. Před koupí ověřte podle VIN, že je svolávací akce provedená. Kódy akce: Ducato F52Y, Jumper GN3, Boxer MZA, Movano KTY.",
           "sila": "dolozeno",
           "zdroje": [
             {
-              "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
+              "nazev": "promobil: svolávací akce Ducato a dvojčat u Stellantisu, riziko požáru (4. 3. 2026)",
               "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
               "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
               "stav": "O"
             },
             {
-              "nazev": "web.de: Rückruf Ducato, Jumper, Boxer, Movano, Kraftstoff (výsledek hledání, stránka neotevřena)",
+              "nazev": "web.de: svolávací akce Ducato, Jumper, Boxer, Movano, únik paliva (výsledek hledání, stránka neotevřena)",
               "url": "https://web.de/magazine/auto/rueckruf-ducato-jumper-boxer-movano-kraftstoff-austreten-brandgefahr-42867870",
               "misto": "KBA 17165R / 17167R / 17168R (údaj z úryvku výsledku hledání)",
               "stav": "S"
@@ -871,27 +871,10 @@
           ]
         }
       ],
-      "nedoporucit": {
-        "text": "Vůz z let 2024-2025 kupovat jen s potvrzenou provedenou svolávací akcí na vratné vedení paliva (kódy akce Ducato F52Y, Jumper GN3, Boxer MZA, Movano KTY).",
-        "zdroje": [
-          {
-            "nazev": "promobil: Rückruf Ducato und Co. bei Stellantis, Brandgefahr (4. 3. 2026)",
-            "url": "https://www.promobil.de/werkstatt/ducato-rueckruf-bei-stellantis-brandgefahr-bei-wohnmobilen/",
-            "misto": "vozy 2024 a 2025, vyrobené v Itálii 6. 11. 2024 až 21. 7. 2025, vratné vedení paliva; kódy akce F52Y, GN3, MZA, KTY",
-            "stav": "O"
-          },
-          {
-            "nazev": "web.de: Rückruf Ducato, Jumper, Boxer, Movano, Kraftstoff (výsledek hledání, stránka neotevřena)",
-            "url": "https://web.de/magazine/auto/rueckruf-ducato-jumper-boxer-movano-kraftstoff-austreten-brandgefahr-42867870",
-            "misto": "KBA 17165R / 17167R / 17168R (údaj z úryvku výsledku hledání)",
-            "stav": "S"
-          }
-        ]
-      },
       "myty": [
         {
           "tvrzeni": "Rozvodový řemen u BlueHDi vydrží 10 let, jak je psáno u PSA.",
-          "pravda": "Haynes pro Jumper uvádí 150 000 km / 120 měsíců, pro stejný kód motoru u Ducata 144 000 km / 60 měsíců. Rozdíl nelze vysvětlit z našich zdrojů; řiďte se návodem konkrétního vozu.",
+          "pravda": "Zdroje se liší: Haynes pro Jumper uvádí 150 000 km nebo 10 let, pro stejný kód motoru u Ducata 144 000 km nebo 5 let. Rozdíl z našich zdrojů nevysvětlíme; řiďte se návodem konkrétního vozu, a když ho nemáte, kratší lhůtou.",
           "zdroje": [
             {
               "nazev": "Haynes: Fiat Ducato 2015-2025 Maintenance Plans",
@@ -993,7 +976,7 @@
         "typ": "remen",
         "vymenaKm": 180000,
         "vymenaLet": 5,
-        "poznamka": "Haynes se rozcházejí: Scudo 180 000 km / 60 měs.; Jumpy III 240 000 km / 120 měs. (9HU, 9HH do 6/2012) a 180 000 km / 120 měs. (9HH od 7/2012). Uvedena konzervativní hodnota.",
+        "poznamka": "Zdroje se liší (Haynes): Scudo 180 000 km nebo 5 let; Jumpy III 240 000 km nebo 10 let (9HU, 9HH do 6/2012) a 180 000 km nebo 10 let (9HH od 7/2012). Uvádíme kratší lhůtu.",
         "zdroje": [
           {
             "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
@@ -1035,7 +1018,7 @@
       "myty": [
         {
           "tvrzeni": "Řemen u Jumpy/Expert se mění po 10 letech.",
-          "pravda": "Haynes pro Jumpy III uvádí 120 měsíců, pro bratrský Scudo se stejným motorem 60 měsíců. Rozpor nevysvětlíme; dodržet přísnější interval nebo zjistit u dealera podle VIN.",
+          "pravda": "Zdroje se liší: Haynes pro Jumpy III uvádí 10 let, pro Scudo se stejným motorem 5 let. Rozpor nevysvětlíme; držte se kratší lhůty, nebo si interval zjistěte u autorizovaného servisu podle VIN.",
           "zdroje": [
             {
               "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",
@@ -1067,7 +1050,7 @@
         "typ": "remen",
         "vymenaKm": 180000,
         "vymenaLet": 5,
-        "poznamka": "Scudo 180 000 km / 60 měs.; Jumpy III DW10UTED4 (RHK) 240 000 km / 120 měs. (Haynes). Uvedena konzervativní hodnota.",
+        "poznamka": "Zdroje se liší (Haynes): Scudo 180 000 km nebo 5 let; Jumpy III DW10UTED4 (RHK) 240 000 km nebo 10 let. Uvádíme kratší lhůtu.",
         "zdroje": [
           {
             "nazev": "Haynes: Fiat Scudo 2007-2025 Maintenance Plans",

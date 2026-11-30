@@ -36,7 +36,7 @@ const odkazy = ((aktualni as { dalsiOdkazy?: { href: string; text: string }[] })
 
 {
   pozice === "nahore" ? (
-    <nav class="cesta" aria-label={c.nadpis}>
+    <nav class:list={["cesta", { "cesta--krok-stranky": !Astro.props.krok }]} aria-label={c.nadpis}>
       <p class="cesta__nadpis">
         <span>{c.nadpis}</span>
         <span class="cx-muted">{fill(c.krok, { n: String(i + 1), celkem: String(kroky.length) })}</span>
@@ -106,18 +106,27 @@ const odkazy = ((aktualni as { dalsiOdkazy?: { href: string; text: string }[] })
   .cesta__vse {
     display: none;
   }
+  /* Na stránce kroku se název kroku na telefonu neopakuje (je hned pod tím v nadpisu); v lekci ano. Menší písmo, jeden řádek. */
   @media (max-width: 40rem) {
+    .cesta {
+      margin-block: var(--cx-space-2);
+    }
     .cesta .cesta__kroky {
       display: none;
     }
-    .cesta .cesta__ted {
+    .cesta .cesta__nadpis {
+      align-items: center;
+      gap: 0 var(--cx-space-2);
+      font-size: var(--cx-fs-small);
+    }
+    .cesta:not(.cesta--krok-stranky) .cesta__ted {
       display: inline;
       font-weight: 600;
     }
     .cesta .cesta__vse {
       display: inline-flex;
       align-items: center;
-      min-height: 2.75rem;
+      min-height: var(--cx-tap);
       margin-left: auto;
     }
   }

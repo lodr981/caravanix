@@ -167,6 +167,19 @@ BS 5250 je podle Boyda zdrojem Tab. 1. Sám text BS 5250, DIN 4108, IEA Annex 14
 
 **Nenalezeno v doplňku (bez karty):** λ a μ překližky (EN ISO 10456, tab. 8.2 a 8.3, placeno; ve výsledcích hledání jen nepotvrzené 0,13 a μ 50–300); PE parozábrana s listem (Jutafol N, Dörken Delta: 403 a bez nálezu; nejbližší je Nevoga PE fólie sd ≥ 100 m při 200 µm podle úryvku, list vrátil 403); λ ocelového plechu (EN ISO 10456, jen N); XPS tenké desky 20–40 mm (jen úryvek, URSA 30 mm 0,033 z obchodu); U oken obytných vozů (Dometic S4 uvádí „exzellente Isolierung“, ale žádné číslo; Polyplastic/Polyvision bez čísla) a U jednoduchého skla dodávky. Pro ocel bereme sd jako nekonečné (rozhodnutí, ne karta).
 
+**Doplněk 2 (30. 11. 2026; 14 hledání a 10 otevřených stránek):**
+
+| Veličina | Hodnota | Jednotka | Zdroj | Místo | Stav | Karta |
+| --- | --- | --- | --- | --- | --- | --- |
+| Venkovní vzduch na osobu (CO₂, obytný prostor) | 25 (7 l/s = 25,2; minimum 15) | m³/h na osobu | REHVA Journal (EN 16798-1); tzb-info (ČSN EN 15665/Z1) | REHVA Table 2, kat. II; tzb-info tabulka „Požadavky na větrání obytných prostorů“, řádek dávka na osobu | O (sekundární; sloupce min/doporučeno nejisté) | K-IZOL-0024 |
+| Překližka λ (μ nenalezeno) | 0,12 (jiné zdroje v úryvcích 0,13; μ 70/200 neověřeno) | W/(m·K) | datasheet překližky v23-02 | Technical characteristics | O (λ), N (μ) | K-IZOL-0025 |
+| PIR Puren FD-L λD / μ jádra | 0,022–0,023 / 40–200 | W/(m·K) / – | Puren TL 12/2020 | tabulka, λD; řádek „Faktor difúzního odporu (PIR-jádro)“ EN 12086 | O | K-IZOL-0026 |
+| Vzduchová mezera, uzavřená, zima | svisle 0,15 (10 mm), 0,18 (25–50 mm); vodorovně nahoru 0,15–0,16; dolů 0,15 / 0,19 / 0,21 | m²·K/W | tzb-info, nápověda výpočtu U | tabulka R_cv,p | O (norma stránkou nepřipsána) | K-IZOL-0027 |
+| Okno jednoduché sklo | 4,50 / 5,20 (norm. / výpočt.) | W/(m²·K) | ČSN 73 0540-3 (1994) přes tzb-info | řádek 1.1 | O (zrušená edice) | K-IZOL-0028 |
+| Zdvojené okno, dvě skla (náhrada za akrylát) | 2,40 / 2,80 | W/(m²·K) | tamtéž | řádek 2.1 | O (analogie) | K-IZOL-0029 |
+
+**Nenalezeno v Doplňku 2:** návrhová λ a μ překližky z EN ISO 10456 / ČSN 73 0540-3 (tabulky placené; úryvky 0,13 a 70/200 z EN 13986 příkladu a SEAI tabulky jsem neotevřel nebo vrátily 403); μ PET vlny či desky (jen K-IZOL-0022, μ nečitelné); μ PIR s hliníkovou fólií (jen jádro); U akrylátového okna obytného vozu; nezávislé potvrzení EN ISO 6946 pro vzduchovou mezeru. Zvláštní hodnotu pro ložnici (spánek) zdroj neuvádí.
+
 Karty třídy A: **K-IZOL-0014** (bezpečnostní větrání se nezakrývá), **K-IZOL-0015** (topidlo a vařič bez odvodu spalin).
 
 ---
