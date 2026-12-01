@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0009
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Obsah kazetové toalety s chemickým přípravkem se nevylévá do běžného odpadu, ale na odpadní stanici (výlevku) nebo do toalety napojené na kanalizaci. Dávku chemie volte podle návodu výrobce. Separační toaleta chemii nepotřebuje, tuhý obsah patří v pytli do domovního odpadu, moč do toalety napojené na kanalizaci."
 hodnota: null
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0009-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: Thetford C2–C4 návod (VO-8) dává stejné pravidlo (domácí chemie ne, vylévat na výlevku). Ani ADAC, ani Thetford přehled neříkají nic o formaldehydu. Elsan a Dometic: jen prodejci, rozpor v dávkování (30, 60, 75 ml / 10 l). Zákonná pravidla pro vylévání v ČR jsem nenašel.

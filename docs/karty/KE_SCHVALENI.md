@@ -638,105 +638,105 @@ Karty třídy A pro nástroje a příručky Stavby, všechny ověřené 30. 11. 
 
 ## K-IZOL-0014
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Trvalé (bezpečnostní) větrací otvory v obytném vozidle se nikdy neucpávají, nezalepují ani nezakrývají izolací, nábytkem ani zimními krytkami, protože hrozí otrava a udušení.
 **Nález ověřovatele:** `docs/karty/nalezy/K-IZOL-0014-2026-11-30.md`
 
 ## K-IZOL-0015
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Plynové topidlo ani vařič bez odvodu spalin se v obytném vozidle nepoužívá k vytápění: vydává spaliny (včetně oxidu uhelnatého) a vodní páru do prostoru a spotřebovává kyslík.
 **Nález ověřovatele:** `docs/karty/nalezy/K-IZOL-0015-2026-11-30.md`
 
 ## K-VODA-0001
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Okruh čisté vody se před prvním použitím, po delší odstávce a nejméně jednou za rok nejdřív vypustí a mechanicky vyčistí (nádrž), potom se vydezinfikuje přípravkem podle návodu výrobce a nakonec důkladně propláchne čistou vodou.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0001-2026-11-30.md`
 
 ## K-VODA-0002
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Dávku a dobu působení čisticího nebo dezinfekčního přípravku do vodního okruhu vždy převezměte z etikety nebo návodu konkrétního přípravku, protože se mezi přípravky liší o řády (např. 5 g / 10 l při 4–6 h u Multiman Blackbox, 15 g / 10 l při 2 h u H11 Plus, 500 ml / 50 l při 24 h u Biolysan).
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0002-2026-11-30.md`
 
 ## K-VODA-0003
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Stříbrné ionty (Micropur Classic) vodu jen konzervují: 1 ml tekutého přípravku na 10 l čiré vody, doba působení 120 minut, konzervace až 6 měsíců, jen pro čistou nádrž a čirou vodu. Zkažená nebo zakalená voda se stříbrem pitnou nestane.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0003-2026-11-30.md`
 
 ## K-VODA-0004
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Micropur Forte (troklosen sodný se stříbrem) se dávkuje jednou tabletou na 1 litr čiré vody. Tableta se nechá 10 minut rozpustit, protřepe se a nechá se působit dalších 20 minut; při studené vodě nebo podezření na Giardia aspoň 2 hodiny. Zakalená voda se nejdřív filtruje.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0004-2026-11-30.md`
 
 ## K-VODA-0005
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Do bojleru Truma nepoužívejte přípravky s chlórem. Truma doporučuje odvápnění a dezinfekci celého vodního systému speciálními přípravky z campingového obchodu nebo běžnou kyselinou citronovou či octovou esencí, po působení důkladně propláchnout.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0005-2026-11-30.md`
 
 ## K-VODA-0006
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Hadice a součásti, které přicházejí do styku s pitnou vodou (plnicí hadice, rozvod, kanystry), musí být určené pro pitnou vodu (zkouška DVGW W 270 a posouzení podle KTW-BWGL), čisté, neprůhledné a nepoškozené. Zahradní hadice a hadice na pračky se nesmějí používat.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0006-2026-11-30.md`
 
 ## K-VODA-0007
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Legionely se množí ve vodě o teplotě 25 až 50 °C. U vodních rozvodů v budovách se proto požaduje teplá voda aspoň 55 °C a na výstupu z ohřívače aspoň 60 °C a výměna vody v rozvodu do 72 hodin; v obytném voze se bojler při delším stání doporučuje prohřát (Truma: nad 60 °C po dobu delší než 50 minut bez odběru) a stojící vodu vypustit.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0007-2026-11-30.md`
 
 ## K-VODA-0008
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Šedou vodu z obytného vozu nevypouštějte na zem ani do vod. Zákon č. 254/2001 Sb. vypouštění odpadních vod (vod použitých v obytných stavbách a zařízeních) do povrchových nebo podzemních vod podmiňuje povolením a přímé vypouštění do podzemních vod zakazuje; vypouštějte jen do kanalizace nebo na určenou výlevku či odpadní stanici.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0008-2026-11-30.md`
 
 ## K-VODA-0009
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Obsah kazetové toalety s chemickým přípravkem se nevylévá do běžného odpadu, ale na odpadní stanici (výlevku) nebo do toalety napojené na kanalizaci. Dávku chemie volte podle návodu výrobce. Separační toaleta chemii nepotřebuje, tuhý obsah patří v pytli do domovního odpadu, moč do toalety napojené na kanalizaci.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0009-2026-11-30.md`
 
 ## K-VODA-0015
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Při hrozbě mrazu nebo při delší odstávce se vodní okruh celý vypustí: vypne se čerpadlo, otevřou se kohoutky, vypustí se nádrž, rozvod a bojler přes vypouštěcí ventil; čerpadlo se krátce nechá běžet nasucho a okruh se vyfoukne. Nevypuštěný bojler v mrazu způsobuje škody, na které se záruka nevztahuje.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0015-2026-11-30.md`
 
 ## K-HMOT-0006
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Řidičské oprávnění skupiny B opravňuje k řízení motorových vozidel, jejichž největší povolená hmotnost nepřevyšuje 3 500 kg a která mají nejvýše 8 míst k sezení kromě řidiče (§ 80a odst. 1 písm. f) zákona č. 361/2000 Sb.); přípojné vozidlo nad 750 kg je v základním rozsahu možné jen tehdy, když největší povolená hmotnost celé soupravy nepřevýší 3 500 kg, nad to jen s rozšířeným rozsahem (kód 96) do 4 250 kg.
 **Nález ověřovatele:** `docs/karty/nalezy/K-HMOT-0006-2026-11-30.md`
 
 ## K-VODA-0016
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Chlorový dezinfekční přípravek na bázi chlornanu sodného se nesmí míchat s kyselinami (kyselina citronová, ocet): při styku s kyselinami uvolňuje toxický plyn (chlor). V bezpečnostním listu je to věta EUH031.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0016-2026-11-30.md`
 
 ## K-VODA-0017
 
-- [ ] Schvaluji
+- [x] Schvaluji (Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“))
 
 **Tvrzení:** Automobilová nemrznoucí směs (chladicí kapalina) na bázi ethylenglykolu je zdraví škodlivá při požití (H302) a může poškodit ledviny při opakované expozici (H373); do okruhu pitné vody (nádrž, potrubí, bojler, čerpadlo) nepatří a nesmí se k pitné vodě dostat.
 **Nález ověřovatele:** `docs/karty/nalezy/K-VODA-0017-2026-11-30.md`

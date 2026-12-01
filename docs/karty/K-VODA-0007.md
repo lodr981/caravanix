@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0007
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Legionely se množí ve vodě o teplotě 25 až 50 °C. U vodních rozvodů v budovách se proto požaduje teplá voda aspoň 55 °C a na výstupu z ohřívače aspoň 60 °C a výměna vody v rozvodu do 72 hodin; v obytném voze se bojler při delším stání doporučuje prohřát (Truma: nad 60 °C po dobu delší než 50 minut bez odběru) a stojící vodu vypustit."
 hodnota: 60
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0007-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: číslo normy DVGW W 551 jsem v otevřeném zdroji přímo neviděl (LAV mluví o „a. a. R. d. T.“), takže na ni karta neodkazuje. UBA 55/60 °C jsem viděl jen v úryvku z hledání. Číslo 72 h je vodovodní pravidlo pro budovy, ne pro vůz, proto ho lekce nesmí vydávat za zákon. Otázka pro hlavní vlákno: rozhodnout, zda do lekce dát jen jednoduché pravidlo „stojící vodu nepít, vypustit, před cestou propláchnout, bojler občas prohřát podle výrobce“.

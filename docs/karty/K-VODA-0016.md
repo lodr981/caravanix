@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0016
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Chlorový dezinfekční přípravek na bázi chlornanu sodného se nesmí míchat s kyselinami (kyselina citronová, ocet): při styku s kyselinami uvolňuje toxický plyn (chlor). V bezpečnostním listu je to věta EUH031."
 hodnota: null
@@ -19,7 +19,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: overovatel 2026-11-30
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: bezpečnostní list konkrétního spotřebitelského výrobku (Savo Original) se otevřít nepodařilo (web Unilever vrací 403, ostatní odkazy z hledání jsem neotevíral). Otevřen byl list čistého roztoku chlornanu sodného; věta EUH031 je pro látku chlornan sodný stejná a výrobek Savo ji podle výsledků hledání u jiných výrobků řady nese, u Savo Original to ale z otevřené stránky nemám. Přesná formulace v listu je zkomolená kódováním PDF (diakritika), význam je jasný. Troklosen sodný (Micropur Forte) jsem zvlášť neověřoval; karta K-VODA-0004 už na tuto kartu odkazuje slovně. V lekci stačí obecné pravidlo a odkaz na EUH031, bez návodu, jak plyn zneškodnit.

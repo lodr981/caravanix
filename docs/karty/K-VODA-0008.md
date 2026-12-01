@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0008
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [cs]
 tvrzeni: "Šedou vodu z obytného vozu nevypouštějte na zem ani do vod. Zákon č. 254/2001 Sb. vypouštění odpadních vod (vod použitých v obytných stavbách a zařízeních) do povrchových nebo podzemních vod podmiňuje povolením a přímé vypouštění do podzemních vod zakazuje; vypouštějte jen do kanalizace nebo na určenou výlevku či odpadní stanici."
 hodnota: null
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0008-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: promobil a ADAC jsou německá praxe, ne český zákon. Pokuty a výklad: vodoprávní úřad. Výlevky v českých kempech a pravidla na parkovištích jsem nenašel. Z úryvků výsledků hledání se zmiňuje rozsudek NSS k § 125a odst. 1 písm. b) a pokutu až 10 mil. Kč (arws.cz), obojí neotevřeno, v kartě nepoužito. DE a AT: žádný zákonný text neotevřen.

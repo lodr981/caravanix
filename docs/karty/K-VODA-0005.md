@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0005
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Do bojleru Truma nepoužívejte přípravky s chlórem. Truma doporučuje odvápnění a dezinfekci celého vodního systému speciálními přípravky z campingového obchodu nebo běžnou kyselinou citronovou či octovou esencí, po působení důkladně propláchnout."
 hodnota: null
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0005-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: v pravém smyslu je to jeden výrobce (Truma přímo) a dva články, které ho citují, tedy ne tři nezávislé zdroje. Návod Truma Boiler a Combi (kapitola o čištění, manualslib s. 11) jsem v textu neviděl. Alde a Elgena: nenalezeno. Doporučuji ověřovateli otevřít PDF návodu Truma. Odkaz na starou stránku Trumy se přesměrovává na support.truma.com, která vrací jen chybu.

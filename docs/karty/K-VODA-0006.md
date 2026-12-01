@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0006
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Hadice a součásti, které přicházejí do styku s pitnou vodou (plnicí hadice, rozvod, kanystry), musí být určené pro pitnou vodu (zkouška DVGW W 270 a posouzení podle KTW-BWGL), čisté, neprůhledné a nepoškozené. Zahradní hadice a hadice na pračky se nesmějí používat."
 hodnota: null
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0006-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: normy jen číslem (DVGW W 270, KTW-BWGL), text se neopisuje. UBA stránku KTW-BWGL jsem neotevřel (jen úryvek z hledání). UBA doporučení k hadicím z roku 2002 vrací 404. Potravinářský PE jako samostatné kritérium jsem v otevřených zdrojích nenašel; lidový „potravinářský PE“ není to samé co W 270. Doplňuje VO-9 v `RESERSE_POSTUPY.md`.

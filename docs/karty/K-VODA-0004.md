@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0004
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Micropur Forte (troklosen sodný se stříbrem) se dávkuje jednou tabletou na 1 litr čiré vody. Tableta se nechá 10 minut rozpustit, protřepe se a nechá se působit dalších 20 minut; při studené vodě nebo podezření na Giardia aspoň 2 hodiny. Zakalená voda se nejdřív filtruje."
 hodnota: 1
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0004-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: promobil v tabulce uvádí u Forte „1 ml / 10 l“ (tekutá forma), kdežto otevřený datasheet je pro tablety (1 / 1 l). Pro tablety platí datasheet, zdroje se tedy nerozcházejí, jen popisují jiný tvar produktu. Návod pro tekutou verzi jsem neotevřel. Katadyn tvrdí, že limit stříbra 0,1 mg/l je dodržen. Nejde o potvrzení úřadu.

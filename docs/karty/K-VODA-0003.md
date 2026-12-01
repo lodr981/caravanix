@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0003
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Stříbrné ionty (Micropur Classic) vodu jen konzervují: 1 ml tekutého přípravku na 10 l čiré vody, doba působení 120 minut, konzervace až 6 měsíců, jen pro čistou nádrž a čirou vodu. Zkažená nebo zakalená voda se stříbrem pitnou nestane."
 hodnota: 1
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0003-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: právní stav je nejasný. promobil (článek o změně TrinkwV z prosince 2017): stříbro a chlorid stříbra byly vyškrtnuty ze seznamu § 11, prodej je dál možný bez odkazu na seznam, a podle Verbraucherzentrale Baden-Württemberg lze stříbro pro vlastní potřebu dál použít; BfR 2009: žádné rozpoznatelné ohrožení. TCS píše, že v Německu stříbro není povoleno. Neotevřel jsem znění TrinkwV ani UBA. Limit 0,1 mg/l uvádí výrobce, ne úřad. Česká úprava (vyhláška 252/2004 Sb.): neotevřeno. Hlavní vlákno by mělo před publikací rozhodnout, zda lekce stříbro vůbec doporučí, nebo jen vysvětlí. Podrobnosti: `RESERSE_VODA.md`, kap. 2.

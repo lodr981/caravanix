@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0002
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Dávku a dobu působení čisticího nebo dezinfekčního přípravku do vodního okruhu vždy převezměte z etikety nebo návodu konkrétního přípravku, protože se mezi přípravky liší o řády (např. 5 g / 10 l při 4–6 h u Multiman Blackbox, 15 g / 10 l při 2 h u H11 Plus, 500 ml / 50 l při 24 h u Biolysan)."
 hodnota: null
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0002-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: hodnoty v tabulce promobilu jsou z testu časopisu, ne z etiket. Multiman Multisil: promobil uvádí na jednom místě 5 g / 10 l, v jiném článku 1 g / 10 l, proto je jediné bezpečné pravidlo „podle etikety“. Varování „nemíchat přípravky, vzniká plynný chlór“ mám jen z úryvku obchodního listingu a z GHS listu, který jsem neotevřel (viz Nedoloženo v `RESERSE_VODA.md`), proto ho tato karta jako tvrzení neobsahuje. Doporučuji, aby ověřovatel otevřel bezpečnostní list Katadyn (GHS) a případně vznikla samostatná karta.

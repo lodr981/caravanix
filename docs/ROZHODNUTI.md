@@ -86,3 +86,4 @@ Tento soubor mění jen Radek. Agenti ho čtou a řídí se jím.
 | 2026-11-30 | Radek: „až bude vše připravené, vše, co doporučíš, bude OK a můžeš vše publikovat; v designu se zaměř na mobily a oživ to víc obrázky, ilustracemi a třeba komiksem“. Platí jako souhlas s doporučeními vlny 2 a s pushem a nasazením po dokončení a kontrolách. Karty třídy A schvaluje Radek výslovně v `docs/karty/KE_SCHVALENI.md` (oddíl Vlna 2). |
 | 2026-11-30 | Radek: „rozpočet asi je“ (obrázky Mistral). Mistr: pro vlnu 2 nejvýš 20 vygenerovaných obrázků (scény, ilustrace, políčka komiksu bez textu; bubliny přes HTML z `content/cs`). |
 | 2026-11-30 | Radek: „po dokončení pusť revizi projektu očima starého stavitele, soustřeď se na UI, obsahovou správnost a použitelnost, závady následně oprav a publikuj“. |
+| 2026-12-01 | Radek: „Schvaluji karty vlny 2“ – schválených 15 karet třídy A (K-IZOL-0014, 0015; K-VODA-0001 až 0009, 0015, 0016, 0017; K-HMOT-0006). |

@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0001
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Okruh čisté vody se před prvním použitím, po delší odstávce a nejméně jednou za rok nejdřív vypustí a mechanicky vyčistí (nádrž), potom se vydezinfikuje přípravkem podle návodu výrobce a nakonec důkladně propláchne čistou vodou."
 hodnota: null
@@ -34,7 +34,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0001-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: tři nezávislé články a jeden úřad se shodují na pořadí kroků. Žádný návod výrobce bojleru ani úřad celý postup krok za krokem nepopisuje (Gesundheitsamt řeší povinnosti provozovatele, ne laika). Frekvence se liší (1× a 2× ročně), proto rozsah. Fiamma Aqua 8 (VO-7) říká totéž pro první uvedení do provozu a po odstávce. Podrobnosti: `docs/obsah/RESERSE_VODA.md`, kap. 1.

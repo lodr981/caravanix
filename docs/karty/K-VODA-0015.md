@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0015
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Při hrozbě mrazu nebo při delší odstávce se vodní okruh celý vypustí: vypne se čerpadlo, otevřou se kohoutky, vypustí se nádrž, rozvod a bojler přes vypouštěcí ventil; čerpadlo se krátce nechá běžet nasucho a okruh se vyfoukne. Nevypuštěný bojler v mrazu způsobuje škody, na které se záruka nevztahuje."
 hodnota: null
@@ -29,7 +29,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-VODA-0015-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: doplňuje VO-5 a VO-6 (Fiamma, Truma Combi s. 8). Nemrznoucí směs: promobil ji zmiňuje jen pro sifon sprchy; z úryvků hledání plyne, že Truma ji u Combi nedoporučuje a ÖAMTC připouští potravinářskou směs, oboje neotevřeno (S). Truma FAQ na support.truma.com vrátila chybu. Ověřovatel by měl otevřít návod Truma Combi, kapitolu o zimování.

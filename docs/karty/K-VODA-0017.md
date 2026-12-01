@@ -1,7 +1,7 @@
 ---
 id: K-VODA-0017
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Automobilová nemrznoucí směs (chladicí kapalina) na bázi ethylenglykolu je zdraví škodlivá při požití (H302) a může poškodit ledviny při opakované expozici (H373); do okruhu pitné vody (nádrž, potrubí, bojler, čerpadlo) nepatří a nesmí se k pitné vodě dostat."
 hodnota: null
@@ -19,7 +19,7 @@ pouzito-v: [lekce-voda]
 obrazky: []
 autor: reserser
 overil: overovatel 2026-11-30
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: zdroj je list výrobku MPM (distribuce přes pkwteile.de). Rozložení sloupců v textu PDF je zkomolené, procenta 30–50 % jsem přiřadil ethylenglykolu podle pořadí složek; před schválením doporučuji ověřit pohledem do PDF (oddíl 3.2). Při hledání se objevil list Glacidet Ice Free -40 °C (do ostřikovačů, ethylenglykol pod 10 %, H302 a H373 u složky), použit nebyl. Úřední zdroj (např. ECHA) jsem v rozpočtu neotevíral. Nepsáno nic o první pomoci ani léčbě.

@@ -1,7 +1,7 @@
 ---
 id: K-IZOL-0015
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Plynové topidlo ani vařič bez odvodu spalin se v obytném vozidle nepoužívá k vytápění: vydává spaliny (včetně oxidu uhelnatého) a vodní páru do prostoru a spotřebovává kyslík."
 hodnota: null
@@ -24,7 +24,7 @@ pouzito-v: [kalkulacka-topeni, lekce-topeni]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-IZOL-0015-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: Better Health je australský zdravotní úřad, otevřená stránka nezmiňuje vodní páru (ta je jen v úryvku NSW Health a na fórech). Český nebo německý úřední zdroj pro přenosná katalytická topidla v karavanu nenalezen. Návrh třídy A ke schválení Radkem.

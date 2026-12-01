@@ -1,7 +1,7 @@
 ---
 id: K-IZOL-0014
 trida: A
-stav: overeno
+stav: schvaleno
 plati-pro-zeme: [vse]
 tvrzeni: "Trvalé (bezpečnostní) větrací otvory v obytném vozidle se nikdy neucpávají, nezalepují ani nezakrývají izolací, nábytkem ani zimními krytkami, protože hrozí otrava a udušení."
 hodnota: null
@@ -29,7 +29,7 @@ pouzito-v: [kalkulacka-izolace, lekce-izolace]
 obrazky: []
 autor: reserser
 overil: docs/karty/nalezy/K-IZOL-0014-2026-11-30.md
-schvalil: null
+schvalil: "Radek, 2026-12-01 (chat: „Schvaluji karty vlny 2“)"
 ---
 
 Poznámky rešeršéra: Dva časopisy se shodují. Text EN 721 je placený, neotevřen. Kalkulačka by měla připomenout, že izolace nesmí zakrýt mřížky ani přívody spalovacího vzduchu topení a že plynové spotřebiče mají vlastní přívody.
